@@ -9,7 +9,7 @@ export const SOCIAL_LINKS = {
   },
   discord: {
     label: "Discord",
-    url: "https://discord.gg/vanth",
+    url: "https://discord.gg/wYdKFtEZMF",
     description: "Join our community",
   },
 

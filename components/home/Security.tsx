@@ -10,7 +10,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const OFFICIAL = [
   { label: "Official Website", value: "vanthverse.com", href: "https://vanthverse.com" as string | null },
   { label: "Official X", value: SOCIAL_LINKS.x.handle, href: SOCIAL_LINKS.x.url },
-  { label: "Official Discord", value: "discord.gg/vanth", href: SOCIAL_LINKS.discord.url },
+  { label: "Official Discord", value: "discord.gg/wYdKFtEZMF", href: SOCIAL_LINKS.discord.url },
   {
     label: "Official Mint",
     value: SITE_CONFIG.mintVenue ?? "TBA",
