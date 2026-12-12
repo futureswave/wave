@@ -17,6 +17,7 @@ export const RULE_SECTIONS: { title: string; items: string[] }[] = [
   {
     title: "Scoring",
     items: [
+      "Quests and XP are your Signal: the signal you spread, and the strength you add to the Collective.",
       "Every quest has a fixed XP reward, shown before you start. There are no hidden multipliers.",
       "XP is recorded in an append-only ledger. Corrections are made as new, visible entries — never silent edits.",
       "Each quest can be rewarded at most once per period (once, per UTC day, or per ISO week). Limits are shown on the card.",

@@ -9,19 +9,19 @@ const PILLARS = [
     icon: Palette,
     title: "Art",
     description:
-      "Anime brushwork rendered in neon against a fractured net. Every character is drawn to hold its own in any collection — the artwork always outranks the interface.",
+      "Anime brushwork rendered in neon, above and beneath the vertical cities. Every character is drawn to hold its own in any collection — the artwork always outranks the interface.",
   },
   {
     icon: Fingerprint,
     title: "Identity",
     description:
-      "Your VANTH is not an avatar you borrow. It is a signature: a fixed point inside an unstable world, and the record of where you stand in it.",
+      "Your VANTH is not an avatar you borrow. It is a mind that found its way out of the network, and the record of where you stand in the Collective.",
   },
   {
     icon: Globe,
     title: "Universe",
     description:
-      "Districts, factions, and a lore that keeps expanding. The collection is the entry point, not the destination — the VANTHVERSE grows with the Collective.",
+      "The Severance, four factions, and a memory that returns one fragment at a time. The collection is the entry point, not the destination — the VANTHVERSE grows with the Collective.",
   },
 ];
 

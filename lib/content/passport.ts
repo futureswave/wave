@@ -32,6 +32,6 @@ export const PASSPORT_LAYERS: PassportLayer[] = [
     num: "04",
     title: "Experiences",
     description:
-      "Explore the evolving world beyond ownership. Lore, districts, characters, and whatever the Collective decides comes next.",
+      "Explore the evolving world beyond ownership. Lore, factions, characters, and whatever the Collective decides comes next.",
   },
 ];

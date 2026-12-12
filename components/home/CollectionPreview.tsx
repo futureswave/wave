@@ -14,7 +14,7 @@ export function CollectionPreview() {
       <SectionHeading
         eyebrow="The First Generation"
         title="Every VANTH carries a unique identity"
-        lead="Six of the first signatures to stabilise after the Fracture. Hover to read their record."
+        lead="Six of the first to wake after the Severance. Hover to read what they remember."
       />
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">

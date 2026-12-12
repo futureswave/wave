@@ -51,7 +51,7 @@ const TRAIT_CATEGORIES: TraitCategory[] = [
     id: "type",
     label: "Type",
     blurb:
-      "The bloodline a VANTH is born into. Four origins, one silhouette.",
+      "The kind of body the mind now lives in. It decides the faction: Aegis, Cyberborn, Frostbite, Human.",
     anchor: { x: 40, y: 62, side: "left" },
     traits: {
       man: ["Aegis", "Cyberborn", "Frostbite", "Human"],
@@ -62,7 +62,7 @@ const TRAIT_CATEGORIES: TraitCategory[] = [
     id: "background",
     label: "Background",
     blurb:
-      "The field it stands against. Twelve colourways tuned to the signal palette.",
+      "Where the Vanth woke up. Twelve colourways, twelve first sights.",
     anchor: { x: 14, y: 16, side: "left" },
     traits: {
       man: ["Amaranth", "Aquamarine", "Celadon", "Cobalt", "Ironstone", "Lunaria", "Oxblood", "Royal Plum", "Sapphire", "Silvermist", "Terracotta", "Vermilion"],
@@ -73,7 +73,7 @@ const TRAIT_CATEGORIES: TraitCategory[] = [
     id: "aura",
     label: "Aura",
     blurb:
-      "Energy bleeding through the frame — rendered behind and in front of the body.",
+      "The energy trace the mind carried out of the network. Not the body: this is where the power lives.",
     anchor: { x: 80, y: 24, side: "right" },
     traits: {
       man: ["Abyssal Tide", "Bloodreign", "Dragon Coil", "Glacial Shard", "Inferno", "Phantom Nexus", "Raven Swarm", "Sakura Bloom", "Thunderstrike", "NONE"],
@@ -84,7 +84,7 @@ const TRAIT_CATEGORIES: TraitCategory[] = [
     id: "hair",
     label: "Hair",
     blurb:
-      "Crowns, cuts, horns and headwear. The loudest single tell in the collection.",
+      "Personal identity. Cuts, crowns and headwear from the street culture of the lower layers.",
     anchor: { x: 56, y: 14, side: "right" },
     traits: {
       man: ["Amber Flow", "Azure Spikes", "Bandana Cap", "Black Bangs", "Bloodbound", "Brown Slickback", "Celestial Horns", "Crimson Cyber Feral", "Cyber Feral", "Dark Bucket", "Emerald Flow", "Flame Braid", "Frost Combed", "Frost Slickback", "Golden Braid", "Golden Frequency", "Golden Horns", "Golden Sweep", "Golden Tress", "Inferno Frequency", "Ivory Sweep", "Midnight Beanie", "Midnight Fringe", "Mustard Beanie", "Night Aviator", "Raven Fade", "Red Tennis Cap", "Ruby Bangs", "Sapphire Quill", "Scarlet Aviator", "Shadow Combed", "Shadowbound", "Silk Ribbon", "Silver Spikes", "Snow Bucket", "Street Cap", "Sunbound", "Venom Fringe", "Vermilion Flow", "Warbraid", "Yellow Silk Ribbon", "NONE"],
@@ -95,7 +95,7 @@ const TRAIT_CATEGORIES: TraitCategory[] = [
     id: "eyes",
     label: "Eyes",
     blurb:
-      "Where the character actually lives. Includes glow variants with their own layer.",
+      "How it sees the network. Implanted or natural, some still glowing from the inside.",
     anchor: { x: 64, y: 36, side: "right" },
     traits: {
       man: ["Angry", "Blessed", "Blessed Glow", "Condescending", "Confident", "Disgusted", "Dreamy", "Furious", "Happy", "Hopeful", "Mocking", "Natural", "Serious", "Shocked", "Shy", "Thoughtful", "White Glow", "Wink", "NONE"],
@@ -106,7 +106,7 @@ const TRAIT_CATEGORIES: TraitCategory[] = [
     id: "mouths",
     label: "Mouths",
     blurb:
-      "Expression, attitude, hardware. Read it with the eyes, never alone.",
+      "Expression and attitude. Read it with the eyes, never alone.",
     anchor: { x: 62, y: 50, side: "right" },
     traits: {
       man: ["Angry", "Blessed", "Bubblegum", "Cigarette", "Condescending", "Confident", "Disgusted", "Dreamy", "Furious", "Golden Fang", "Golden Tongue Piercing", "Half Smile", "Happy", "Mocking", "Natural", "Serious", "Shocked", "Shy", "Silver Tongue Piercing", "Vampire Fang", "NONE"],
@@ -117,7 +117,7 @@ const TRAIT_CATEGORIES: TraitCategory[] = [
     id: "facewear",
     label: "Facewear",
     blurb:
-      "Masks and optics, split into front and back layers so they sit around the face.",
+      "Masks and optics. Some hide a Vanth from the Council. Some make sure it is recognised.",
     anchor: { x: 68, y: 44, side: "right" },
     traits: {
       man: ["Acid Glasses", "Aureon Mask", "Bloodfang Mask", "Cybercore Mask", "Gilded Glasses", "Glacier Glasses", "Halo Glasses", "Inferno Glasses", "Ironclad Mask", "Noir Glasses", "Obsidian Glasses", "Redline Glasses", "Smokeshade Glasses", "Vanguard Mask", "Wireframe Glasses", "NONE"],
@@ -128,7 +128,7 @@ const TRAIT_CATEGORIES: TraitCategory[] = [
     id: "earrings",
     label: "Earrings",
     blurb:
-      "Small metal, big signal. Gold and silver runs across six placements.",
+      "Small metal, big signal. Worn to stay hidden, or to be known by the right eyes.",
     anchor: { x: 37, y: 34, side: "left" },
     traits: {
       man: ["Gold Bridge", "Gold Combo", "Gold Double Hoops", "Gold Helix", "Gold Tragus", "Pearl Earring", "Silver Bridge", "Silver Combo", "Silver Double Hoops", "Silver Helix", "Silver Tragus", "NONE"],
@@ -139,7 +139,7 @@ const TRAIT_CATEGORIES: TraitCategory[] = [
     id: "outfit",
     label: "Outfit",
     blurb:
-      "Jackets, armour, tees — each one paired with its own collar layer.",
+      "Personal identity, worn. Jackets, armour and tees from the street culture of the lower layers.",
     anchor: { x: 30, y: 78, side: "left" },
     traits: {
       man: ["Academy Regent Jacket", "Black Armored Outfit", "Black Baseball Tee", "Black Biker Jacket", "Black Jacket", "Black Leather Jacket", "Blue Hoodie", "Blue Tech Jacket", "Brown Biker Jacket", "Cream Punk Jacket", "Crimson Porcelain Fur Jacket", "Crimsonborn", "Crystalborn", "Futuristic Latex Armor", "Green High Collar Track Top", "Harness Tee", "Legacy Jacket", "Lionheart", "Military Tactical Vest", "Mustard Track Top", "Neon Warlord", "Nightfall Shirt", "Orange Peace Tee", "Outlaw", "Pure Shirt", "Purple Peace Tee", "Purple Puffer Jacket", "Red Hoodie", "Red Puffer Jacket", "Red Track Jacket", "Royal Officer Uniform", "Shadow Veil", "Solar Vanguard", "Tank Top", "Vanth Ascendant", "Vanth Golden Legacy", "Velocity Racer", "White Suit", "White Track Jacket", "Winter Nobility", "Yellow Tactical Armor"],
@@ -150,7 +150,7 @@ const TRAIT_CATEGORIES: TraitCategory[] = [
     id: "hands",
     label: "Hands",
     blurb:
-      "What it carries. Bows, rifles, relics and rings, some with rigging layers.",
+      "Weapon or tool: its ability. Bows, rifles, relics and rings, and the occasional torch.",
     anchor: { x: 10, y: 92, side: "left" },
     traits: {
       man: ["Aether", "Aether Ring", "Aqua Viper", "Aquacrest Recurve", "Arc Launcher", "Arcane Card", "Aureate Raptor", "Bloodline", "Carbon Viper", "Cobalt Raptor", "Ember Bow", "Ember Raptor", "Frost Rifle", "Gold Longshot", "Gravity Orb", "Neon Havoc", "Obsidian Striker", "Power Cell", "Pulse Rifle", "Regalia", "Rose Havoc", "Ruby Striker", "Scarletcrest Recurve", "Shadowcurve", "Solara", "Solcrest Bow", "Specter Rifle", "Steel Longshot", "Suncrest Recurve", "Tri Shuriken", "Valkyr", "Vector Rifle", "Verdant Edge", "Violetcrest Recurve", "Voltedge", "NONE"],

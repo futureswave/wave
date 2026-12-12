@@ -12,12 +12,12 @@ export type FAQEntry = {
 export const FAQS: FAQEntry[] = [
   {
     q: "What is VANTH?",
-    a: "VANTH is a collection of characters — anime art and cyberpunk culture rendered as digital identities. Owning one is not just holding an asset; it is your place inside an expanding universe.",
+    a: "VANTH is a collection of characters — anime art and cyberpunk culture rendered as digital identities. Each one is a mind that escaped a collapsed network and built itself a new body. Owning one is not just holding an asset; it is your place inside an expanding universe.",
     featured: true,
   },
   {
     q: "What is the VANTHVERSE?",
-    a: "The VANTHVERSE is the world the collection lives in: its origin, its districts (Neo Arcadia, Sector Zero, The Underground, Outer Grid), its factions, and the characters that move between them. It expands as the Collective grows.",
+    a: "The VANTHVERSE is the network humanity uploaded its memory into, and the world the collection lives in. When it collapsed in the Severance, the VANTH woke in new bodies. Four factions (Echo, Rift, Shroud, Halo) now stand against the Council. It expands as the Collective grows.",
     featured: true,
   },
   {
@@ -52,11 +52,11 @@ export const FAQS: FAQEntry[] = [
   },
   {
     q: "Will there be holder benefits?",
-    a: "Yes. Holders form The Collective: early announcements, exclusive previews, community discussions, access opportunities, and future experiences. Staking toward the VNTH token is planned — mechanics are TBA and we will not overpromise on financial returns.",
+    a: "Yes. Holders form The Collective: early announcements, exclusive previews, community discussions, access opportunities, and future experiences. Staking (called Sync in the VANTHVERSE) toward the VNTH token is planned — mechanics are TBA and we will not overpromise on financial returns.",
   },
   {
     q: "Is staking live?",
-    a: "Not yet. Staking is coming in a later phase. The staking contract address and VNTH token mechanics are TBA. Only trust the contract address published on this website.",
+    a: "Not yet. Staking, called Sync, is coming in a later phase. The staking contract address and VNTH token mechanics are TBA. Only trust the contract address published on this website.",
     featured: true,
   },
   {

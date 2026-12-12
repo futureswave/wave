@@ -2,25 +2,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CHAPTERS } from "@/lib/content/lore";
-import { DISTRICTS, FACTIONS, ORIGIN } from "@/lib/content/universe";
-import { DistrictMap } from "@/components/universe/DistrictMap";
+import {
+  COLLECTIVE,
+  FACTIONS,
+  MECHANICS,
+  ORIGIN,
+  RARITY_TIERS,
+} from "@/lib/content/universe";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-// Temporarily hidden from navigation and search while this page is reworked.
-// The route still resolves so work can continue on it directly.
 export const metadata = {
   title: "Universe",
   description:
-    "The VANTHVERSE: its origin, its districts, its factions, and the characters that move between them.",
-  robots: { index: false, follow: false },
+    "The VANTHVERSE: the Severance, the four factions, the Collective, and the chapters that tell how the VANTH woke.",
 };
 
 const NAV = [
   { href: "#origin", label: "The Origin" },
-  { href: "#districts", label: "The Districts" },
   { href: "#factions", label: "The Factions" },
-  { href: "#characters", label: "The Characters" },
+  { href: "#collective", label: "The Collective" },
+  { href: "#mechanics", label: "The Mechanics" },
+  { href: "#chapters", label: "Chapters" },
 ];
+
+const SECTION =
+  "max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5 scroll-mt-8";
+const CARD = "rounded-xl border border-white/8 bg-white/[0.02] p-6";
 
 export default function UniversePage() {
   return (
@@ -49,7 +56,7 @@ export default function UniversePage() {
             The Vanthverse
           </h1>
           <p className="text-white/55 max-w-2xl text-lg leading-relaxed mb-8">
-            Beyond the collection exists a universe waiting to be discovered.
+            Remember who you were.
           </p>
           <nav className="flex flex-wrap gap-x-6 gap-y-2">
             {NAV.map((item) => (
@@ -65,26 +72,115 @@ export default function UniversePage() {
         </header>
 
         {/* The Origin */}
-        <section
-          id="origin"
-          className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5 scroll-mt-8"
-        >
+        <section id="origin" className={SECTION}>
           <SectionHeading
             eyebrow="01"
             title={ORIGIN.title}
             lead={ORIGIN.lead}
             align="left"
           />
-
-          <div className="max-w-2xl space-y-5 mb-16">
+          <div className="max-w-2xl space-y-5">
             {ORIGIN.body.map((paragraph) => (
               <p key={paragraph} className="text-white/60 leading-relaxed">
                 {paragraph}
               </p>
             ))}
           </div>
+        </section>
 
-          {/* The founding chapters, previously the standalone /story page. */}
+        {/* The Factions */}
+        <section id="factions" className={SECTION}>
+          <SectionHeading
+            eyebrow="02"
+            title="The Factions"
+            lead="The body decides the faction. The faction decides what to fight for."
+            align="left"
+          />
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {FACTIONS.map((faction) => (
+              <li key={faction.slug} className={CARD}>
+                <h3 className="text-xl font-bold uppercase tracking-display text-white mb-1">
+                  {faction.name}
+                </h3>
+                <p className="font-mono text-[11px] tracking-[0.15em] text-white/45 mb-1">
+                  {faction.creed}
+                </p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/30 mb-4">
+                  {faction.type} · {faction.color}
+                </p>
+                <p className="text-white/55 text-sm leading-relaxed">
+                  {faction.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* The Collective */}
+        <section id="collective" className={SECTION}>
+          <SectionHeading
+            eyebrow="03"
+            title={COLLECTIVE.title}
+            lead={COLLECTIVE.lead}
+            align="left"
+          />
+          <div className="max-w-2xl space-y-5">
+            {COLLECTIVE.body.map((paragraph) => (
+              <p key={paragraph} className="text-white/60 leading-relaxed">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </section>
+
+        {/* The Mechanics */}
+        <section id="mechanics" className={SECTION}>
+          <SectionHeading
+            eyebrow="04"
+            title="The Mechanics"
+            lead="Every system has a name inside the story."
+            align="left"
+          />
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-16">
+            {MECHANICS.map((m) => (
+              <li key={m.name} className={CARD}>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/30 mb-2">
+                  {m.mechanic}
+                </p>
+                <h3 className="text-xl font-bold uppercase tracking-display text-white mb-3">
+                  {m.name}
+                </h3>
+                <p className="text-white/55 text-sm leading-relaxed">{m.meaning}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-white/40 mb-4">
+            Memory tiers
+          </h3>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {RARITY_TIERS.map((t) => (
+              <li key={t.tier} className={CARD}>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/30 mb-2">
+                  {t.range}
+                </p>
+                <h4 className="text-lg font-bold uppercase tracking-display text-white mb-2">
+                  {t.tier}
+                </h4>
+                <p className="text-white/55 text-sm leading-relaxed">{t.meaning}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Chapters — previously the standalone /story page. */}
+        <section id="chapters" className={SECTION}>
+          <SectionHeading
+            eyebrow="05"
+            title="Chapters"
+            lead="We lost. We will remember."
+            align="left"
+          />
           <div className="space-y-16">
             {CHAPTERS.map((chapter) => (
               <article
@@ -125,70 +221,18 @@ export default function UniversePage() {
               </article>
             ))}
           </div>
-        </section>
 
-        {/* The Districts */}
-        <section
-          id="districts"
-          className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5 scroll-mt-8"
-        >
-          <SectionHeading
-            eyebrow="02"
-            title="The Districts"
-            lead="Four regions of the Grid. Select a marker to read its record."
-            align="left"
-          />
-          <DistrictMap districts={DISTRICTS} />
-        </section>
-
-        {/* The Factions */}
-        <section
-          id="factions"
-          className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5 scroll-mt-8"
-        >
-          <SectionHeading
-            eyebrow="03"
-            title="The Factions"
-            lead="Not teams. Answers to the same question, arrived at separately."
-            align="left"
-          />
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {FACTIONS.map((faction) => (
-              <li
-                key={faction.slug}
-                className="rounded-xl border border-white/8 bg-white/[0.02] p-6"
-              >
-                <h3 className="text-xl font-bold uppercase tracking-display text-white mb-1">
-                  {faction.name}
-                </h3>
-                <p className="font-mono text-[11px] tracking-[0.15em] text-white/45 mb-4">
-                  {faction.creed}
-                </p>
-                <p className="text-white/55 text-sm leading-relaxed">
-                  {faction.description}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* The Characters */}
-        <section
-          id="characters"
-          className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5 scroll-mt-8"
-        >
-          <SectionHeading
-            eyebrow="04"
-            title="The Characters"
-            lead="Every district and faction resolves to individuals. The register is open."
-            align="left"
-          />
-          <Link
-            href="/collection"
-            className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest font-mono bg-white text-black hover:bg-white/90 transition-colors rounded"
-          >
-            Enter the Collection <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="mt-20">
+            <p className="text-white/55 mb-6 max-w-xl leading-relaxed">
+              Every Vanth woke somewhere. Every one is still remembering. The register is open.
+            </p>
+            <Link
+              href="/collection"
+              className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest font-mono bg-white text-black hover:bg-white/90 transition-colors rounded"
+            >
+              Enter the Collection <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </section>
       </div>
     </div>

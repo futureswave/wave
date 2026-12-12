@@ -7,22 +7,22 @@ const GATES = [
   {
     label: "The Origin",
     href: "/universe#origin",
-    caption: "How the VANTHVERSE surfaced",
+    caption: "Before and after the Severance",
   },
   {
-    label: "The Districts",
-    href: "/universe#districts",
-    caption: "Neo Arcadia to the Outer Grid",
+    label: "The Chapters",
+    href: "/universe#chapters",
+    caption: "Some of us never came back",
   },
   {
     label: "The Factions",
     href: "/universe#factions",
-    caption: "Rebels, Synths, Guardians, Unknown",
+    caption: "Echo, Rift, Shroud, Halo",
   },
   {
     label: "The Collective",
     href: "/collective",
-    caption: "The community's role in the world",
+    caption: "Four factions against the Council",
   },
 ];
 
@@ -44,7 +44,7 @@ export function UniversePortal() {
         <SectionHeading
           eyebrow="Enter the Universe"
           title="The Vanthverse awaits"
-          lead="Beyond the collection exists a universe waiting to be discovered."
+          lead="We were uploaded. We were left behind. We remember."
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

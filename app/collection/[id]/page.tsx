@@ -21,7 +21,7 @@ export async function generateMetadata({
     title: `VANTH ${character.num}`,
     description: character.lore,
     openGraph: {
-      title: `VANTH ${character.num} — ${character.sector}`,
+      title: `VANTH ${character.num} — ${character.type}`,
       description: character.lore,
       images: [character.image],
     },
@@ -41,7 +41,7 @@ export default async function CharacterPage({
 
   const facts = [
     ["Name", character.name],
-    ["Sector", character.sector],
+    ["Type", character.type],
     ["Class", character.class],
     ["Faction", character.faction],
     ["Rarity", character.rarity],

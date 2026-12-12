@@ -249,7 +249,7 @@ function QuestEditor({ initial, onSaved, onCancel }: { initial: Row | null; onSa
         <label className="flex items-end gap-2 pb-2 text-sm text-white/60"><input type="checkbox" checked={f.featured} onChange={set("featured")} /> Featured</label>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
-        <label><span className={label}>Lore reference</span><input className={input} value={f.lore_ref} onChange={set("lore_ref")} placeholder="Chapter I — The Fracture" /></label>
+        <label><span className={label}>Lore reference</span><input className={input} value={f.lore_ref} onChange={set("lore_ref")} placeholder="Chapter I — The Severance" /></label>
         <label><span className={label}>Lore link</span><input className={input} value={f.lore_href} onChange={set("lore_href")} placeholder="/universe" /></label>
         <label><span className={label}>Proof hint</span><input className={input} value={f.proof_hint} onChange={set("proof_hint")} /></label>
       </div>

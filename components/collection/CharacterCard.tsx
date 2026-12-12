@@ -39,7 +39,7 @@ export function CharacterCard({
           VANTH {character.num}
         </p>
         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 mt-1">
-          {character.sector}
+          {character.type}
         </p>
       </div>
 
@@ -51,7 +51,7 @@ export function CharacterCard({
         <dl className="space-y-2">
           {(
             [
-              ["Sector", character.sector],
+              ["Type", character.type],
               ["Class", character.class],
               ["Status", character.status],
             ] as const

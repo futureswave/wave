@@ -11,9 +11,9 @@ import { Eyebrow, Panel, useCountdown } from "./bits";
 
 const SECTIONS: { title: string; lead: string; categories: QuestCategory[] }[] = [
   { title: "Daily Missions", lead: "Small signals. Reset every day at 00:00 UTC.", categories: ["daily"] },
-  { title: "Lore", lead: "Read the archive. Prove you were paying attention.", categories: ["lore"] },
+  { title: "Lore", lead: "Read the chapters. Prove you remember.", categories: ["lore"] },
   { title: "Weekly & Community", lead: "Bigger efforts, reviewed by the team.", categories: ["weekly", "community"] },
-  { title: "Onboarding", lead: "One-time steps into the Verse.", categories: ["one_time"] },
+  { title: "Onboarding", lead: "One-time steps into the Collective.", categories: ["one_time"] },
   { title: "Holders", lead: "Read-only on-chain checks for VANTH holders.", categories: ["holder"] },
 ];
 

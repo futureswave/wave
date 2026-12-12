@@ -38,6 +38,7 @@ export const EVOLUTION: EvolutionPhase[] = [
       "Digital experiences",
       "Interactive concepts",
       "Digital identity",
+      "Ascension, Fusion and The Seal",
       "Experimental ecosystem features",
     ],
   },

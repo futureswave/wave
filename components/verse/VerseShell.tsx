@@ -26,7 +26,7 @@ export function VerseShell({ children }: { children: ReactNode }) {
           <header className="mb-10 flex flex-col gap-6 border-b border-white/[0.06] pb-6">
             <div className="flex items-center justify-between gap-4">
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/40">
-                VANTH <span className="text-white/15">/</span> verse registry
+                VANTH <span className="text-white/15">/</span> verse registry <span className="text-white/15">/</span> signal never dies
               </p>
               <ConnectWallet compact />
             </div>

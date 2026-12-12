@@ -8,7 +8,7 @@ import { CollectionExplorer } from "@/components/collection/CollectionExplorer";
 export const metadata = {
   title: "Collection Archive",
   description:
-    "The First Generation. Every VANTH carries a unique identity — sector, class, faction, and a record of its own.",
+    "The First Generation. Every VANTH carries a unique identity — type, faction, memory, and a record of its own.",
   robots: { index: false, follow: false },
 };
 
@@ -41,7 +41,7 @@ export default function CollectionArchivePage() {
           </h1>
           <p className="text-white/55 max-w-xl text-lg leading-relaxed">
             Not a grid of assets. A register of characters — each one a
-            signature that held after the Fracture.
+            mind that found its way out after the Severance.
           </p>
         </header>
 

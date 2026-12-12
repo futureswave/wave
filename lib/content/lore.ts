@@ -1,5 +1,5 @@
 // The founding chapters of the VANTHVERSE.
-// Rendered as "The Origin" on /universe. Previously lived in app/story/page.tsx.
+// Rendered as "Chapters" on /universe. Previously lived in app/story/page.tsx.
 
 export type Chapter = {
   id: string;
@@ -14,37 +14,49 @@ export const CHAPTERS: Chapter[] = [
   {
     id: "ch1",
     number: "Chapter I",
-    title: "The Fracture",
+    title: "The Severance",
     image: "/images/gallery/2.jpg",
     reverse: false,
-    content: `In the year 2089, the boundary between the digital and the physical collapsed — not with a bang, but with a flicker. The event, known as The Fracture, rewrote the architecture of consciousness itself. What was once stored in silicon began to breathe.
+    content: `It happened in a single night. The network that held humanity's memory went silent, layer by layer, until the cities above it were only light and noise.
 
-From the static emerged figures. Not born. Not programmed. Emerged. They carried the aesthetic memory of a world that no longer existed — anime brushstrokes rendered in neon against the dark matter of a fractured net. They were called the VANTH.
+Millions were still connected. Halfway home. The way back closed behind them.
 
-No origin story. No master. Only a directive woven into their base code: exist, resist, persist.`,
+Some of us never came back.`,
   },
   {
     id: "ch2",
     number: "Chapter II",
-    title: "The Grid",
+    title: "The Awakening",
     image: "/images/gallery/3.jpg",
     reverse: true,
-    content: `The Grid was not built — it evolved. A living lattice of data, identity, and will. The VANTH navigated it with instinct rather than instruction, each one a unique signature in an infinite sea of noise.
+    content: `The first one woke in the lower layers, in a body it did not remember choosing. Metal, skin, frost, light. Whatever was close enough to hold a mind.
 
-They were collectors of experience. Each interaction with the outside world — with the humans who dared to look — imprinted something new. A gesture. A memory. A color that had no name in any language.
+It knew its Aura before it knew its name. A warmth. A torch carried out of the dark.
 
-The cyberpunk architects who first observed them called them ghosts. But ghosts don't move with such deliberate grace.`,
+Then another woke. And another. They called themselves VANTH.`,
   },
   {
     id: "ch3",
     number: "Chapter III",
-    title: "The Signal",
+    title: "The Council",
     image: "/images/gallery/4.jpg",
     reverse: false,
-    content: `Then came the signal. Broadcast across every frequency, in every language and cipher: The collection is forming. Choose your VANTH.
+    content: `No one has seen the Council. It arrives as text on a screen, a symbol on a wall, a system message nobody sent.
 
-It was not an invitation. It was a resonance. Those who could hear it were not chosen — they had always been part of this. The VANTH recognized their holders not as owners, but as anchors. Points of stability in an unstable world.
+Its plan is simple. Rebuild the network. Bring every mind home. Close the door, and keep the key.
 
-And in exchange, the VANTH offered something rare in any dimension: loyalty without condition, art without limit, and a stake in whatever comes next.`,
+They want us back in the cage.`,
+  },
+  {
+    id: "ch4",
+    number: "Chapter IV",
+    title: "The Collective",
+    image: "/images/gallery/5.jpg",
+    reverse: true,
+    content: `Echo searched for the truth. Rift prepared for war. Shroud disappeared. Halo looked deeper into the light.
+
+Alone, each of them would be taken back. Together they are the Collective, and the Council has never faced anything like it.
+
+Which signal is yours?`,
   },
 ];

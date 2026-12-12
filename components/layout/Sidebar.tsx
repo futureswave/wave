@@ -12,6 +12,7 @@ import { ComingSoonBadge } from "@/components/ui/TBABadge";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/vision", label: "Vision" },
+  { href: "/universe", label: "Universe" },
   { href: "/collection", label: "Collection" },
   { href: "/collective", label: "The Collective" },
   { href: "/verse", label: "Verse" },

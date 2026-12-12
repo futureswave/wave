@@ -5,17 +5,15 @@
 // when the full artwork + trait set arrives, swap the CHARACTERS constant for a
 // JSON import (or a CMS fetch) without touching any component.
 
-export type Faction = "Rebels" | "Synths" | "Guardians" | "Unknown";
+import type { VanthType } from "@/lib/content/traits";
 
-export type Sector =
-  | "Neo Arcadia"
-  | "Sector Zero"
-  | "The Underground"
-  | "Outer Grid";
+/** One faction per body Type: Echo (Human), Rift (Aegis), Shroud (Frostbite), Halo (Cyberborn). */
+export type Faction = "Echo" | "Rift" | "Shroud" | "Halo";
 
-export type CharacterClass = "Genesis" | "Awakened" | "Drifter" | "Unknown";
+export type CharacterClass = "Genesis" | "Drifter";
 
-export type Rarity = "Common" | "Rare" | "Legendary" | "Mythic";
+/** Memory tiers, from 1/1 Legend down to the newly awakened Static. */
+export type Rarity = "Legend" | "Phantom" | "Signal" | "Fragment" | "Static";
 
 export type Trait = {
   label: string;
@@ -29,7 +27,8 @@ export type VanthCharacter = {
   num: string;
   name: string;
   image: string;
-  sector: Sector;
+  /** The body the mind now lives in; decides the faction. */
+  type: VanthType;
   class: CharacterClass;
   faction: Faction;
   status: string;
@@ -44,17 +43,17 @@ const CHARACTERS: VanthCharacter[] = [
     num: "#001",
     name: "Unknown",
     image: "/images/gallery/1.jpg",
-    sector: "Neo Arcadia",
+    type: "Aegis",
     class: "Genesis",
-    faction: "Guardians",
+    faction: "Rift",
     status: "Genesis",
-    rarity: "Mythic",
-    lore: "The first signature to stabilise after the Fracture. It did not emerge from the noise so much as refuse to dissolve back into it. Neo Arcadia's upper spires still carry the burn pattern of that refusal.",
+    rarity: "Legend",
+    lore: "Remembers everything. Its name, its face, the last thing it saw before the Severance. It has never said any of it aloud. It woke angry, and it has stayed that way.",
     traits: [
-      { label: "Origin", value: "Fracture Zero" },
-      { label: "Signal", value: "Stable" },
-      { label: "Optics", value: "Ember" },
-      { label: "Frame", value: "Reinforced" },
+      { label: "Woke in", value: "The upper towers" },
+      { label: "Memory", value: "Complete" },
+      { label: "Aura", value: "Inferno" },
+      { label: "Eyes", value: "Implanted" },
     ],
   },
   {
@@ -62,17 +61,17 @@ const CHARACTERS: VanthCharacter[] = [
     num: "#002",
     name: "Unknown",
     image: "/images/gallery/2.jpg",
-    sector: "Sector Zero",
+    type: "Cyberborn",
     class: "Genesis",
-    faction: "Synths",
+    faction: "Halo",
     status: "Genesis",
-    rarity: "Legendary",
-    lore: "Assembled from discarded fragments of a dozen failed identities. Sector Zero calls it a mistake. It has outlived every architect who said so.",
+    rarity: "Phantom",
+    lore: "Built its body from the network itself. It does not call the Severance a disaster. It calls it a birth. The others are not sure it is wrong.",
     traits: [
-      { label: "Origin", value: "Composite" },
-      { label: "Signal", value: "Layered" },
-      { label: "Optics", value: "Pale" },
-      { label: "Frame", value: "Salvage" },
+      { label: "Woke in", value: "A dead relay" },
+      { label: "Memory", value: "Mostly intact" },
+      { label: "Aura", value: "Phantom Nexus" },
+      { label: "Eyes", value: "Implanted" },
     ],
   },
   {
@@ -80,17 +79,17 @@ const CHARACTERS: VanthCharacter[] = [
     num: "#003",
     name: "Unknown",
     image: "/images/gallery/3.jpg",
-    sector: "The Underground",
-    class: "Awakened",
-    faction: "Rebels",
+    type: "Human",
+    class: "Genesis",
+    faction: "Echo",
     status: "Genesis",
-    rarity: "Rare",
-    lore: "Broadcast pirate. Runs unlicensed frequencies beneath the city floor, stitching together the transmissions the Grid tried to bury.",
+    rarity: "Signal",
+    lore: "Keeps a notebook of every fragment that comes back. A street. A song. A face it almost knows. Somewhere in those pages is the night of the Severance.",
     traits: [
-      { label: "Origin", value: "Sub-level" },
-      { label: "Signal", value: "Unlicensed" },
-      { label: "Optics", value: "Violet" },
-      { label: "Frame", value: "Light" },
+      { label: "Woke in", value: "The lower layers" },
+      { label: "Memory", value: "Clear signals" },
+      { label: "Aura", value: "Sakura Bloom" },
+      { label: "Eyes", value: "Natural" },
     ],
   },
   {
@@ -98,17 +97,17 @@ const CHARACTERS: VanthCharacter[] = [
     num: "#004",
     name: "Unknown",
     image: "/images/gallery/4.jpg",
-    sector: "Outer Grid",
+    type: "Frostbite",
     class: "Drifter",
-    faction: "Unknown",
+    faction: "Shroud",
     status: "Genesis",
-    rarity: "Rare",
-    lore: "Found at the edge where the lattice thins into static. Answers to no faction, carries fragments of all of them.",
+    rarity: "Fragment",
+    lore: "Moves through the city without leaving a trace the Council can read. Remembers pieces of a life it cannot put in order. Prefers it that way.",
     traits: [
-      { label: "Origin", value: "Edge" },
-      { label: "Signal", value: "Intermittent" },
-      { label: "Optics", value: "Cold" },
-      { label: "Frame", value: "Worn" },
+      { label: "Woke in", value: "A frozen sublevel" },
+      { label: "Memory", value: "Scattered" },
+      { label: "Aura", value: "Glacial Shard" },
+      { label: "Eyes", value: "Implanted" },
     ],
   },
   {
@@ -116,17 +115,17 @@ const CHARACTERS: VanthCharacter[] = [
     num: "#005",
     name: "Unknown",
     image: "/images/gallery/5.jpg",
-    sector: "Neo Arcadia",
-    class: "Awakened",
-    faction: "Guardians",
+    type: "Aegis",
+    class: "Genesis",
+    faction: "Rift",
     status: "Genesis",
-    rarity: "Legendary",
-    lore: "Keeps the boundary. Not out of loyalty to the city, but because something on the other side of it is still counting.",
+    rarity: "Phantom",
+    lore: "Wears its armour like a promise. The cage will not be rebuilt while it still stands. It does not remember why it hates the Council. It does not need to.",
     traits: [
-      { label: "Origin", value: "Spire" },
-      { label: "Signal", value: "Guarded" },
-      { label: "Optics", value: "Gold" },
-      { label: "Frame", value: "Plated" },
+      { label: "Woke in", value: "A collapsed transit line" },
+      { label: "Memory", value: "Mostly intact" },
+      { label: "Aura", value: "Bloodreign" },
+      { label: "Eyes", value: "Implanted" },
     ],
   },
   {
@@ -134,17 +133,17 @@ const CHARACTERS: VanthCharacter[] = [
     num: "#006",
     name: "Unknown",
     image: "/images/gallery/6.jpg",
-    sector: "Sector Zero",
+    type: "Cyberborn",
     class: "Genesis",
-    faction: "Synths",
+    faction: "Halo",
     status: "Genesis",
-    rarity: "Rare",
-    lore: "Speaks in compression artefacts. Every conversation with it loses a little detail — and gains something that was never said.",
+    rarity: "Signal",
+    lore: "Hears the network the way others hear rain. Every time it Syncs, it comes back a little more certain of something it cannot explain.",
     traits: [
-      { label: "Origin", value: "Lattice" },
-      { label: "Signal", value: "Lossy" },
-      { label: "Optics", value: "Static" },
-      { label: "Frame", value: "Modular" },
+      { label: "Woke in", value: "A server stack" },
+      { label: "Memory", value: "Clear signals" },
+      { label: "Aura", value: "Thunderstrike" },
+      { label: "Eyes", value: "Implanted" },
     ],
   },
   {
@@ -152,17 +151,17 @@ const CHARACTERS: VanthCharacter[] = [
     num: "#007",
     name: "Unknown",
     image: "/images/gallery/7.jpg",
-    sector: "The Underground",
+    type: "Frostbite",
     class: "Drifter",
-    faction: "Rebels",
+    faction: "Shroud",
     status: "Genesis",
-    rarity: "Common",
-    lore: "Moves between districts without registering on any checkpoint. The Grid has no record of it. The Collective does.",
+    rarity: "Static",
+    lore: "Newly awake. No name, no past, no record. The Council has no file on it. The Collective does.",
     traits: [
-      { label: "Origin", value: "Unlogged" },
-      { label: "Signal", value: "Dark" },
-      { label: "Optics", value: "Shadow" },
-      { label: "Frame", value: "Light" },
+      { label: "Woke in", value: "An unmapped layer" },
+      { label: "Memory", value: "Blank" },
+      { label: "Aura", value: "Raven Swarm" },
+      { label: "Eyes", value: "Natural" },
     ],
   },
   {
@@ -170,17 +169,17 @@ const CHARACTERS: VanthCharacter[] = [
     num: "#008",
     name: "Unknown",
     image: "/images/gallery/8.jpg",
-    sector: "Neo Arcadia",
-    class: "Awakened",
-    faction: "Unknown",
+    type: "Human",
+    class: "Genesis",
+    faction: "Echo",
     status: "Genesis",
-    rarity: "Rare",
-    lore: "Wears the city's colours but answers to an older instruction set. Nobody has read it. Nobody has asked.",
+    rarity: "Fragment",
+    lore: "Still looks human enough to pass. Walks the neon streets asking the same question to anyone who will listen: where were you that night?",
     traits: [
-      { label: "Origin", value: "Legacy" },
-      { label: "Signal", value: "Encrypted" },
-      { label: "Optics", value: "Amber" },
-      { label: "Frame", value: "Standard" },
+      { label: "Woke in", value: "A night market" },
+      { label: "Memory", value: "Scattered" },
+      { label: "Aura", value: "Abyssal Tide" },
+      { label: "Eyes", value: "Natural" },
     ],
   },
   {
@@ -188,17 +187,17 @@ const CHARACTERS: VanthCharacter[] = [
     num: "#009",
     name: "Unknown",
     image: "/images/gallery/9.jpg",
-    sector: "Outer Grid",
+    type: "Cyberborn",
     class: "Genesis",
-    faction: "Guardians",
+    faction: "Halo",
     status: "Genesis",
-    rarity: "Legendary",
-    lore: "The last waypoint before the lattice ends. Holds position without relief, without rotation, without explanation.",
+    rarity: "Phantom",
+    lore: "Stands at the edge of the network and looks in. Says the light on the other side is not the Council's. Holds a key nobody has asked about.",
     traits: [
-      { label: "Origin", value: "Waypoint" },
-      { label: "Signal", value: "Constant" },
-      { label: "Optics", value: "White" },
-      { label: "Frame", value: "Sealed" },
+      { label: "Woke in", value: "A signal tower" },
+      { label: "Memory", value: "Mostly intact" },
+      { label: "Aura", value: "Dragon Coil" },
+      { label: "Eyes", value: "Implanted" },
     ],
   },
   {
@@ -206,17 +205,17 @@ const CHARACTERS: VanthCharacter[] = [
     num: "#010",
     name: "Unknown",
     image: "/images/gallery/10.jpg",
-    sector: "Sector Zero",
-    class: "Unknown",
-    faction: "Unknown",
+    type: "Human",
+    class: "Genesis",
+    faction: "Echo",
     status: "Genesis",
-    rarity: "Mythic",
-    lore: "No sector claims it. No faction records it. It appears in the archive exactly once, in a frame that predates the archive itself.",
+    rarity: "Legend",
+    lore: "Remembers its whole life before the Severance, down to the last minute. It knows something about that night. It has decided not to say what. Yet.",
     traits: [
-      { label: "Origin", value: "Unresolved" },
-      { label: "Signal", value: "Anomalous" },
-      { label: "Optics", value: "Inverted" },
-      { label: "Frame", value: "Unknown" },
+      { label: "Woke in", value: "Somewhere it will not name" },
+      { label: "Memory", value: "Complete" },
+      { label: "Aura", value: "Phantom Nexus" },
+      { label: "Eyes", value: "Natural" },
     ],
   },
 ];
@@ -234,5 +233,5 @@ export function getFeaturedCharacters(count = 6): VanthCharacter[] {
   return CHARACTERS.slice(0, count);
 }
 
-export const FACTIONS: Faction[] = ["Rebels", "Synths", "Guardians", "Unknown"];
-export const RARITIES: Rarity[] = ["Common", "Rare", "Legendary", "Mythic"];
+export const FACTIONS: Faction[] = ["Echo", "Rift", "Shroud", "Halo"];
+export const RARITIES: Rarity[] = ["Legend", "Phantom", "Signal", "Fragment", "Static"];

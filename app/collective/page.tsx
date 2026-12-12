@@ -1,7 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { COLLECTIVE_BENEFITS, COLLECTIVE_LEAD } from "@/lib/content/collective";
+import {
+  COLLECTIVE_BENEFITS,
+  COLLECTIVE_LEAD,
+  COLLECTIVE_LORE,
+  COLLECTIVE_RANKS,
+} from "@/lib/content/collective";
 import { SOCIAL_LINKS } from "@/lib/config/links";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -41,6 +46,9 @@ export default function CollectivePage() {
           <p className="text-white/60 max-w-2xl text-lg leading-relaxed">
             {COLLECTIVE_LEAD}
           </p>
+          <p className="text-white/45 max-w-2xl leading-relaxed mt-4">
+            {COLLECTIVE_LORE}
+          </p>
         </header>
 
         <section className="border-t border-white/5 pt-16">
@@ -67,6 +75,36 @@ export default function CollectivePage() {
                 </div>
                 <p className="text-white/55 text-sm leading-relaxed">
                   {benefit.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="border-t border-white/5 mt-16 pt-16">
+          <SectionHeading
+            eyebrow="Ranks"
+            title="Status inside the Collective"
+            lead="Signal never dies. Neither does the record of who kept it."
+            align="left"
+          />
+
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {COLLECTIVE_RANKS.map((rank) => (
+              <li
+                key={rank.title}
+                className="rounded-xl border border-white/8 bg-white/[0.02] p-6"
+              >
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-white/50" aria-hidden>
+                    ◉
+                  </span>
+                  <h3 className="font-mono text-sm uppercase tracking-widest text-white">
+                    {rank.title}
+                  </h3>
+                </div>
+                <p className="text-white/55 text-sm leading-relaxed">
+                  {rank.description}
                 </p>
               </li>
             ))}
