@@ -58,7 +58,7 @@ export default function SocialPage() {
             className="border border-white/8 rounded-sm bg-white/3 p-5"
           >
             <div className="flex items-start justify-between gap-4">
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 mb-1">
                   <h2 className="font-bold text-white/80">{link.label}</h2>
                   {!link.available && <TBABadge />}
@@ -68,7 +68,7 @@ export default function SocialPage() {
                   {link.description}
                 </p>
 
-                <p className="text-white/45 text-xs font-mono">
+                <p className="text-white/65 text-xs font-mono break-all">
                   {link.url || link.handle}
                 </p>
               </div>
@@ -78,9 +78,9 @@ export default function SocialPage() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-sm border border-white/12 text-white/60 hover:border-white/25 hover:text-white transition-all text-sm font-mono"
+                  className="shrink-0 flex min-h-11 items-center gap-1.5 px-4 rounded-sm border border-white/20 text-white/80 hover:border-white/50 hover:text-white transition-all text-sm font-mono"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden />
                   Visit
                 </a>
               ) : (

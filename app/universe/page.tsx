@@ -43,7 +43,7 @@ export default function UniversePage() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[#0a0a0a]/85" />
+        <div className="absolute inset-0 bg-[#0a0a0a]/90" />
       </div>
 
       <div className="relative z-10">
@@ -55,7 +55,7 @@ export default function UniversePage() {
           <h1 className="text-4xl sm:text-6xl font-bold text-white uppercase tracking-display mb-5">
             The Vanthverse
           </h1>
-          <p className="text-white/55 max-w-2xl text-lg leading-relaxed mb-8">
+          <p className="text-white/70 max-w-2xl text-lg leading-relaxed mb-8">
             Remember who you were.
           </p>
           <nav className="flex flex-wrap gap-x-6 gap-y-2">
@@ -107,13 +107,13 @@ export default function UniversePage() {
                 <h3 className="text-xl font-bold uppercase tracking-display text-white mb-1">
                   {faction.name}
                 </h3>
-                <p className="font-mono text-[11px] tracking-[0.15em] text-white/45 mb-1">
+                <p className="font-mono text-[11px] tracking-[0.15em] text-white/65 mb-1">
                   {faction.creed}
                 </p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/55 mb-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 mb-4">
                   {faction.type} · {faction.color}
                 </p>
-                <p className="text-white/55 text-sm leading-relaxed">
+                <p className="text-white/70 text-sm leading-relaxed">
                   {faction.description}
                 </p>
               </li>
@@ -149,13 +149,13 @@ export default function UniversePage() {
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-16">
             {MECHANICS.map((m) => (
               <li key={m.name} className={CARD}>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/55 mb-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 mb-2">
                   {m.mechanic}
                 </p>
                 <h3 className="text-xl font-bold uppercase tracking-display text-white mb-3">
                   {m.name}
                 </h3>
-                <p className="text-white/55 text-sm leading-relaxed">{m.meaning}</p>
+                <p className="text-white/70 text-sm leading-relaxed">{m.meaning}</p>
               </li>
             ))}
           </ul>
@@ -166,13 +166,13 @@ export default function UniversePage() {
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {RARITY_TIERS.map((t) => (
               <li key={t.tier} className={CARD}>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/55 mb-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 mb-2">
                   {t.range}
                 </p>
                 <h4 className="text-lg font-bold uppercase tracking-display text-white mb-2">
                   {t.tier}
                 </h4>
-                <p className="text-white/55 text-sm leading-relaxed">{t.meaning}</p>
+                <p className="text-white/70 text-sm leading-relaxed">{t.meaning}</p>
               </li>
             ))}
           </ul>
@@ -228,7 +228,7 @@ export default function UniversePage() {
           </div>
 
           <div className="mt-20">
-            <p className="text-white/55 mb-6 max-w-xl leading-relaxed">
+            <p className="text-white/70 mb-6 max-w-xl leading-relaxed">
               Every Vanth woke somewhere. Every one is still remembering. The register is open.
             </p>
             <Button href="/collection" size="lg">

@@ -46,7 +46,7 @@ export function ConnectWallet({ compact = false }: { compact?: boolean }) {
         </button>
         {open && (
           <div className="absolute right-0 z-30 mt-2 w-52 rounded-sm border border-white/10 bg-[#111] p-1 shadow-xl">
-            <p className="px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-white/55">
+            <p className="px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-white/70">
               {shortWallet(me.wallet)}
             </p>
             <button
@@ -85,7 +85,7 @@ export function ConnectWallet({ compact = false }: { compact?: boolean }) {
         <div className="absolute right-0 z-30 mt-2 w-72 rounded-sm border border-white/10 bg-[#111] p-3 shadow-xl">
           <div className="mb-2 flex items-center justify-between">
             <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/60">Select wallet</p>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="text-white/55 hover:text-white">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="text-white/70 hover:text-white">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>

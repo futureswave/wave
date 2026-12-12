@@ -168,7 +168,7 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
         ) : "Submit Application"}
       </button>
 
-      <p className="text-white/45 text-xs text-center font-mono">
+      <p className="text-white/65 text-xs text-center font-mono">
         Codes are limited. Having a code does not guarantee acceptance.
       </p>
     </form>

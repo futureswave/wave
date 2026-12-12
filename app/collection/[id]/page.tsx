@@ -60,13 +60,13 @@ export default async function CharacterPage({
           sizes="100vw"
           className="object-cover object-center opacity-20 blur-2xl"
         />
-        <div className="absolute inset-0 bg-[#0a0a0a]/85" />
+        <div className="absolute inset-0 bg-[#0a0a0a]/90" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Link
           href="/collection/archive"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-white/45 hover:text-white transition-colors mb-10"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-white/65 hover:text-white transition-colors mb-10"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Collection
         </Link>

@@ -20,7 +20,7 @@ export function ScamWarningBanner({ compact = false }: ScamWarningBannerProps) {
       <div className="flex items-start gap-3">
         <ShieldAlert className="w-5 h-5 text-white/60 shrink-0 mt-0.5" />
         <div>
-          <h3 className="font-bold text-white/60 mb-1 font-mono text-sm">{SITE_CONFIG.scamWarning.title}</h3>
+          <p className="font-bold text-white/85 mb-1 font-mono text-sm">{SITE_CONFIG.scamWarning.title}</p>
           <p className="text-white/60 text-sm leading-relaxed">{SITE_CONFIG.scamWarning.body}</p>
         </div>
       </div>

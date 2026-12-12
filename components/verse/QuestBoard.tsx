@@ -53,10 +53,10 @@ function StateBadge({ q }: { q: PublicQuest }) {
         </span>
       );
     case "limit":
-      return <span className={`${base} text-white/55`}>Limit reached</span>;
+      return <span className={`${base} text-white/70`}>Limit reached</span>;
     case "soon":
       return (
-        <span className={`${base} text-white/55`}>
+        <span className={`${base} text-white/70`}>
           <Lock className="h-3 w-3" /> Opens after mint
         </span>
       );
@@ -98,7 +98,7 @@ function QuizForm({ q, onDone }: { q: PublicQuest; onDone: (msg: string) => void
       {q.quiz!.map((item, qi) => (
         <fieldset key={qi}>
           <legend className="mb-2 text-sm font-semibold text-white">
-            <span className="mr-2 font-mono text-white/55">{String(qi + 1).padStart(2, "0")}</span>
+            <span className="mr-2 font-mono text-white/70">{String(qi + 1).padStart(2, "0")}</span>
             {item.q}
           </legend>
           <div className="grid gap-1.5 sm:grid-cols-2">
@@ -108,7 +108,7 @@ function QuizForm({ q, onDone }: { q: PublicQuest; onDone: (msg: string) => void
                 className={`flex cursor-pointer items-center gap-2 rounded-sm border px-3 py-2 text-sm transition-colors ${
                   answers[qi] === oi
                     ? "border-signal/60 bg-signal/10 text-white"
-                    : "border-white/[0.07] text-white/55 hover:border-white/20"
+                    : "border-white/[0.07] text-white/70 hover:border-white/20"
                 }`}
               >
                 <input
@@ -163,7 +163,7 @@ function ProofForm({ q, onDone }: { q: PublicQuest; onDone: (msg: string) => voi
 
   return (
     <form onSubmit={submit} className="mt-5 space-y-3 border-t border-white/[0.06] pt-5">
-      {q.proofHint && <p className="text-xs text-white/45">{q.proofHint}</p>}
+      {q.proofHint && <p className="text-xs text-white/65">{q.proofHint}</p>}
       <input
         type="url"
         required
@@ -183,7 +183,7 @@ function ProofForm({ q, onDone }: { q: PublicQuest; onDone: (msg: string) => voi
         className="w-full rounded-sm border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/45 focus:border-signal/60 focus:outline-none"
       />
       {error && <p className="text-sm text-red-400">{error}</p>}
-      <p className="text-[11px] text-white/55">Reviews usually take up to 72 hours. Rejected submissions show a reason and can be resubmitted.</p>
+      <p className="text-[11px] text-white/70">Reviews usually take up to 72 hours. Rejected submissions show a reason and can be resubmitted.</p>
       <button
         type="submit"
         disabled={busy}
@@ -244,7 +244,7 @@ function QuestCard({ q, onChange }: { q: PublicQuest; onChange: () => void }) {
         </span>
       </div>
       <h3 className="mb-2 text-lg font-bold text-white">{q.title}</h3>
-      <p className="mb-4 text-sm leading-relaxed text-white/55">{q.description}</p>
+      <p className="mb-4 text-sm leading-relaxed text-white/70">{q.description}</p>
 
       <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11px] text-white/60">
         <span className="inline-flex items-center gap-1">
@@ -278,7 +278,7 @@ function QuestCard({ q, onChange }: { q: PublicQuest; onChange: () => void }) {
         {flash && <p className="mb-3 font-mono text-sm text-emerald-400">{flash}</p>}
         {error && <p className="mb-3 text-sm text-red-400">{error}</p>}
         {!me ? (
-          q.state !== "soon" && <p className="font-mono text-[11px] text-white/55">Connect a wallet to start.</p>
+          q.state !== "soon" && <p className="font-mono text-[11px] text-white/70">Connect a wallet to start.</p>
         ) : actionable ? (
           q.verification === "quiz" || q.verification === "proof" ? (
             !open && (
@@ -340,7 +340,7 @@ export function QuestBoard() {
           <h1 className="tracking-display mb-4 text-4xl font-bold uppercase leading-[1.05] text-white sm:text-6xl">
             Quests
           </h1>
-          <p className="max-w-xl text-white/55">
+          <p className="max-w-xl text-white/75">
             Every quest shows its XP, time and how it is verified before you start. No quest will ever ask for a
             transaction, a transfer or your seed phrase.
           </p>
@@ -350,7 +350,7 @@ export function QuestBoard() {
 
       {error ? (
         <Panel className="flex flex-col items-center gap-4 p-10 text-center">
-          <p className="text-sm text-white/55">{error}</p>
+          <p className="text-sm text-white/70">{error}</p>
           <button
             type="button"
             onClick={load}
@@ -395,7 +395,7 @@ export function QuestBoard() {
             );
           })}
           {quests.length === 0 && (
-            <Panel className="p-10 text-center text-sm text-white/55">No quests are live right now. Check back soon.</Panel>
+            <Panel className="p-10 text-center text-sm text-white/70">No quests are live right now. Check back soon.</Panel>
           )}
         </div>
       )}

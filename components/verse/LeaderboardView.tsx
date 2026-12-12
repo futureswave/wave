@@ -31,7 +31,7 @@ function NameCell({ r }: { r: LeaderRow }) {
       <Glyph seed={r.short} />
       <span className="min-w-0">
         <span className="block truncate text-sm font-semibold text-white">{rowName(r)}</span>
-        {r.name && <span className="block font-mono text-[11px] text-white/55">{r.short}</span>}
+        {r.name && <span className="block font-mono text-[11px] text-white/70">{r.short}</span>}
       </span>
     </span>
   );
@@ -65,7 +65,7 @@ function Podium({ rows }: { rows: LeaderRow[] }) {
           </div>
           <NameCell r={r} />
           <p className="mt-3 font-mono text-sm text-white/60">
-            {formatXp(r.xp)} <span className="text-white/55">XP</span>
+            {formatXp(r.xp)} <span className="text-white/70">XP</span>
           </p>
         </Panel>
       ))}
@@ -82,7 +82,7 @@ function YourRank() {
     return (
       <Panel className="p-5">
         <Eyebrow>Your rank</Eyebrow>
-        <p className="mb-5 text-sm leading-relaxed text-white/55">
+        <p className="mb-5 text-sm leading-relaxed text-white/70">
           Connect a Solana wallet to open your Passport, earn XP and appear on the board.
         </p>
         <ConnectWallet />
@@ -108,7 +108,7 @@ function YourRank() {
               <li
                 key={n.rank}
                 className={`flex items-center justify-between rounded-sm px-2 py-1.5 font-mono text-xs ${
-                  n.isYou ? "bg-signal/15 text-white" : "text-white/45"
+                  n.isYou ? "bg-signal/15 text-white" : "text-white/65"
                 }`}
               >
                 <span className="truncate">
@@ -120,7 +120,7 @@ function YourRank() {
           </ul>
         </>
       ) : (
-        <p className="mb-5 text-sm text-white/55">
+        <p className="mb-5 text-sm text-white/70">
           Unranked. Complete your first quest to enter the board.
         </p>
       )}
@@ -201,7 +201,7 @@ export function LeaderboardView() {
           <h1 className="tracking-display mb-4 text-4xl font-bold uppercase leading-[1.05] text-white sm:text-6xl">
             {season?.title ?? "The Registry"}
           </h1>
-          <p className="max-w-xl text-white/55">
+          <p className="max-w-xl text-white/75">
             Complete quests, earn XP and claim your place in the Verse. Rankings measure participation, not the value
             of any asset.
           </p>
@@ -249,13 +249,13 @@ export function LeaderboardView() {
                 if (query.trim()) trackEvent("verse_leaderboard_search");
               }}
             >
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/55" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/70" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search wallet or alias"
                 aria-label="Search wallet or alias"
-                className="h-9 w-full rounded-sm border border-white/10 bg-black/40 pl-9 pr-9 font-mono text-xs text-white placeholder:text-white/45 focus:border-signal/60 focus:outline-none sm:w-72"
+                className="h-11 w-full rounded-sm border border-white/15 bg-black/40 pl-9 pr-9 font-mono text-xs text-white placeholder:text-white/45 focus:border-signal/60 focus:outline-none sm:w-72"
               />
               {search && (
                 <button
@@ -265,7 +265,7 @@ export function LeaderboardView() {
                     setSearch("");
                   }}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-white/55 hover:text-white"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-white/70 hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -275,7 +275,7 @@ export function LeaderboardView() {
 
           {error ? (
             <Panel className="flex flex-col items-center gap-4 p-10 text-center">
-              <p className="text-sm text-white/55">{error}</p>
+              <p className="text-sm text-white/70">{error}</p>
               <button
                 type="button"
                 onClick={() => load(0, scope, search)}
@@ -292,7 +292,7 @@ export function LeaderboardView() {
             </div>
           ) : rows.length === 0 ? (
             <Panel className="p-10 text-center">
-              <p className="text-sm text-white/55">
+              <p className="text-sm text-white/70">
                 {search ? "No ranked wallet or alias matches that search." : "The board is empty. Be the first signal."}
               </p>
             </Panel>
@@ -300,7 +300,7 @@ export function LeaderboardView() {
             <>
               {showPodium && <Podium rows={rows.slice(0, 3)} />}
               <Panel>
-                <div className="grid grid-cols-[3rem_1fr_auto] gap-3 border-b border-white/[0.06] px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/55 sm:grid-cols-[3.5rem_1fr_5rem_6rem_3.5rem]">
+                <div className="grid grid-cols-[3rem_1fr_auto] gap-3 border-b border-white/[0.06] px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 sm:grid-cols-[3.5rem_1fr_5rem_6rem_3.5rem]">
                   <span>Rank</span>
                   <span>Member</span>
                   <span className="hidden text-right sm:block">Quests</span>
@@ -341,7 +341,7 @@ export function LeaderboardView() {
             </>
           )}
 
-          <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-white/55">
+          <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-white/70">
             {data && <span>Updated {new Date(data.updatedAt).toLocaleTimeString()}</span>}
             <Link href="/verse/rules" className="underline-offset-4 hover:text-white/60 hover:underline">
               How scoring works

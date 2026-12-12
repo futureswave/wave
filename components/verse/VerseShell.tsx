@@ -26,7 +26,7 @@ export function VerseShell({ children }: { children: ReactNode }) {
           <header className="mb-10 flex flex-col gap-6 border-b border-white/[0.06] pb-6">
             <div className="flex items-center justify-between gap-4">
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/60">
-                VANTH <span className="text-white/15">/</span> verse registry <span className="text-white/15">/</span> signal never dies
+                VANTH <span className="text-white/50">/</span> verse registry <span className="text-white/50">/</span> signal never dies
               </p>
               <ConnectWallet compact />
             </div>
@@ -36,10 +36,10 @@ export function VerseShell({ children }: { children: ReactNode }) {
                   key={t.href}
                   href={t.href}
                   aria-current={active(t.href) ? "page" : undefined}
-                  className={`shrink-0 border-b-2 px-3 pb-3 font-mono text-xs uppercase tracking-[0.2em] transition-colors sm:px-4 ${
+                  className={`flex min-h-11 shrink-0 items-center border-b-2 px-3 font-mono text-xs uppercase tracking-[0.2em] transition-colors sm:px-4 ${
                     active(t.href)
                       ? "border-signal text-white"
-                      : "border-transparent text-white/60 hover:text-white/70"
+                      : "border-transparent text-white/70 hover:text-white"
                   }`}
                 >
                   {t.label}

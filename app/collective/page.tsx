@@ -29,7 +29,7 @@ export default function CollectivePage() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[#0a0a0a]/85" />
+        <div className="absolute inset-0 bg-[#0a0a0a]/90" />
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -45,7 +45,7 @@ export default function CollectivePage() {
           <p className="text-white/60 max-w-2xl text-lg leading-relaxed">
             {COLLECTIVE_LEAD}
           </p>
-          <p className="text-white/45 max-w-2xl leading-relaxed mt-4">
+          <p className="text-white/65 max-w-2xl leading-relaxed mt-4">
             {COLLECTIVE_LORE}
           </p>
         </header>

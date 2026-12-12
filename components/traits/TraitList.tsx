@@ -43,7 +43,7 @@ export function TraitList({ items, caption, selected, onSelect }: Props) {
             <>
               <span
                 aria-hidden
-                className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-white/[0.07] bg-[#0d0d0d] font-mono text-[11px] text-white/45"
+                className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-white/[0.07] bg-[#0d0d0d] font-mono text-[11px] text-white/65"
               >
                 {none || !item.thumb ? (
                   none ? "—" : item.name.charAt(0).toUpperCase()

@@ -19,14 +19,14 @@ export default function AboutPage() {
           fill
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[#0a0a0a]/75" />
+        <div className="absolute inset-0 bg-[#0a0a0a]/90" />
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Minimal page header */}
         <div className="pt-16 pb-10 text-center">
-          <span className="text-[10px] tracking-[0.35em] text-white/45 uppercase font-medium mb-5 block">
+          <span className="text-[10px] tracking-[0.35em] text-white/65 uppercase font-medium mb-5 block">
             The Collective
           </span>
           <h1 className="text-5xl sm:text-6xl lg:text-[5.5rem] font-bold tracking-wide text-white mb-6 leading-none">
@@ -37,7 +37,7 @@ export default function AboutPage() {
             <div className="w-[3px] h-[3px] rounded-full bg-white/20" />
             <div className="h-px w-16 bg-white/10" />
           </div>
-          <p className="text-white/45 max-w-lg mx-auto text-base sm:text-lg leading-relaxed">
+          <p className="text-white/75 max-w-lg mx-auto text-base sm:text-lg leading-relaxed">
             A brand that defies conventions while staying true to the decentralized spirit of Web3. It doesn&apos;t just follow innovations — it aims to shape them.
           </p>
         </div>

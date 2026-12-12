@@ -25,7 +25,7 @@ export default function VisionPage() {
           fill
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[#0a0a0a]/75" />
+        <div className="absolute inset-0 bg-[#0a0a0a]/90" />
       </div>
 
       <div className="relative z-10">
@@ -57,9 +57,10 @@ export default function VisionPage() {
                   }
                 }}
                 className={`relative shrink-0 rounded-sm overflow-hidden transition-all duration-500 cursor-pointer
+                  ${Math.abs(offset) === 1 ? "hidden sm:block" : Math.abs(offset) === 2 ? "hidden xl:block" : ""}
                   ${isActive ? "w-[280px] sm:w-[300px] h-[420px] scale-105 z-10 ring-1 ring-white/20" : "w-[200px] sm:w-[220px] h-[340px] scale-95 opacity-50 z-0"}
                 `}
-                style={{ outline: "none" }}
+                aria-label={isActive ? `${card.title}: open details` : `Show ${card.title}`}
               >
                 <Image
                   src={card.image}
@@ -71,16 +72,16 @@ export default function VisionPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
                 {isActive && (
-                  <div className="absolute top-3 right-3 p-1.5 rounded-full bg-black/40 text-white/50">
+                  <div className="absolute top-3 right-3 p-1.5 rounded-full bg-black/60 text-white/80" aria-hidden>
                     <Maximize2 className="w-3.5 h-3.5" />
                   </div>
                 )}
 
                 <div className="absolute bottom-0 left-0 right-0 p-5">
                   <p className="text-white/60 font-mono text-4xl font-bold leading-none mb-2">{card.num}</p>
-                  <h3 className="text-white font-bold text-xl tracking-wide mb-1">{card.title}</h3>
+                  <p className="text-white font-bold text-xl tracking-wide mb-1">{card.title}</p>
                   {isActive && (
-                    <p className="text-white/50 text-xs leading-relaxed">{card.description}</p>
+                    <p className="text-white/85 text-sm leading-relaxed text-pretty">{card.description}</p>
                   )}
                 </div>
               </button>

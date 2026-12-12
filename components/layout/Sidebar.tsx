@@ -182,7 +182,7 @@ export function Sidebar() {
                       className={`block text-4xl font-bold tracking-tight leading-tight transition-colors duration-150 ${
                         isActive(pathname, link.href)
                           ? "text-white"
-                          : "text-white/45 hover:text-white"
+                          : "text-white/65 hover:text-white"
                       }`}
                     >
                       {link.label}

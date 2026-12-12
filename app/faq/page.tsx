@@ -27,7 +27,7 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       </button>
       {open && (
         <div className="px-5 pb-5 pl-14">
-          <p className="text-white/55 text-sm leading-relaxed">{a}</p>
+          <p className="text-white/75 text-sm leading-relaxed">{a}</p>
         </div>
       )}
     </div>
@@ -47,13 +47,13 @@ export default function FAQPage() {
           fill
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[#0a0a0a]/75" />
+        <div className="absolute inset-0 bg-[#0a0a0a]/90" />
       </div>
 
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-12">
         <h1 className="text-4xl sm:text-5xl font-bold tracking-wide text-white mb-4">FAQ</h1>
-        <p className="text-white/55 max-w-lg mx-auto">
+        <p className="text-white/75 max-w-lg mx-auto">
           Common questions answered. If you have a question not covered here, ask in our Discord.
         </p>
       </div>

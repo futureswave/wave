@@ -30,7 +30,7 @@ export default function RulesPage() {
               <tr key={r.cls} className="border-b border-white/[0.04] last:border-0">
                 <td className="px-4 py-3 text-white">{r.cls}</td>
                 <td className="px-4 py-3 font-mono text-white/70">{r.xp}</td>
-                <td className="px-4 py-3 text-white/45">{r.note}</td>
+                <td className="px-4 py-3 text-white/65">{r.note}</td>
               </tr>
             ))}
           </tbody>

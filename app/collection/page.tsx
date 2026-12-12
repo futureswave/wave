@@ -43,13 +43,13 @@ export default function CollectionPage() {
           <h1 className="mb-6 text-5xl font-bold uppercase leading-none tracking-tight text-white sm:text-7xl">
             Collection
           </h1>
-          <p className="mx-auto max-w-xl text-base leading-relaxed text-white/45">
+          <p className="mx-auto max-w-xl text-base leading-relaxed text-white/65">
             Every VANTH is assembled from ten layered categories. Pick a gender
             and a type, then follow any line back to the part of the body it
             belongs to.
           </p>
 
-          <div className="mt-10 flex items-start justify-center gap-10 sm:gap-16">
+          <div className="mt-10 flex flex-wrap items-start justify-center gap-x-8 gap-y-4 sm:gap-16">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
                 <NumberTicker

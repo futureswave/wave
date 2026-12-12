@@ -40,11 +40,12 @@ export function CodeStep({ onValidCode }: CodeStepProps) {
   return (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-mono text-white/50 mb-2">
+        <label htmlFor="access-code" className="block text-sm font-mono text-white/70 mb-2">
           Access Code
         </label>
-        <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           <input
+            id="access-code"
             type="text"
             value={code}
             onChange={(e) => {
@@ -52,14 +53,14 @@ export function CodeStep({ onValidCode }: CodeStepProps) {
               if (status !== "idle") setStatus("idle");
             }}
             placeholder="VANTH-XXXX-XXXX"
-            className="flex-1 bg-white/5 border border-white/10 rounded-sm px-4 py-3 text-white placeholder:text-white/35 font-mono text-sm focus:outline-none focus:border-white/25 transition-colors"
+            className="min-w-0 flex-1 bg-white/5 border border-white/15 rounded-sm px-4 py-3 text-white placeholder:text-white/45 font-mono text-sm focus:outline-none focus:border-white/60 transition-colors"
             onKeyDown={(e) => e.key === "Enter" && handleValidate()}
             disabled={status === "loading" || status === "valid"}
           />
           <button
             onClick={handleValidate}
             disabled={status === "loading" || !code.trim() || status === "valid"}
-            className="px-5 py-3 rounded-sm bg-white text-black font-semibold text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/90 transition-colors flex items-center gap-2 shrink-0"
+            className="min-h-11 justify-center px-5 py-3 rounded-sm bg-white text-black font-mono text-xs font-bold uppercase tracking-[0.18em] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/90 transition-colors flex items-center gap-2 shrink-0"
           >
             {status === "loading" ? (
               <Loader2 className="w-4 h-4 animate-spin" />

@@ -62,7 +62,7 @@ function ProfileSettings() {
       <Eyebrow>Identity</Eyebrow>
       <form onSubmit={save} className="space-y-4">
         <label className="block">
-          <span className="mb-1.5 block text-xs text-white/45">Alias (optional)</span>
+          <span className="mb-1.5 block text-xs text-white/65">Alias (optional)</span>
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -110,7 +110,7 @@ export function PassportView() {
       <Panel className="mx-auto max-w-xl p-10 text-center">
         <Eyebrow>Vanth Passport</Eyebrow>
         <h1 className="mb-4 text-3xl font-bold uppercase text-white">Open your Passport</h1>
-        <p className="mb-8 text-white/55">
+        <p className="mb-8 text-white/70">
           Your Passport tracks XP, level, rank and every quest you complete. Connect a Solana wallet and sign a message
           to open it — no transaction, no fee.
         </p>
@@ -179,14 +179,14 @@ export function PassportView() {
             </Link>
           </div>
           {me.activity.length === 0 ? (
-            <p className="px-5 py-10 text-center text-sm text-white/45">No activity yet.</p>
+            <p className="px-5 py-10 text-center text-sm text-white/65">No activity yet.</p>
           ) : (
             <ul>
               {me.activity.map((a) => (
                 <li key={a.id} className="flex items-start justify-between gap-4 border-b border-white/[0.04] px-5 py-3 last:border-0">
                   <div className="min-w-0">
                     <p className="truncate text-sm text-white">{a.questTitle}</p>
-                    <p className="font-mono text-[11px] text-white/55">{timeAgo(a.at)}</p>
+                    <p className="font-mono text-[11px] text-white/70">{timeAgo(a.at)}</p>
                     {a.status === "rejected" && a.rejectReason && (
                       <p className="mt-1 text-xs text-red-300/80">{a.rejectReason}</p>
                     )}
@@ -220,10 +220,10 @@ export function PassportView() {
               <ShieldCheck className="h-4 w-4" /> Verified · {me.holder.count} VANTH
             </p>
           ) : (
-            <p className="text-sm text-white/45">Not verified. Holder verification opens after mint.</p>
+            <p className="text-sm text-white/65">Not verified. Holder verification opens after mint.</p>
           )}
           {me.holder.checkedAt && (
-            <p className="mt-2 font-mono text-[11px] text-white/55">Checked {timeAgo(me.holder.checkedAt)}</p>
+            <p className="mt-2 font-mono text-[11px] text-white/70">Checked {timeAgo(me.holder.checkedAt)}</p>
           )}
         </Panel>
         {me.isPublic && (

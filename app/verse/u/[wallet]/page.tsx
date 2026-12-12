@@ -96,7 +96,7 @@ export default async function PublicPassportPage({ params }: { params: Promise<{
           Completed quests
         </p>
         {p.completions.length === 0 ? (
-          <p className="px-5 py-8 text-center text-sm text-white/45">No completed quests yet.</p>
+          <p className="px-5 py-8 text-center text-sm text-white/65">No completed quests yet.</p>
         ) : (
           <ul>
             {p.completions.map((c) => {

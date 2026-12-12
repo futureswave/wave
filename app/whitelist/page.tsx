@@ -21,7 +21,7 @@ export default function WhitelistPage() {
           fill
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[#0a0a0a]/75" />
+        <div className="absolute inset-0 bg-[#0a0a0a]/90" />
       </div>
 
       <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-6">
@@ -35,7 +35,7 @@ export default function WhitelistPage() {
             <br />
             the Vanthverse
           </h1>
-          <p className="text-white/55 leading-relaxed max-w-md mx-auto">
+          <p className="text-white/75 leading-relaxed max-w-md mx-auto">
             VANTH access is invite-only. An Access Code lets you apply, but acceptance is not guaranteed.
           </p>
         </div>
@@ -51,10 +51,10 @@ export default function WhitelistPage() {
           <div className="flex items-start gap-3">
             <Shield className="w-4 h-4 text-white/55 shrink-0 mt-0.5" />
             <div>
-              <h3 className="text-xs font-mono text-white/55 uppercase tracking-wider mb-2">
+              <p className="text-xs font-mono text-white/70 uppercase tracking-wider mb-2">
                 Privacy Notice
-              </h3>
-              <ul className="space-y-1 text-xs text-white/45 leading-relaxed">
+              </p>
+              <ul className="space-y-1 text-xs text-white/65 leading-relaxed">
                 <li>We store: wallet address, X username, and Discord username.</li>
                 <li>Purpose: Whitelist processing and eligibility review.</li>
                 <li>No email is collected. Data is not sold or shared with third parties.</li>

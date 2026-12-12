@@ -52,7 +52,7 @@ export function AccessFlow() {
             <p className="text-white/55 text-sm">· Decision is final. Rejected applicants cannot reapply.</p>
             <p className="text-white/55 text-sm">· If approved, you will receive invite rights (3 codes).</p>
           </div>
-          <p className="text-white/45 text-sm">Use the status checker below to track your request.</p>
+          <p className="text-white/65 text-sm">Use the status checker below to track your request.</p>
           <BorderBeam colorFrom="rgba(255,255,255,0.3)" colorTo="rgba(255,255,255,0.06)" size={200} duration={12} borderWidth={1.5} />
         </div>
       ) : (

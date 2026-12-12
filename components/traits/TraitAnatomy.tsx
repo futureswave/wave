@@ -202,9 +202,9 @@ export function TraitAnatomy({ categories }: Props) {
               aria-pressed={isSelected}
               aria-controls="trait-detail-panel"
               initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: isActive ? 1 : 0.4, y: 0 }}
+              animate={{ opacity: isActive ? 1 : 0.7, y: 0 }}
               transition={{ duration: 0.35 }}
-              className={`absolute w-[24%] -translate-y-1/2 px-1 outline-none focus-visible:ring-1 focus-visible:ring-[#7c3aed]/60 ${
+              className={`absolute w-[24%] -translate-y-1/2 px-1 scroll-mt-40 scroll-mb-8 ${
                 left ? "text-right" : "text-left"
               }`}
               style={{
@@ -226,7 +226,7 @@ export function TraitAnatomy({ categories }: Props) {
               >
                 {item.traits[gender].length}
               </span>
-              <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
+              <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
                 variants
               </span>
               <span
@@ -254,7 +254,7 @@ export function TraitAnatomy({ categories }: Props) {
             <h2 className="text-3xl font-bold uppercase tracking-tight text-white">
               {selectedCategory.label}
             </h2>
-            <p className="mb-6 mt-2 max-w-2xl text-sm leading-relaxed text-white/45">
+            <p className="mb-6 mt-2 max-w-2xl text-sm leading-relaxed text-white/75">
               {selectedCategory.blurb}
             </p>
             <CategoryVariants category={selectedCategory} gender={gender} />
@@ -289,7 +289,7 @@ export function TraitAnatomy({ categories }: Props) {
                   <span className="flex items-baseline gap-3">
                     <span
                       className={`font-mono text-[11px] uppercase tracking-[0.28em] ${
-                        open ? "text-[#a78bfa]" : "text-white/45"
+                        open ? "text-[#a78bfa]" : "text-white/65"
                       }`}
                     >
                       {category.label}
@@ -315,7 +315,7 @@ export function TraitAnatomy({ categories }: Props) {
                       className="overflow-hidden"
                     >
                       <div className="pb-6">
-                        <p className="mb-5 text-sm leading-relaxed text-white/45">
+                        <p className="mb-5 text-sm leading-relaxed text-white/75">
                           {category.blurb}
                         </p>
                         <CategoryVariants category={category} gender={gender} />
