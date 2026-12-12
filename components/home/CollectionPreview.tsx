@@ -1,11 +1,9 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { getFeaturedCharacters } from "@/lib/content/collection";
 import { CharacterCard } from "@/components/collection/CharacterCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { VISION_CARDS } from "@/lib/vision-cards";
+import { Button, ButtonArrow } from "@/components/ui/Button";
 
-/** PRD 7.02 — THE FIRST GENERATION. */
+/** PRD 7.02 — the first generation, straight after the hero. */
 export function CollectionPreview() {
   const characters = getFeaturedCharacters(6);
 
@@ -15,28 +13,29 @@ export function CollectionPreview() {
         eyebrow="The First Generation"
         title="Every VANTH carries a unique identity"
         lead="Six of the first to wake after the Severance. Hover to read what they remember."
+        align="left"
+        action={
+          <Button href="/collection" variant="link" className="hidden sm:inline-flex">
+            Explore the collection <ButtonArrow />
+          </Button>
+        }
       />
 
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {characters.map((character, i) => (
           <CharacterCard
             key={character.id}
-            // The homepage preview shows the Vision artwork; the /collection
-            // pages keep each character's own gallery image.
-            character={{ ...character, image: VISION_CARDS[i].image }}
-            priority={i < 3}
-            sizes="(max-width: 768px) 50vw, 33vw"
+            character={character}
+            priority={i < 2}
+            sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 16vw"
           />
         ))}
       </div>
 
-      <div className="mt-12 text-center">
-        <Link
-          href="/collection"
-          className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest font-mono border border-white/20 text-white/80 hover:border-white/50 hover:text-white transition-colors rounded"
-        >
-          Explore Collection <ArrowRight className="w-4 h-4" />
-        </Link>
+      <div className="mt-8 sm:hidden">
+        <Button href="/collection" variant="secondary" className="w-full">
+          Explore the collection
+        </Button>
       </div>
     </section>
   );

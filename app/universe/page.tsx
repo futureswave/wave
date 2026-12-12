@@ -1,15 +1,15 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { CHAPTERS } from "@/lib/content/lore";
 import {
   COLLECTIVE,
   FACTIONS,
+  FACTION_ACCENT,
   MECHANICS,
   ORIGIN,
   RARITY_TIERS,
 } from "@/lib/content/universe";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Button, ButtonArrow } from "@/components/ui/Button";
 
 export const metadata = {
   title: "Universe",
@@ -27,7 +27,7 @@ const NAV = [
 
 const SECTION =
   "max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5 scroll-mt-8";
-const CARD = "rounded-xl border border-white/8 bg-white/[0.02] p-6";
+const CARD = "rounded-sm border border-white/8 bg-white/[0.02] p-6";
 
 export default function UniversePage() {
   return (
@@ -49,7 +49,7 @@ export default function UniversePage() {
       <div className="relative z-10">
         {/* Header */}
         <header className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-          <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/40 mb-3">
+          <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/60 mb-3">
             Enter the Universe
           </p>
           <h1 className="text-4xl sm:text-6xl font-bold text-white uppercase tracking-display mb-5">
@@ -63,7 +63,7 @@ export default function UniversePage() {
               <a
                 key={item.href}
                 href={item.href}
-                className="font-mono text-xs uppercase tracking-[0.2em] text-white/40 hover:text-white transition-colors"
+                className="font-mono text-xs uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors"
               >
                 {item.label}
               </a>
@@ -98,14 +98,19 @@ export default function UniversePage() {
           />
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {FACTIONS.map((faction) => (
-              <li key={faction.slug} className={CARD}>
+              <li key={faction.slug} className={`relative ${CARD}`}>
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-0.5 rounded-t-sm"
+                  style={{ background: FACTION_ACCENT[faction.name] }}
+                />
                 <h3 className="text-xl font-bold uppercase tracking-display text-white mb-1">
                   {faction.name}
                 </h3>
                 <p className="font-mono text-[11px] tracking-[0.15em] text-white/45 mb-1">
                   {faction.creed}
                 </p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/30 mb-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/55 mb-4">
                   {faction.type} · {faction.color}
                 </p>
                 <p className="text-white/55 text-sm leading-relaxed">
@@ -144,7 +149,7 @@ export default function UniversePage() {
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-16">
             {MECHANICS.map((m) => (
               <li key={m.name} className={CARD}>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/30 mb-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/55 mb-2">
                   {m.mechanic}
                 </p>
                 <h3 className="text-xl font-bold uppercase tracking-display text-white mb-3">
@@ -155,13 +160,13 @@ export default function UniversePage() {
             ))}
           </ul>
 
-          <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-white/40 mb-4">
+          <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-white/60 mb-4">
             Memory tiers
           </h3>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {RARITY_TIERS.map((t) => (
               <li key={t.tier} className={CARD}>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/30 mb-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/55 mb-2">
                   {t.range}
                 </p>
                 <h4 className="text-lg font-bold uppercase tracking-display text-white mb-2">
@@ -188,7 +193,7 @@ export default function UniversePage() {
                 className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
               >
                 <div
-                  className={`relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10 ${
+                  className={`relative aspect-[4/5] rounded-sm overflow-hidden border border-white/10 ${
                     chapter.reverse ? "md:order-2" : ""
                   }`}
                 >
@@ -201,7 +206,7 @@ export default function UniversePage() {
                   />
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/40 mb-2">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/60 mb-2">
                     {chapter.number}
                   </p>
                   <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-display text-white mb-5">
@@ -226,12 +231,9 @@ export default function UniversePage() {
             <p className="text-white/55 mb-6 max-w-xl leading-relaxed">
               Every Vanth woke somewhere. Every one is still remembering. The register is open.
             </p>
-            <Link
-              href="/collection"
-              className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest font-mono bg-white text-black hover:bg-white/90 transition-colors rounded"
-            >
-              Enter the Collection <ArrowRight className="w-4 h-4" />
-            </Link>
+            <Button href="/collection" size="lg">
+              Enter the Collection <ButtonArrow />
+            </Button>
           </div>
         </section>
       </div>

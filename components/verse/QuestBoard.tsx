@@ -53,15 +53,15 @@ function StateBadge({ q }: { q: PublicQuest }) {
         </span>
       );
     case "limit":
-      return <span className={`${base} text-white/30`}>Limit reached</span>;
+      return <span className={`${base} text-white/55`}>Limit reached</span>;
     case "soon":
       return (
-        <span className={`${base} text-white/30`}>
+        <span className={`${base} text-white/55`}>
           <Lock className="h-3 w-3" /> Opens after mint
         </span>
       );
     default:
-      return <span className={`${base} text-white/40`}>Available</span>;
+      return <span className={`${base} text-white/60`}>Available</span>;
   }
 }
 
@@ -98,7 +98,7 @@ function QuizForm({ q, onDone }: { q: PublicQuest; onDone: (msg: string) => void
       {q.quiz!.map((item, qi) => (
         <fieldset key={qi}>
           <legend className="mb-2 text-sm font-semibold text-white">
-            <span className="mr-2 font-mono text-white/30">{String(qi + 1).padStart(2, "0")}</span>
+            <span className="mr-2 font-mono text-white/55">{String(qi + 1).padStart(2, "0")}</span>
             {item.q}
           </legend>
           <div className="grid gap-1.5 sm:grid-cols-2">
@@ -171,7 +171,7 @@ function ProofForm({ q, onDone }: { q: PublicQuest; onDone: (msg: string) => voi
         onChange={(e) => setUrl(e.target.value)}
         placeholder="https://"
         aria-label="Proof link"
-        className="h-10 w-full rounded-sm border border-white/10 bg-black/40 px-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-signal/60 focus:outline-none"
+        className="h-10 w-full rounded-sm border border-white/10 bg-black/40 px-3 font-mono text-sm text-white placeholder:text-white/45 focus:border-signal/60 focus:outline-none"
       />
       <textarea
         value={note}
@@ -180,10 +180,10 @@ function ProofForm({ q, onDone }: { q: PublicQuest; onDone: (msg: string) => voi
         rows={2}
         placeholder="Optional note for the reviewer"
         aria-label="Note for the reviewer"
-        className="w-full rounded-sm border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/25 focus:border-signal/60 focus:outline-none"
+        className="w-full rounded-sm border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/45 focus:border-signal/60 focus:outline-none"
       />
       {error && <p className="text-sm text-red-400">{error}</p>}
-      <p className="text-[11px] text-white/30">Reviews usually take up to 72 hours. Rejected submissions show a reason and can be resubmitted.</p>
+      <p className="text-[11px] text-white/55">Reviews usually take up to 72 hours. Rejected submissions show a reason and can be resubmitted.</p>
       <button
         type="submit"
         disabled={busy}
@@ -240,13 +240,13 @@ function QuestCard({ q, onChange }: { q: PublicQuest; onChange: () => void }) {
       <div className="mb-3 flex items-start justify-between gap-3">
         <StateBadge q={q} />
         <span className="shrink-0 font-mono text-lg font-bold text-white">
-          +{q.xp} <span className="text-xs text-white/40">XP</span>
+          +{q.xp} <span className="text-xs text-white/60">XP</span>
         </span>
       </div>
       <h3 className="mb-2 text-lg font-bold text-white">{q.title}</h3>
       <p className="mb-4 text-sm leading-relaxed text-white/55">{q.description}</p>
 
-      <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11px] text-white/35">
+      <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11px] text-white/60">
         <span className="inline-flex items-center gap-1">
           <Clock className="h-3 w-3" /> ~{q.estMinutes} min
         </span>
@@ -278,7 +278,7 @@ function QuestCard({ q, onChange }: { q: PublicQuest; onChange: () => void }) {
         {flash && <p className="mb-3 font-mono text-sm text-emerald-400">{flash}</p>}
         {error && <p className="mb-3 text-sm text-red-400">{error}</p>}
         {!me ? (
-          q.state !== "soon" && <p className="font-mono text-[11px] text-white/30">Connect a wallet to start.</p>
+          q.state !== "soon" && <p className="font-mono text-[11px] text-white/55">Connect a wallet to start.</p>
         ) : actionable ? (
           q.verification === "quiz" || q.verification === "proof" ? (
             !open && (
@@ -384,7 +384,7 @@ export function QuestBoard() {
               <section key={s.title}>
                 <div className="mb-5">
                   <h2 className="text-2xl font-bold uppercase text-white">{s.title}</h2>
-                  <p className="text-sm text-white/40">{s.lead}</p>
+                  <p className="text-sm text-white/60">{s.lead}</p>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">
                   {list.map((q) => (

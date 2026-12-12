@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { VanthCharacter } from "@/lib/content/collection";
+import { FACTION_ACCENT } from "@/lib/content/universe";
 
 /**
  * The one character tile used by both the homepage preview grid and the
@@ -20,7 +21,7 @@ export function CharacterCard({
   return (
     <Link
       href={`/collection/${character.id}`}
-      className="group relative block aspect-[3/4] overflow-hidden rounded-xl bg-[#111111] border border-white/8 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+      className="group relative block aspect-[3/4] overflow-hidden rounded-sm bg-[#111111] border border-white/10 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-white/30"
       aria-label={`View VANTH ${character.num}`}
     >
       <Image
@@ -29,17 +30,22 @@ export function CharacterCard({
         fill
         sizes={sizes}
         priority={priority}
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
 
       {/* Resting state: identifier only. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 p-4 transition-opacity duration-300 group-hover:opacity-0">
-        <p className="font-mono text-sm text-white tracking-widest">
+        <p className="font-mono text-sm text-white tracking-widest [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">
           VANTH {character.num}
         </p>
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 mt-1">
-          {character.type}
+        <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-white/70 mt-1">
+          <span
+            aria-hidden
+            className="inline-block h-1.5 w-3 rounded-full"
+            style={{ background: FACTION_ACCENT[character.faction] }}
+          />
+          {character.faction} · {character.type}
         </p>
       </div>
 
@@ -52,19 +58,19 @@ export function CharacterCard({
           {(
             [
               ["Type", character.type],
-              ["Class", character.class],
-              ["Status", character.status],
+              ["Faction", character.faction],
+              ["Memory", character.rarity],
             ] as const
           ).map(([label, value]) => (
             <div key={label}>
-              <dt className="font-mono text-[9px] uppercase tracking-[0.25em] text-white/40">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/60">
                 {label}
               </dt>
               <dd className="font-mono text-xs text-white/85">{value}</dd>
             </div>
           ))}
         </dl>
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/60 border-t border-white/15 pt-3">
+        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/80 border-t border-white/15 pt-3">
           View Profile →
         </span>
       </div>

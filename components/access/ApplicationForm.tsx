@@ -84,7 +84,7 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
     }
   }
 
-  const inputBase = "w-full bg-white/5 border rounded px-4 py-3 text-white placeholder:text-white/35 text-sm focus:outline-none transition-colors";
+  const inputBase = "w-full bg-white/5 border rounded-sm px-4 py-3 text-white placeholder:text-white/35 text-sm focus:outline-none transition-colors";
   const inputOk = "border-white/10 focus:border-white/25";
   const inputErr = "border-red-500/40";
 
@@ -94,7 +94,7 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2">
           <label className="block text-sm font-semibold text-white/60 mb-1.5">
-            Solana Wallet Address <span className="text-white/40">*</span>
+            Solana Wallet Address <span className="text-white/60">*</span>
           </label>
           <input
             value={form.wallet_address}
@@ -107,7 +107,7 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
 
         <div>
           <label className="block text-sm font-semibold text-white/60 mb-1.5">
-            X (Twitter) Username <span className="text-white/40">*</span>
+            X (Twitter) Username <span className="text-white/60">*</span>
           </label>
           <input
             value={form.twitter_handle}
@@ -120,7 +120,7 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
 
         <div>
           <label className="block text-sm font-semibold text-white/60 mb-1.5">
-            Discord Username <span className="text-white/40">*</span>
+            Discord Username <span className="text-white/60">*</span>
           </label>
           <input
             value={form.discord_handle}
@@ -134,7 +134,7 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
 
       {/* Acknowledgement */}
       <div>
-        <label className={`flex items-start gap-3 p-4 rounded border cursor-pointer transition-colors ${errors.ack_opensea_only ? "border-red-500/30 bg-red-500/5" : "border-white/10 bg-white/[0.02] hover:border-white/20"}`}>
+        <label className={`flex items-start gap-3 p-4 rounded-sm border cursor-pointer transition-colors ${errors.ack_opensea_only ? "border-red-500/30 bg-red-500/5" : "border-white/10 bg-white/[0.02] hover:border-white/20"}`}>
           <input
             type="checkbox"
             checked={form.ack_opensea_only}
@@ -152,7 +152,7 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
       </div>
 
       {submitState === "error" && (
-        <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded">
+        <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-sm">
           <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
           <p className="text-red-400 text-sm">{errorMessage}</p>
         </div>
@@ -161,7 +161,7 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
       <button
         type="submit"
         disabled={submitState === "loading"}
-        className="w-full py-4 rounded bg-white text-black font-bold text-base hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        className="w-full py-4 rounded-sm bg-white text-black font-bold text-base hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
       >
         {submitState === "loading" ? (
           <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</>

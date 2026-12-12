@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function RulesPage() {
   return (
     <div className="max-w-3xl">
-      <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-white/40">
+      <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-white/60">
         Rules v{RULES_VERSION} · updated {RULES_UPDATED}
       </p>
       <h1 className="tracking-display mb-10 text-4xl font-bold uppercase leading-[1.05] text-white sm:text-6xl">
@@ -18,7 +18,7 @@ export default function RulesPage() {
 
       <div className="mb-14 overflow-x-auto rounded-sm border border-white/[0.07]">
         <table className="w-full text-left text-sm">
-          <thead className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">
+          <thead className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
             <tr className="border-b border-white/[0.06]">
               <th className="px-4 py-3 font-normal">Quest class</th>
               <th className="px-4 py-3 font-normal">XP</th>
@@ -41,7 +41,7 @@ export default function RulesPage() {
         {RULE_SECTIONS.map((s, i) => (
           <section key={s.title}>
             <h2 className="mb-4 flex items-baseline gap-3 text-2xl font-bold uppercase text-white">
-              <span className="font-mono text-sm text-white/25">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-sm text-white/55">{String(i + 1).padStart(2, "0")}</span>
               {s.title}
             </h2>
             <ul className="space-y-3">

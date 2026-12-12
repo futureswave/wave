@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Minus } from "lucide-react";
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-white/40">{children}</p>;
+  return <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-white/60">{children}</p>;
 }
 
 export function Panel({ children, className = "" }: { children?: React.ReactNode; className?: string }) {
@@ -15,7 +15,7 @@ export function RankDelta({ delta }: { delta: number | null }) {
   if (delta === null) {
     return <span className="font-mono text-[10px] uppercase tracking-widest text-signal">new</span>;
   }
-  if (delta === 0) return <Minus className="h-3 w-3 text-white/20" aria-label="No change" />;
+  if (delta === 0) return <Minus className="h-3 w-3 text-white/50" aria-label="No change" />;
   const up = delta > 0;
   const Icon = up ? ArrowUp : ArrowDown;
   return (

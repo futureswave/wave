@@ -76,7 +76,7 @@ export function WhitelistForm() {
 
   if (submitState === "success") {
     return (
-      <div className="bg-green-500/10 border border-green-500/30 rounded-2xl p-8 text-center">
+      <div className="bg-green-500/10 border border-green-500/30 rounded-sm p-8 text-center">
         <CheckCircle className="w-12 h-12 text-green-400 mx-auto mb-4" />
         <h2 className="text-2xl font-bold text-white mb-2">You&apos;re on the list!</h2>
         <p className="text-slate-400 mb-6 text-sm leading-relaxed">
@@ -93,7 +93,7 @@ export function WhitelistForm() {
 
   if (submitState === "duplicate") {
     return (
-      <div className="bg-blue-500/10 border border-blue-500/30 rounded-2xl p-8 text-center">
+      <div className="bg-blue-500/10 border border-blue-500/30 rounded-sm p-8 text-center">
         <CheckCircle className="w-12 h-12 text-blue-400 mx-auto mb-4" />
         <h2 className="text-2xl font-bold text-white mb-2">Already submitted!</h2>
         <p className="text-slate-400 text-sm">
@@ -107,7 +107,7 @@ export function WhitelistForm() {
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       {/* Top error */}
       {submitState === "error" && (
-        <div className="flex items-start gap-3 bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+        <div className="flex items-start gap-3 bg-red-500/10 border border-red-500/30 rounded-sm p-4">
           <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
           <div>
             <p className="text-red-400 font-semibold text-sm">Submission failed</p>
@@ -117,7 +117,7 @@ export function WhitelistForm() {
       )}
 
       {submitState === "rate_limited" && (
-        <div className="flex items-start gap-3 bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4">
+        <div className="flex items-start gap-3 bg-yellow-500/10 border border-yellow-500/30 rounded-sm p-4">
           <AlertCircle className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
           <p className="text-yellow-300 text-sm">Too many submissions. Please wait a few minutes and try again.</p>
         </div>
@@ -135,7 +135,7 @@ export function WhitelistForm() {
           value={form.wallet_address}
           onChange={handleChange}
           placeholder="Your Solana wallet address"
-          className={`w-full bg-[#10101e] border rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:ring-2 transition-colors font-mono ${
+          className={`w-full bg-[#10101e] border rounded-sm px-4 py-3 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:ring-2 transition-colors font-mono ${
             errors.wallet_address
               ? "border-red-500/60 focus:ring-red-500/40"
               : "border-white/10 focus:ring-purple-500/40 focus:border-purple-500/50"
@@ -164,7 +164,7 @@ export function WhitelistForm() {
             value={form.twitter_handle}
             onChange={handleChange}
             placeholder="yourhandle"
-            className={`w-full bg-[#10101e] border rounded-xl pl-8 pr-4 py-3 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:ring-2 transition-colors ${
+            className={`w-full bg-[#10101e] border rounded-sm pl-8 pr-4 py-3 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:ring-2 transition-colors ${
               errors.twitter_handle
                 ? "border-red-500/60 focus:ring-red-500/40"
                 : "border-white/10 focus:ring-purple-500/40 focus:border-purple-500/50"
@@ -191,7 +191,7 @@ export function WhitelistForm() {
           value={form.discord_handle}
           onChange={handleChange}
           placeholder="username or username#1234"
-          className={`w-full bg-[#10101e] border rounded-xl px-4 py-3 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:ring-2 transition-colors ${
+          className={`w-full bg-[#10101e] border rounded-sm px-4 py-3 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:ring-2 transition-colors ${
             errors.discord_handle
               ? "border-red-500/60 focus:ring-red-500/40"
               : "border-white/10 focus:ring-purple-500/40 focus:border-purple-500/50"
@@ -213,7 +213,7 @@ export function WhitelistForm() {
             name="ack_opensea_only"
             checked={form.ack_opensea_only}
             onChange={handleChange}
-            className="mt-0.5 w-4 h-4 rounded border-white/20 bg-[#10101e] accent-purple-500 cursor-pointer"
+            className="mt-0.5 w-4 h-4 rounded-sm border-white/20 bg-[#10101e] accent-purple-500 cursor-pointer"
           />
           <span className={`text-sm leading-relaxed ${errors.ack_opensea_only ? "text-red-400" : "text-slate-400 group-hover:text-slate-300 transition-colors"}`}>
             I understand that minting happens{" "}
@@ -231,7 +231,7 @@ export function WhitelistForm() {
       <button
         type="submit"
         disabled={submitState === "loading"}
-        className="w-full bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-pink-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl transition-all duration-300 shadow-lg shadow-purple-900/40 flex items-center justify-center gap-2"
+        className="w-full bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-pink-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-4 rounded-sm transition-all duration-300 shadow-lg shadow-purple-900/40 flex items-center justify-center gap-2"
       >
         {submitState === "loading" ? (
           <>

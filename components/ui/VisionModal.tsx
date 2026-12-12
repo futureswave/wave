@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 
@@ -17,7 +17,11 @@ interface VisionModalProps {
 }
 
 export function VisionModal({ card, onClose }: VisionModalProps) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
     document.body.style.overflow = "hidden";
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -26,6 +30,7 @@ export function VisionModal({ card, onClose }: VisionModalProps) {
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKey);
+      previous?.focus();
     };
   }, [onClose]);
 
@@ -33,9 +38,12 @@ export function VisionModal({ card, onClose }: VisionModalProps) {
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={card.title}
     >
       <div
-        className="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl animate-vision-modal"
+        className="relative w-full max-w-sm rounded-sm overflow-hidden border border-white/10 shadow-2xl animate-vision-modal"
         style={{ maxHeight: "80vh" }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -51,17 +59,18 @@ export function VisionModal({ card, onClose }: VisionModalProps) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
 
           <button
+            ref={closeRef}
             onClick={onClose}
-            className="absolute top-4 right-4 p-1.5 rounded-full bg-black/50 text-white/60 hover:text-white hover:bg-black/80 transition-colors"
+            className="absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white/80 hover:text-white hover:bg-black/80 transition-colors"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
 
           <div className="absolute bottom-0 left-0 right-0 p-6">
-            <p className="text-white/20 font-mono text-5xl font-bold leading-none mb-3">{card.num}</p>
+            <p className="text-white/60 font-mono text-5xl font-bold leading-none mb-3">{card.num}</p>
             <h3 className="text-white font-bold text-2xl tracking-wide mb-2">{card.title}</h3>
-            <p className="text-white/60 text-sm leading-relaxed">{card.description}</p>
+            <p className="text-white/80 text-sm leading-relaxed">{card.description}</p>
           </div>
         </div>
       </div>

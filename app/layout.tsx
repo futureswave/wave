@@ -68,11 +68,17 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-16 focus:top-3 focus:z-[10000] focus:rounded-sm focus:bg-white focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-[0.18em] focus:text-black"
+        >
+          Skip to content
+        </a>
         <SmoothScroll />
         <IntroScreen />
         <Sidebar />
         <div className="relative z-10 pl-14 flex flex-col min-h-screen">
-          <main className="flex-1">
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
           <Footer />

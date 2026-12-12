@@ -44,7 +44,7 @@ export default function AboutPage() {
 
         {/* Featured image — framed, contained */}
         <div className="mb-16">
-          <div className="relative w-full aspect-[16/7] overflow-hidden rounded border border-white/[0.07] shadow-[0_8px_48px_rgba(0,0,0,0.7)]">
+          <div className="relative w-full aspect-[16/7] overflow-hidden rounded-sm border border-white/[0.07] shadow-[0_8px_48px_rgba(0,0,0,0.7)]">
             <Image
               src="/images/optimized/about.webp"
               fill
@@ -59,22 +59,22 @@ export default function AboutPage() {
 
         {/* Content */}
         <section className="mb-16 space-y-6">
-          <div className="bg-[#111111] border border-white/5 rounded p-6">
+          <div className="bg-[#111111] border border-white/5 rounded-sm p-6">
             <p className="text-white/60 leading-relaxed">
               For us, leadership is not a goal, but a responsibility. Because leadership requires vision, courage, and continuous growth.
             </p>
           </div>
-          <div className="bg-[#111111] border border-white/5 rounded p-6">
+          <div className="bg-[#111111] border border-white/5 rounded-sm p-6">
             <p className="text-white/60 leading-relaxed">
               A high-quality appearance equates to high-quality brand value. That is why Vanth was created with a professional artistic approach to ensure the highest quality.
             </p>
           </div>
-          <div className="bg-[#111111] border border-white/5 rounded p-6">
+          <div className="bg-[#111111] border border-white/5 rounded-sm p-6">
             <p className="text-white/60 leading-relaxed">
               We are proud to passionately deliver game integrations, reward-focused events, AI tools, and even more revolutionary experiences.
             </p>
           </div>
-          <div className="bg-[#111111] border border-white/5 rounded p-6">
+          <div className="bg-[#111111] border border-white/5 rounded-sm p-6">
             <p className="text-white/60 leading-relaxed">
               Owning Vanth is not merely about owning an asset. It means possessing your digital passport to the Vanth universe. This passport is the key to accessing countless opportunities, experiences, and privileges within our ecosystem.
             </p>
@@ -82,9 +82,9 @@ export default function AboutPage() {
         </section>
 
         {/* CTA */}
-        <div className="bg-white/[0.04] border border-white/8 rounded p-8 text-center mb-16">
+        <div className="bg-white/[0.04] border border-white/8 rounded-sm p-8 text-center mb-16">
           <h2 className="text-xl font-bold text-white mb-2">Verify Official Links</h2>
-          <p className="text-white/40 text-sm mb-6">
+          <p className="text-white/60 text-sm mb-6">
             Always use links from this site. Never trust links from DMs or unofficial sources.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

@@ -62,12 +62,12 @@ export default async function PublicPassportPage({ params }: { params: Promise<{
     <div className="mx-auto max-w-3xl">
       <div className="relative overflow-hidden rounded-sm border border-white/[0.07] bg-[#0f0f0f]/90 p-6 sm:p-10">
         <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-signal/10 blur-3xl" aria-hidden />
-        <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-white/40">Vanth Passport</p>
+        <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-white/60">Vanth Passport</p>
         <div className="mb-10 flex items-center gap-4">
           <Glyph seed={shortWallet(p.user.wallet)} size={64} />
           <div className="min-w-0">
             <h1 className="truncate text-3xl font-bold text-white sm:text-4xl">{name}</h1>
-            <p className="font-mono text-xs text-white/35">
+            <p className="font-mono text-xs text-white/60">
               {shortWallet(p.user.wallet)} · since {new Date(p.user.created_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
             </p>
           </div>
@@ -80,7 +80,7 @@ export default async function PublicPassportPage({ params }: { params: Promise<{
             { label: "Level", value: `${level.level} · ${level.title}` },
           ].map((s) => (
             <div key={s.label}>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">{s.label}</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">{s.label}</p>
               <p className="mt-1 font-mono text-xl font-bold text-white sm:text-2xl">{s.value}</p>
             </div>
           ))}
@@ -92,7 +92,7 @@ export default async function PublicPassportPage({ params }: { params: Promise<{
       </div>
 
       <div className="mt-6 rounded-sm border border-white/[0.07] bg-[#0f0f0f]/90">
-        <p className="border-b border-white/[0.06] px-5 py-4 font-mono text-xs uppercase tracking-[0.3em] text-white/40">
+        <p className="border-b border-white/[0.06] px-5 py-4 font-mono text-xs uppercase tracking-[0.3em] text-white/60">
           Completed quests
         </p>
         {p.completions.length === 0 ? (
@@ -113,7 +113,7 @@ export default async function PublicPassportPage({ params }: { params: Promise<{
       </div>
 
       <p className="mt-8 text-center">
-        <Link href="/verse" className="font-mono text-xs uppercase tracking-widest text-white/40 hover:text-white">
+        <Link href="/verse" className="font-mono text-xs uppercase tracking-widest text-white/60 hover:text-white">
           ← Back to the leaderboard
         </Link>
       </p>

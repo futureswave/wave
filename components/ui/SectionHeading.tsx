@@ -29,7 +29,7 @@ export function SectionHeading({
     >
       <div className={centered ? "" : "max-w-2xl"}>
         {eyebrow && (
-          <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/40 mb-3">
+          <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/60 mb-3">
             {eyebrow}
           </p>
         )}
@@ -38,7 +38,7 @@ export function SectionHeading({
         </h2>
         {lead && (
           <p
-            className={`text-white/55 text-base sm:text-lg leading-relaxed mt-4 text-pretty ${
+            className={`text-white/70 text-base sm:text-lg leading-relaxed mt-4 text-pretty ${
               centered ? "max-w-2xl mx-auto" : ""
             }`}
           >

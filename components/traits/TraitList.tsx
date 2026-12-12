@@ -59,7 +59,7 @@ export function TraitList({ items, caption, selected, onSelect }: Props) {
               </span>
               <span
                 className={`truncate text-sm ${
-                  none ? "italic text-white/35" : "text-white/70"
+                  none ? "italic text-white/60" : "text-white/70"
                 } group-hover:text-white`}
                 title={item.name}
               >

@@ -31,7 +31,7 @@ function NameCell({ r }: { r: LeaderRow }) {
       <Glyph seed={r.short} />
       <span className="min-w-0">
         <span className="block truncate text-sm font-semibold text-white">{rowName(r)}</span>
-        {r.name && <span className="block font-mono text-[11px] text-white/30">{r.short}</span>}
+        {r.name && <span className="block font-mono text-[11px] text-white/55">{r.short}</span>}
       </span>
     </span>
   );
@@ -65,7 +65,7 @@ function Podium({ rows }: { rows: LeaderRow[] }) {
           </div>
           <NameCell r={r} />
           <p className="mt-3 font-mono text-sm text-white/60">
-            {formatXp(r.xp)} <span className="text-white/30">XP</span>
+            {formatXp(r.xp)} <span className="text-white/55">XP</span>
           </p>
         </Panel>
       ))}
@@ -100,7 +100,7 @@ function YourRank() {
             <span className="font-mono text-4xl font-bold text-white">#{me.rank}</span>
             <RankDelta delta={me.delta} />
           </div>
-          <p className="mb-5 font-mono text-xs text-white/40">
+          <p className="mb-5 font-mono text-xs text-white/60">
             {formatXp(me.seasonXp)} XP · of {formatXp(me.totalRanked)} ranked
           </p>
           <ul className="mb-5 space-y-1">
@@ -125,7 +125,7 @@ function YourRank() {
         </p>
       )}
       <div className="mb-5">
-        <div className="mb-1.5 flex justify-between font-mono text-[11px] text-white/40">
+        <div className="mb-1.5 flex justify-between font-mono text-[11px] text-white/60">
           <span>
             LVL {level.level} · {level.title}
           </span>
@@ -209,7 +209,7 @@ export function LeaderboardView() {
         <div className="flex flex-wrap items-center gap-4">
           {countdown && (
             <div className="font-mono">
-              <p className="text-[10px] uppercase tracking-[0.25em] text-white/35">Season ends in</p>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-white/60">Season ends in</p>
               <p className="text-2xl font-bold text-white">{countdown.label}</p>
             </div>
           )}
@@ -234,7 +234,7 @@ export function LeaderboardView() {
                   onClick={() => setScope(s)}
                   disabled={s === "season" && !season && data !== null}
                   className={`rounded-sm px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
-                    (data?.scope ?? scope) === s ? "bg-white/10 text-white" : "text-white/40 hover:text-white/70"
+                    (data?.scope ?? scope) === s ? "bg-white/10 text-white" : "text-white/60 hover:text-white/70"
                   }`}
                 >
                   {s === "season" ? "Season" : "All-time"}
@@ -249,13 +249,13 @@ export function LeaderboardView() {
                 if (query.trim()) trackEvent("verse_leaderboard_search");
               }}
             >
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/30" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/55" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search wallet or alias"
                 aria-label="Search wallet or alias"
-                className="h-9 w-full rounded-sm border border-white/10 bg-black/40 pl-9 pr-9 font-mono text-xs text-white placeholder:text-white/25 focus:border-signal/60 focus:outline-none sm:w-72"
+                className="h-9 w-full rounded-sm border border-white/10 bg-black/40 pl-9 pr-9 font-mono text-xs text-white placeholder:text-white/45 focus:border-signal/60 focus:outline-none sm:w-72"
               />
               {search && (
                 <button
@@ -265,7 +265,7 @@ export function LeaderboardView() {
                     setSearch("");
                   }}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-white/30 hover:text-white"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-white/55 hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -300,7 +300,7 @@ export function LeaderboardView() {
             <>
               {showPodium && <Podium rows={rows.slice(0, 3)} />}
               <Panel>
-                <div className="grid grid-cols-[3rem_1fr_auto] gap-3 border-b border-white/[0.06] px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/30 sm:grid-cols-[3.5rem_1fr_5rem_6rem_3.5rem]">
+                <div className="grid grid-cols-[3rem_1fr_auto] gap-3 border-b border-white/[0.06] px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/55 sm:grid-cols-[3.5rem_1fr_5rem_6rem_3.5rem]">
                   <span>Rank</span>
                   <span>Member</span>
                   <span className="hidden text-right sm:block">Quests</span>
@@ -317,7 +317,7 @@ export function LeaderboardView() {
                     >
                       <span className="font-mono text-sm text-white/50">{r.rank}</span>
                       <NameCell r={r} />
-                      <span className="hidden text-right font-mono text-xs text-white/40 sm:block">{r.quests}</span>
+                      <span className="hidden text-right font-mono text-xs text-white/60 sm:block">{r.quests}</span>
                       <span className="text-right font-mono text-sm text-white">{formatXp(r.xp)}</span>
                       <span className="hidden justify-end sm:flex">
                         <RankDelta delta={r.delta} />
@@ -341,7 +341,7 @@ export function LeaderboardView() {
             </>
           )}
 
-          <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-white/30">
+          <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-white/55">
             {data && <span>Updated {new Date(data.updatedAt).toLocaleTimeString()}</span>}
             <Link href="/verse/rules" className="underline-offset-4 hover:text-white/60 hover:underline">
               How scoring works

@@ -73,7 +73,7 @@ export default async function CharacterPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
           {/* Full artwork */}
-          <div className="relative aspect-[3/4] rounded-xl overflow-hidden border border-white/10 bg-[#111111]">
+          <div className="relative aspect-[3/4] rounded-sm overflow-hidden border border-white/10 bg-[#111111]">
             <Image
               src={character.image}
               alt={`VANTH ${character.num}`}
@@ -88,14 +88,14 @@ export default async function CharacterPage({
             <h1 className="text-4xl sm:text-6xl font-bold text-white uppercase tracking-display">
               VANTH {character.num}
             </h1>
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/40 mt-3">
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/60 mt-3">
               {character.status}
             </p>
 
             <dl className="grid grid-cols-2 gap-x-6 gap-y-5 mt-10 pt-8 border-t border-white/10">
               {facts.map(([label, value]) => (
                 <div key={label}>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40 mb-1">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/60 mb-1">
                     {label}
                   </dt>
                   <dd className="font-mono text-sm text-white/85">{value}</dd>
@@ -104,23 +104,23 @@ export default async function CharacterPage({
             </dl>
 
             <section className="mt-10 pt-8 border-t border-white/10">
-              <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/40 mb-3">
+              <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/60 mb-3">
                 Lore
               </h2>
               <p className="text-white/60 leading-relaxed">{character.lore}</p>
             </section>
 
             <section className="mt-10 pt-8 border-t border-white/10">
-              <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/40 mb-4">
+              <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/60 mb-4">
                 Traits
               </h2>
               <ul className="grid grid-cols-2 gap-2">
                 {character.traits.map((trait) => (
                   <li
                     key={trait.label}
-                    className="rounded border border-white/8 bg-white/[0.02] px-4 py-3"
+                    className="rounded-sm border border-white/8 bg-white/[0.02] px-4 py-3"
                   >
-                    <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-white/40">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-white/60">
                       {trait.label}
                     </p>
                     <p className="font-mono text-sm text-white/85 mt-1">

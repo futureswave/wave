@@ -1,6 +1,5 @@
 import { Palette, Fingerprint, Globe } from "lucide-react";
-import { MagicCard } from "@/components/ui/magic-card";
-import { BorderBeam } from "@/components/ui/border-beam";
+import { Card } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 // PRD 7.03 — the three pillars.
@@ -32,33 +31,20 @@ export function WhatIsVanth() {
         eyebrow="What is VANTH?"
         title="More than a collection"
         lead="VANTH is not just something you own. It is something you become part of."
+        align="left"
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <ul className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {PILLARS.map((pillar) => (
-          <MagicCard
-            key={pillar.title}
-            gradientColor="#1a1a1a"
-            gradientOpacity={1}
-            className="relative rounded border-white/8 bg-[#111111] overflow-hidden"
-          >
-            <div className="p-7">
-              <pillar.icon className="w-8 h-8 text-white/70 mb-5" />
-              <h3 className="text-xl font-bold text-white uppercase tracking-display mb-3">
-                {pillar.title}
-              </h3>
-              <p className="text-white/55 leading-relaxed">{pillar.description}</p>
-            </div>
-            <BorderBeam
-              colorFrom="rgba(255,255,255,0.2)"
-              colorTo="rgba(255,255,255,0.04)"
-              size={150}
-              duration={14}
-              borderWidth={1}
-            />
-          </MagicCard>
+          <Card key={pillar.title} as="li">
+            <pillar.icon className="w-7 h-7 text-white/80 mb-5" aria-hidden />
+            <h3 className="text-xl font-bold text-white uppercase tracking-display mb-3">
+              {pillar.title}
+            </h3>
+            <p className="text-white/65 leading-relaxed">{pillar.description}</p>
+          </Card>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

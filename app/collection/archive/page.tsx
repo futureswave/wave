@@ -33,7 +33,7 @@ export default function CollectionArchivePage() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <header className="mb-12">
-          <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/40 mb-3">
+          <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/60 mb-3">
             The First Generation
           </p>
           <h1 className="text-4xl sm:text-6xl font-bold text-white uppercase tracking-display mb-4">

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ComingSoonBadge } from "@/components/ui/TBABadge";
@@ -32,6 +32,23 @@ function isActive(pathname: string, href: string) {
 export function Sidebar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
+
+  // Drawer: focus moves in on open, Esc closes it, focus returns to the menu button.
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    const menu = menuRef.current;
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      menu?.focus();
+    };
+  }, [open]);
 
   if (pathname.startsWith("/admin")) return null;
 
@@ -39,9 +56,12 @@ export function Sidebar() {
     <>
       <aside className="fixed left-0 top-0 h-screen w-14 bg-[#0a0a0a] border-r border-white/[0.06] z-50 flex flex-col items-center py-5">
         <button
+          ref={menuRef}
           onClick={() => setOpen(true)}
-          className="p-2 text-white/40 hover:text-white transition-colors"
+          className="flex h-11 w-11 items-center justify-center text-white/70 hover:text-white transition-colors"
           aria-label="Open menu"
+          aria-expanded={open}
+          aria-controls="site-drawer"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -56,28 +76,44 @@ export function Sidebar() {
           />
         </Link>
 
-        <nav className="flex-1 flex flex-col items-center justify-center gap-3 mt-4">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              title={link.label}
-              className={`w-1 h-1 rounded-full transition-all duration-200 ${
-                isActive(pathname, link.href)
-                  ? "bg-white scale-150"
-                  : "bg-white/20 hover:bg-white/50"
-              }`}
-            />
-          ))}
+        <nav className="flex-1 flex flex-col items-center justify-center mt-4" aria-label="Primary">
+          {NAV_LINKS.map((link) => {
+            const active = isActive(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-label={link.label}
+                aria-current={active ? "page" : undefined}
+                className="group relative flex h-9 w-11 items-center justify-center"
+              >
+                <span
+                  aria-hidden
+                  className={`rounded-full transition-all duration-200 ${
+                    active
+                      ? "h-1.5 w-1.5 bg-white"
+                      : "h-1 w-1 bg-white/35 group-hover:bg-white group-focus-visible:bg-white"
+                  }`}
+                />
+                {/* Label slides out on hover and keyboard focus. */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute left-full ml-2 whitespace-nowrap rounded-sm border border-white/10 bg-[#0a0a0a] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-white opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0"
+                >
+                  {link.label}
+                </span>
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex flex-col items-center gap-3 pb-1">
           <Link
             href="/stake"
-            title="Stake"
-            className="text-[9px] font-mono text-white/25 hover:text-white/50 transition-colors tracking-widest uppercase"
+            aria-label="Sync (staking)"
+            className="flex h-11 w-11 items-center justify-center text-[10px] font-mono text-white/60 hover:text-white transition-colors tracking-widest uppercase"
           >
-            STK
+            Sync
           </Link>
         </div>
       </aside>
@@ -95,6 +131,10 @@ export function Sidebar() {
             />
 
             <motion.div
+              id="site-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site menu"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
@@ -102,8 +142,9 @@ export function Sidebar() {
               className="fixed inset-y-0 left-0 w-72 z-[100] bg-[#0a0a0a] border-r border-white/[0.06] flex flex-col"
             >
               <button
+                ref={closeRef}
                 onClick={() => setOpen(false)}
-                className="absolute top-5 right-4 p-2 text-white/40 hover:text-white transition-colors"
+                className="absolute top-4 right-3 flex h-11 w-11 items-center justify-center text-white/70 hover:text-white transition-colors"
                 aria-label="Close menu"
               >
                 <X className="w-6 h-6" />
@@ -137,10 +178,11 @@ export function Sidebar() {
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
+                      aria-current={isActive(pathname, link.href) ? "page" : undefined}
                       className={`block text-4xl font-bold tracking-tight leading-tight transition-colors duration-150 ${
                         isActive(pathname, link.href)
                           ? "text-white"
-                          : "text-white/25 hover:text-white/70"
+                          : "text-white/45 hover:text-white"
                       }`}
                     >
                       {link.label}
@@ -154,10 +196,10 @@ export function Sidebar() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className={`font-mono text-xs tracking-widest uppercase transition-colors ${
+                      className={`inline-flex min-h-11 items-center font-mono text-xs tracking-widest uppercase transition-colors ${
                         pathname === link.href
-                          ? "text-white/70"
-                          : "text-white/30 hover:text-white/60"
+                          ? "text-white"
+                          : "text-white/60 hover:text-white"
                       }`}
                     >
                       {link.label}
@@ -170,15 +212,15 @@ export function Sidebar() {
                 <Link
                   href="/stake"
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 px-4 py-2 text-sm font-mono border border-white/10 text-white/40 hover:border-white/20 hover:text-white/60 transition-all rounded w-fit"
+                  className="flex min-h-11 items-center gap-2 px-4 text-sm font-mono border border-white/15 text-white/70 hover:border-white/40 hover:text-white transition-all rounded-sm w-fit"
                 >
-                  Stake <ComingSoonBadge />
+                  Sync <ComingSoonBadge />
                 </Link>
 
                 <Link
                   href="/whitelist"
                   onClick={() => setOpen(false)}
-                  className="px-5 py-2 text-sm font-bold bg-white text-black hover:bg-white/90 transition-colors rounded w-fit"
+                  className="flex min-h-11 items-center px-5 font-mono text-xs font-bold uppercase tracking-[0.18em] bg-white text-black hover:-translate-y-px active:translate-y-px transition-transform rounded-sm w-fit"
                 >
                   Request Access
                 </Link>

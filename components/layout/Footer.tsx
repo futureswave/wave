@@ -11,15 +11,15 @@ export function Footer() {
           {/* Brand */}
           <div className="flex-1 max-w-xs">
             <div className="flex items-center gap-2 mb-3">
-              <Image src="/images/gallery/logo.png" width={24} height={24} alt="VANTH" className="opacity-70" />
+              <Image src="/images/gallery/logo.png" width={24} height={24} alt="" className="opacity-80" />
               <span className="text-lg font-bold tracking-[0.2em] text-white/80 font-mono">VANTH</span>
             </div>
-            <p className="text-white/50 text-sm leading-relaxed mb-4">
+            <p className="text-white/70 text-sm leading-relaxed mb-4">
               {SITE_CONFIG.tagline}
             </p>
             <Link
               href="/whitelist"
-              className="inline-flex items-center px-4 py-2 text-xs font-bold tracking-wide bg-white text-black hover:bg-white/90 hover:shadow-[0_0_24px_rgba(124,58,237,0.35)] transition-[background-color,box-shadow] rounded-sm"
+              className="inline-flex min-h-11 items-center px-5 font-mono text-xs font-bold uppercase tracking-[0.18em] bg-white text-black hover:-translate-y-px active:translate-y-px transition-transform rounded-sm"
             >
               Request Access
             </Link>
@@ -29,10 +29,12 @@ export function Footer() {
           <div className="flex gap-12">
             {/* Navigation */}
             <div>
-              <h4 className="text-xs font-mono text-white/40 uppercase tracking-widest mb-3">Pages</h4>
-              <ul className="space-y-2">
+              <p className="text-xs font-mono text-white/60 uppercase tracking-widest mb-2">Pages</p>
+              <ul>
                 {[
                   ["Vision", "/vision"],
+                  ["Universe", "/universe"],
+                  ["Sync", "/stake"],
                   ["Verse Leaderboard", "/verse"],
                   ["Quests", "/verse/quests"],
                   ["The Collective", "/collective"],
@@ -40,7 +42,7 @@ export function Footer() {
                   ["FAQ", "/faq"],
                 ].map(([label, href]) => (
                   <li key={href}>
-                    <Link href={href} className="text-white/50 hover:text-white text-sm transition-colors">
+                    <Link href={href} className="inline-flex min-h-10 items-center text-white/70 hover:text-white text-sm transition-colors">
                       {label}
                     </Link>
                   </li>
@@ -50,27 +52,27 @@ export function Footer() {
 
             {/* Community */}
             <div>
-              <h4 className="text-xs font-mono text-white/40 uppercase tracking-widest mb-3">Community</h4>
-              <ul className="space-y-2">
+              <p className="text-xs font-mono text-white/60 uppercase tracking-widest mb-2">Community</p>
+              <ul>
                 <li>
                   <a href={SOCIAL_LINKS.x.url} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-white/50 hover:text-white text-sm transition-colors">
-                    <ExternalLink className="w-3 h-3" /> X (Twitter)
+                    className="flex min-h-10 items-center gap-2 text-white/70 hover:text-white text-sm transition-colors">
+                    <ExternalLink className="w-3 h-3" aria-hidden /> X (Twitter)
                   </a>
                 </li>
                 <li>
                   <a href={SOCIAL_LINKS.discord.url} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-white/50 hover:text-white text-sm transition-colors">
-                    <ExternalLink className="w-3 h-3" /> Discord
+                    className="flex min-h-10 items-center gap-2 text-white/70 hover:text-white text-sm transition-colors">
+                    <ExternalLink className="w-3 h-3" aria-hidden /> Discord
                   </a>
                 </li>
                 <li>
-                  <Link href="/social" className="text-white/50 hover:text-white text-sm transition-colors">
+                  <Link href="/social" className="inline-flex min-h-10 items-center text-white/70 hover:text-white text-sm transition-colors">
                     Official Links
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#security" className="text-white/50 hover:text-white text-sm transition-colors">
+                  <Link href="/#security" className="inline-flex min-h-10 items-center text-white/70 hover:text-white text-sm transition-colors">
                     Security
                   </Link>
                 </li>
@@ -81,10 +83,10 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-5 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-white/40 text-xs font-mono">
+          <p className="text-white/60 text-xs font-mono">
             © 2026 VANTH · All rights reserved
           </p>
-          <p className="text-white/35 text-xs font-mono">
+          <p className="text-white/60 text-xs font-mono">
             Mint Venue: {SITE_CONFIG.mintVenue ?? "TBA"}
           </p>
         </div>

@@ -42,11 +42,11 @@ export function ConnectWallet({ compact = false }: { compact?: boolean }) {
         >
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
           {me.displayName ?? shortWallet(me.wallet)}
-          <ChevronDown className="h-3 w-3 text-white/40" />
+          <ChevronDown className="h-3 w-3 text-white/60" />
         </button>
         {open && (
           <div className="absolute right-0 z-30 mt-2 w-52 rounded-sm border border-white/10 bg-[#111] p-1 shadow-xl">
-            <p className="px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-white/30">
+            <p className="px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-white/55">
               {shortWallet(me.wallet)}
             </p>
             <button
@@ -84,8 +84,8 @@ export function ConnectWallet({ compact = false }: { compact?: boolean }) {
       {open && (
         <div className="absolute right-0 z-30 mt-2 w-72 rounded-sm border border-white/10 bg-[#111] p-3 shadow-xl">
           <div className="mb-2 flex items-center justify-between">
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">Select wallet</p>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="text-white/30 hover:text-white">
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/60">Select wallet</p>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="text-white/55 hover:text-white">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -111,7 +111,7 @@ export function ConnectWallet({ compact = false }: { compact?: boolean }) {
                   href={w.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-between rounded-sm border border-white/5 px-3 py-2.5 text-sm text-white/35 transition-colors hover:text-white/60"
+                  className="flex w-full items-center justify-between rounded-sm border border-white/5 px-3 py-2.5 text-sm text-white/60 transition-colors hover:text-white/60"
                 >
                   {w.name}
                   <span className="font-mono text-[10px] uppercase tracking-widest">Install</span>
@@ -120,7 +120,7 @@ export function ConnectWallet({ compact = false }: { compact?: boolean }) {
             })}
           </div>
           {error && <p className="mt-3 text-xs text-red-400">{error}</p>}
-          <p className="mt-3 text-[11px] leading-relaxed text-white/35">
+          <p className="mt-3 text-[11px] leading-relaxed text-white/60">
             You will sign a short message to prove wallet ownership. It is not a transaction and costs nothing.
             VANTH never asks for your seed phrase.
           </p>

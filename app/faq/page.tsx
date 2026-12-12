@@ -11,18 +11,18 @@ import { FAQS } from "@/lib/content/faq";
 function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border border-white/5 rounded-xl overflow-hidden">
+    <div className="border border-white/5 rounded-sm overflow-hidden">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-white/3 transition-colors"
         aria-expanded={open}
       >
         <div className="flex items-center gap-3">
-          <span className="text-white/40 text-xs font-mono w-5 shrink-0">{String(index + 1).padStart(2, "0")}</span>
+          <span className="text-white/60 text-xs font-mono w-5 shrink-0">{String(index + 1).padStart(2, "0")}</span>
           <span className="text-sm font-semibold text-white">{q}</span>
         </div>
         <ChevronDown
-          className={`w-4 h-4 text-white/25 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`w-4 h-4 text-white/55 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
       {open && (
@@ -68,8 +68,8 @@ export default function FAQPage() {
         ))}
       </div>
 
-      <div className="mt-10 p-5 rounded bg-white/3 border border-white/8 text-center">
-        <p className="text-white/35 text-sm">
+      <div className="mt-10 p-5 rounded-sm bg-white/3 border border-white/8 text-center">
+        <p className="text-white/60 text-sm">
           Still have questions?{" "}
           <a href={SOCIAL_LINKS.discord.url} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white hover:underline font-semibold transition-colors">
             Join our Discord

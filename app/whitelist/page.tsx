@@ -27,7 +27,7 @@ export default function WhitelistPage() {
       <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-6">
         {/* Header */}
         <div className="text-center mb-10">
-          <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/40 mb-3">
+          <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/60 mb-3">
             Join the early collective
           </p>
           <h1 className="text-4xl sm:text-5xl font-bold uppercase tracking-display text-white mb-4">
@@ -47,11 +47,11 @@ export default function WhitelistPage() {
         <AccessFlow />
 
         {/* Privacy notice */}
-        <div className="bg-[#111111] border border-white/5 rounded p-5">
+        <div className="bg-[#111111] border border-white/5 rounded-sm p-5">
           <div className="flex items-start gap-3">
-            <Shield className="w-4 h-4 text-white/25 shrink-0 mt-0.5" />
+            <Shield className="w-4 h-4 text-white/55 shrink-0 mt-0.5" />
             <div>
-              <h3 className="text-xs font-mono text-white/30 uppercase tracking-wider mb-2">
+              <h3 className="text-xs font-mono text-white/55 uppercase tracking-wider mb-2">
                 Privacy Notice
               </h3>
               <ul className="space-y-1 text-xs text-white/45 leading-relaxed">

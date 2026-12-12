@@ -1,25 +1,20 @@
 import Image from "next/image";
 import { Hero } from "@/components/home/Hero";
 import { TrustBar } from "@/components/home/TrustBar";
-// Hidden while /collection is being reworked:
-// import { CollectionPreview } from "@/components/home/CollectionPreview";
+import { CollectionPreview } from "@/components/home/CollectionPreview";
 import { WhatIsVanth } from "@/components/home/WhatIsVanth";
-// Hidden while /universe is being reworked:
-// import { UniversePortal } from "@/components/home/UniversePortal";
-import { DigitalPassport } from "@/components/home/DigitalPassport";
-import { Collective } from "@/components/home/Collective";
-import { Evolution } from "@/components/home/Evolution";
-import { RoadmapPreview } from "@/components/home/RoadmapPreview";
+import { Factions } from "@/components/home/Factions";
+import { CollectiveSection } from "@/components/home/CollectiveSection";
+import { EvolutionSection } from "@/components/home/EvolutionSection";
 import { RequestAccessCTA } from "@/components/home/RequestAccessCTA";
-import { Security } from "@/components/home/Security";
-import { FAQPreview } from "@/components/home/FAQPreview";
+import { SecurityFAQ } from "@/components/home/SecurityFAQ";
 
-// Section order follows the PRD homepage wireframe:
-// hero → collection → what is VANTH → passport → collective →
-// evolution → vision → request access → security → FAQ.
+// hero → first generation → what is VANTH → factions → passport & collective →
+// evolution & vision → request access → security & FAQ.
 export default function HomePage() {
   return (
     <div className="relative">
+      {/* Page ground below the hero: the key art, held far back so copy reads. */}
       <div
         className="pointer-events-none fixed top-0 right-0 bottom-0 left-14 z-0"
         aria-hidden
@@ -29,25 +24,21 @@ export default function HomePage() {
           alt=""
           fill
           className="object-cover object-center"
-          priority
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-[#0a0a0a]/75" />
+        <div className="absolute inset-0 bg-[#0a0a0a]/92" />
       </div>
 
       <div className="relative z-10">
         <Hero />
         <TrustBar />
-        {/* <CollectionPreview /> */}
+        <CollectionPreview />
         <WhatIsVanth />
-        {/* <UniversePortal /> */}
-        <DigitalPassport />
-        <Collective />
-        <Evolution />
-        <RoadmapPreview />
+        <Factions />
+        <CollectiveSection />
+        <EvolutionSection />
         <RequestAccessCTA />
-        <Security />
-        <FAQPreview />
+        <SecurityFAQ />
       </div>
     </div>
   );

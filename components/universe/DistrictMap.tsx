@@ -15,7 +15,7 @@ export function DistrictMap({ districts }: { districts: District[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-white/10 bg-[#0d0d0d] scanlines">
+      <div className="relative aspect-[16/9] rounded-sm overflow-hidden border border-white/10 bg-[#0d0d0d] scanlines">
         <Image
           src="/images/optimized/background3.webp"
           alt=""
@@ -62,7 +62,7 @@ export function DistrictMap({ districts }: { districts: District[] }) {
       </div>
 
       {active && (
-        <div className="rounded-xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+        <div className="rounded-sm border border-white/10 bg-white/[0.02] p-6 sm:p-8">
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/40 mb-2">
             {active.tagline}
           </p>

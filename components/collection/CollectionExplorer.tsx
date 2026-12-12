@@ -66,7 +66,7 @@ export function CollectionExplorer({
               key={g.key}
               onClick={() => selectGroup(g.key)}
               aria-pressed={group === g.key}
-              className={`px-4 py-2 rounded font-mono text-xs uppercase tracking-widest border transition-colors ${
+              className={`px-4 py-2 rounded-sm font-mono text-xs uppercase tracking-widest border transition-colors ${
                 group === g.key
                   ? "border-white/60 bg-white text-black"
                   : "border-white/12 text-white/50 hover:text-white hover:border-white/35"
@@ -84,10 +84,10 @@ export function CollectionExplorer({
                 key={v}
                 onClick={() => setValue(value === v ? null : v)}
                 aria-pressed={value === v}
-                className={`px-3 py-1.5 rounded font-mono text-[11px] uppercase tracking-widest border transition-colors ${
+                className={`px-3 py-1.5 rounded-sm font-mono text-[11px] uppercase tracking-widest border transition-colors ${
                   value === v
                     ? "border-white/50 text-white bg-white/10"
-                    : "border-white/10 text-white/40 hover:text-white/80 hover:border-white/25"
+                    : "border-white/10 text-white/60 hover:text-white/80 hover:border-white/25"
                 }`}
               >
                 {v}
@@ -96,7 +96,7 @@ export function CollectionExplorer({
           </div>
         )}
 
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/35 pt-1">
+        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/60 pt-1">
           {visible.length} {visible.length === 1 ? "signature" : "signatures"}
         </p>
       </div>
@@ -112,7 +112,7 @@ export function CollectionExplorer({
           ))}
         </div>
       ) : (
-        <p className="py-20 text-center font-mono text-sm text-white/40">
+        <p className="py-20 text-center font-mono text-sm text-white/60">
           No signatures match this filter.
         </p>
       )}

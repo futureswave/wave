@@ -32,7 +32,7 @@ export default function VisionPage() {
       {/* Hero */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10 text-center">
         <h1 className="text-4xl sm:text-5xl font-bold tracking-wide text-white mb-4">Our Vision</h1>
-        <p className="text-white/40 max-w-xl mx-auto leading-relaxed">
+        <p className="text-white/60 max-w-xl mx-auto leading-relaxed">
           Six pillars that define where Vanth is headed — and what we are building for our holders.
         </p>
       </div>
@@ -56,7 +56,7 @@ export default function VisionPage() {
                     setActive(i);
                   }
                 }}
-                className={`relative shrink-0 rounded-2xl overflow-hidden transition-all duration-500 cursor-pointer
+                className={`relative shrink-0 rounded-sm overflow-hidden transition-all duration-500 cursor-pointer
                   ${isActive ? "w-[280px] sm:w-[300px] h-[420px] scale-105 z-10 ring-1 ring-white/20" : "w-[200px] sm:w-[220px] h-[340px] scale-95 opacity-50 z-0"}
                 `}
                 style={{ outline: "none" }}
@@ -77,7 +77,7 @@ export default function VisionPage() {
                 )}
 
                 <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <p className="text-white/35 font-mono text-4xl font-bold leading-none mb-2">{card.num}</p>
+                  <p className="text-white/60 font-mono text-4xl font-bold leading-none mb-2">{card.num}</p>
                   <h3 className="text-white font-bold text-xl tracking-wide mb-1">{card.title}</h3>
                   {isActive && (
                     <p className="text-white/50 text-xs leading-relaxed">{card.description}</p>
@@ -91,14 +91,14 @@ export default function VisionPage() {
         {/* Prev / Next */}
         <button
           onClick={prev}
-          className="absolute left-0 top-1/2 -translate-y-1/2 p-2 text-white/40 hover:text-white transition-colors"
+          className="absolute left-0 top-1/2 -translate-y-1/2 p-2 text-white/60 hover:text-white transition-colors"
           aria-label="Previous"
         >
           <ChevronLeft className="w-7 h-7" />
         </button>
         <button
           onClick={next}
-          className="absolute right-0 top-1/2 -translate-y-1/2 p-2 text-white/40 hover:text-white transition-colors"
+          className="absolute right-0 top-1/2 -translate-y-1/2 p-2 text-white/60 hover:text-white transition-colors"
           aria-label="Next"
         >
           <ChevronRight className="w-7 h-7" />

@@ -41,7 +41,7 @@ export default function SocialPage() {
         <h1 className="text-4xl sm:text-5xl font-bold tracking-wide text-white mb-4">
           Official Links
         </h1>
-        <p className="text-white/40 max-w-lg mx-auto leading-relaxed">
+        <p className="text-white/60 max-w-lg mx-auto leading-relaxed">
           This page is the single source of truth for all VANTH links. Bookmark
           it and always verify before clicking any link claiming to be VANTH.
         </p>
@@ -55,7 +55,7 @@ export default function SocialPage() {
         {links.map((link) => (
           <div
             key={link.label}
-            className="border border-white/8 rounded bg-white/3 p-5"
+            className="border border-white/8 rounded-sm bg-white/3 p-5"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
@@ -64,7 +64,7 @@ export default function SocialPage() {
                   {!link.available && <TBABadge />}
                 </div>
 
-                <p className="text-white/40 text-sm mb-2">
+                <p className="text-white/60 text-sm mb-2">
                   {link.description}
                 </p>
 
@@ -78,13 +78,13 @@ export default function SocialPage() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded border border-white/12 text-white/60 hover:border-white/25 hover:text-white transition-all text-sm font-mono"
+                  className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-sm border border-white/12 text-white/60 hover:border-white/25 hover:text-white transition-all text-sm font-mono"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   Visit
                 </a>
               ) : (
-                <span className="shrink-0 px-4 py-2 rounded border border-white/5 text-white/20 text-sm cursor-not-allowed font-mono">
+                <span className="shrink-0 px-4 py-2 rounded-sm border border-white/5 text-white/50 text-sm cursor-not-allowed font-mono">
                   Soon
                 </span>
               )}
@@ -93,8 +93,8 @@ export default function SocialPage() {
         ))}
       </div>
 
-      <div className="mt-8 p-4 rounded bg-white/3 border border-white/8 text-center">
-        <p className="text-white/35 text-sm">
+      <div className="mt-8 p-4 rounded-sm bg-white/3 border border-white/8 text-center">
+        <p className="text-white/60 text-sm">
           <span className="text-white/60 font-semibold">Remember:</span> The
           VANTH team will never DM you first on any platform. If someone claims
           to be from VANTH and messages you, it is a scam.

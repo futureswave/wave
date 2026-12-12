@@ -159,3 +159,11 @@ export const RARITY_TIERS: RarityTier[] = [
   { range: "250–750", tier: "Fragment", meaning: "Its memories are scattered." },
   { range: "750+", tier: "Static", meaning: "Newly awakened. Memory still blank." },
 ];
+
+/** Identity colour per faction name, as CSS values (tokens in app/globals.css). */
+export const FACTION_ACCENT: Record<string, string> = {
+  Echo: "var(--color-echo)",
+  Rift: "var(--color-rift)",
+  Shroud: "var(--color-shroud)",
+  Halo: "linear-gradient(90deg, var(--color-halo), var(--color-halo-gold))",
+};

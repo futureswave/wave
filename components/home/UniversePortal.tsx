@@ -52,16 +52,16 @@ export function UniversePortal() {
             <Link
               key={gate.href}
               href={gate.href}
-              className="group relative rounded border border-white/10 bg-black/40 backdrop-blur-sm p-7 transition-colors hover:border-white/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              className="group relative rounded-sm border border-white/10 bg-black/40 backdrop-blur-sm p-7 transition-colors hover:border-white/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/40 mb-3">
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/60 mb-3">
                 {gate.caption}
               </p>
               <p className="text-2xl font-bold uppercase tracking-display text-white/80 group-hover:text-white transition-colors">
                 {gate.label}
               </p>
               <span
-                className="absolute bottom-6 right-7 font-mono text-white/25 group-hover:text-white/70 group-hover:translate-x-1 transition-all"
+                className="absolute bottom-6 right-7 font-mono text-white/55 group-hover:text-white/70 group-hover:translate-x-1 transition-all"
                 aria-hidden
               >
                 →

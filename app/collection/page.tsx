@@ -37,7 +37,7 @@ export default function CollectionPage() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <header className="mb-14 text-center">
-          <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.35em] text-white/40">
+          <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.35em] text-white/60">
             Anatomy of a VANTH
           </p>
           <h1 className="mb-6 text-5xl font-bold uppercase leading-none tracking-tight text-white sm:text-7xl">
@@ -56,7 +56,7 @@ export default function CollectionPage() {
                   value={stat.value}
                   className="block text-3xl font-bold tracking-tight text-white sm:text-4xl"
                 />
-                <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.25em] text-white/35">
+                <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.25em] text-white/60">
                   {stat.label}
                 </span>
               </div>

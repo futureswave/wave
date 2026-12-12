@@ -214,7 +214,7 @@ export function TraitAnatomy({ categories }: Props) {
             >
               <span
                 className={`block font-mono text-[10px] uppercase tracking-[0.3em] transition-colors ${
-                  isActive ? "text-[#a78bfa]" : "text-white/40"
+                  isActive ? "text-[#a78bfa]" : "text-white/60"
                 }`}
               >
                 {item.label}
@@ -226,7 +226,7 @@ export function TraitAnatomy({ categories }: Props) {
               >
                 {item.traits[gender].length}
               </span>
-              <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.2em] text-white/25">
+              <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
                 variants
               </span>
               <span
@@ -299,7 +299,7 @@ export function TraitAnatomy({ categories }: Props) {
                     </span>
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-white/35 transition-transform ${
+                    className={`h-4 w-4 shrink-0 text-white/60 transition-transform ${
                       open ? "rotate-180" : ""
                     }`}
                   />
@@ -370,7 +370,7 @@ function CategoryVariants({
           </p>
           <p
             className={`mt-2 font-mono text-[10px] uppercase tracking-[0.25em] ${
-              count.accent ? "text-[#a78bfa]/80" : "text-white/40"
+              count.accent ? "text-[#a78bfa]/80" : "text-white/60"
             }`}
           >
             {count.label}

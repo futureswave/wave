@@ -38,8 +38,8 @@ export function StatusChecker() {
   }
 
   return (
-    <div className="bg-[#111111] border border-white/5 rounded p-6">
-      <h3 className="text-sm font-mono text-white/30 uppercase tracking-wider mb-4">
+    <div className="bg-[#111111] border border-white/5 rounded-sm p-6">
+      <h3 className="text-sm font-mono text-white/55 uppercase tracking-wider mb-4">
         Check Application Status
       </h3>
       <div className="flex gap-3 mb-4">
@@ -47,13 +47,13 @@ export function StatusChecker() {
           value={wallet}
           onChange={(e) => { setWallet(e.target.value); setState("idle"); }}
           placeholder="Your Solana wallet address"
-          className="flex-1 bg-white/5 border border-white/10 rounded px-4 py-3 text-white placeholder:text-white/35 font-mono text-sm focus:outline-none focus:border-white/20 transition-colors"
+          className="flex-1 bg-white/5 border border-white/10 rounded-sm px-4 py-3 text-white placeholder:text-white/35 font-mono text-sm focus:outline-none focus:border-white/20 transition-colors"
           onKeyDown={(e) => e.key === "Enter" && handleCheck()}
         />
         <button
           onClick={handleCheck}
           disabled={state === "loading" || !wallet.trim()}
-          className="px-4 py-3 rounded bg-white/5 border border-white/10 hover:border-white/20 text-white/50 hover:text-white transition-colors disabled:opacity-40 flex items-center gap-2"
+          className="px-4 py-3 rounded-sm bg-white/5 border border-white/10 hover:border-white/20 text-white/50 hover:text-white transition-colors disabled:opacity-40 flex items-center gap-2"
         >
           {state === "loading" ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -66,10 +66,10 @@ export function StatusChecker() {
       {state === "found" && result && (
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <span className="text-white/30 text-xs font-mono">Status:</span>
+            <span className="text-white/55 text-xs font-mono">Status:</span>
             <StatusBadge status={result.status} />
           </div>
-          <p className="text-white/40 text-sm">{STATUS_COPY[result.status] ?? "Status unknown."}</p>
+          <p className="text-white/60 text-sm">{STATUS_COPY[result.status] ?? "Status unknown."}</p>
           <p className="text-white/45 text-xs font-mono">
             Last updated:{" "}
             {new Date(result.updated_at).toLocaleDateString("en-US", {
@@ -80,11 +80,11 @@ export function StatusChecker() {
           </p>
 
           {result.status === "APPROVED" && result.invite_codes.length > 0 && (
-            <div className="bg-white/[0.02] border border-white/5 rounded p-4 mt-2">
+            <div className="bg-white/[0.02] border border-white/5 rounded-sm p-4 mt-2">
               <p className="text-xs font-mono text-white/45 uppercase tracking-wider mb-1">
                 Your Invite Codes
               </p>
-              <p className="text-white/30 text-xs mb-4">
+              <p className="text-white/55 text-xs mb-4">
                 Share these with people you&apos;d like to invite.
               </p>
               <div className="space-y-2">
@@ -96,11 +96,11 @@ export function StatusChecker() {
                   const stateColor =
                     codeState === "AVAILABLE" ? "text-green-400/70"
                     : codeState === "LOCKED" ? "text-amber-400/70"
-                    : "text-white/20";
+                    : "text-white/50";
 
                   return (
                     <div key={code} className="flex items-center justify-between gap-3 py-2 border-b border-white/5 last:border-0">
-                      <span className={`font-mono text-sm ${codeState === "FINALIZED" ? "line-through text-white/20" : "text-white/70"}`}>
+                      <span className={`font-mono text-sm ${codeState === "FINALIZED" ? "line-through text-white/50" : "text-white/70"}`}>
                         {code}
                       </span>
                       <div className="flex items-center gap-3 shrink-0">
@@ -111,7 +111,7 @@ export function StatusChecker() {
                             setCopiedCode(code);
                             setTimeout(() => setCopiedCode(null), 1500);
                           }}
-                          className="text-white/25 hover:text-white/60 transition-colors"
+                          className="text-white/55 hover:text-white/60 transition-colors"
                           title="Copy code"
                         >
                           {copiedCode === code
@@ -129,11 +129,11 @@ export function StatusChecker() {
       )}
 
       {state === "not_found" && (
-        <p className="text-white/30 text-sm">No application found for this wallet address.</p>
+        <p className="text-white/55 text-sm">No application found for this wallet address.</p>
       )}
 
       {state === "error" && (
-        <p className="text-white/40 text-sm">Failed to check status. Please try again.</p>
+        <p className="text-white/60 text-sm">Failed to check status. Please try again.</p>
       )}
     </div>
   );

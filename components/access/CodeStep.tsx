@@ -52,14 +52,14 @@ export function CodeStep({ onValidCode }: CodeStepProps) {
               if (status !== "idle") setStatus("idle");
             }}
             placeholder="VANTH-XXXX-XXXX"
-            className="flex-1 bg-white/5 border border-white/10 rounded px-4 py-3 text-white placeholder:text-white/35 font-mono text-sm focus:outline-none focus:border-white/25 transition-colors"
+            className="flex-1 bg-white/5 border border-white/10 rounded-sm px-4 py-3 text-white placeholder:text-white/35 font-mono text-sm focus:outline-none focus:border-white/25 transition-colors"
             onKeyDown={(e) => e.key === "Enter" && handleValidate()}
             disabled={status === "loading" || status === "valid"}
           />
           <button
             onClick={handleValidate}
             disabled={status === "loading" || !code.trim() || status === "valid"}
-            className="px-5 py-3 rounded bg-white text-black font-semibold text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/90 transition-colors flex items-center gap-2 shrink-0"
+            className="px-5 py-3 rounded-sm bg-white text-black font-semibold text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/90 transition-colors flex items-center gap-2 shrink-0"
           >
             {status === "loading" ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -69,14 +69,14 @@ export function CodeStep({ onValidCode }: CodeStepProps) {
       </div>
 
       {status === "valid" && (
-        <div className="flex items-start gap-3 p-4 bg-white/8 border border-white/15 rounded">
+        <div className="flex items-start gap-3 p-4 bg-white/8 border border-white/15 rounded-sm">
           <Check className="w-4 h-4 text-white/70 shrink-0 mt-0.5" />
           <div className="flex-1">
             <p className="text-white/70 text-sm font-semibold">{message}</p>
           </div>
           <button
             onClick={() => onValidCode(code.trim().toUpperCase())}
-            className="px-4 py-1.5 rounded bg-white text-black text-sm font-semibold hover:bg-white/90 transition-colors shrink-0"
+            className="px-4 py-1.5 rounded-sm bg-white text-black text-sm font-semibold hover:bg-white/90 transition-colors shrink-0"
           >
             Continue →
           </button>
@@ -84,7 +84,7 @@ export function CodeStep({ onValidCode }: CodeStepProps) {
       )}
 
       {status === "locked" && (
-        <div className="flex items-start gap-3 p-4 bg-white/5 border border-white/10 rounded">
+        <div className="flex items-start gap-3 p-4 bg-white/5 border border-white/10 rounded-sm">
           <Lock className="w-4 h-4 text-white/50 shrink-0 mt-0.5" />
           <p className="text-white/50 text-sm">{message}</p>
         </div>
@@ -92,13 +92,13 @@ export function CodeStep({ onValidCode }: CodeStepProps) {
 
       {status === "invalid" && (
         <div className="space-y-3">
-          <div className="flex items-start gap-3 p-4 bg-white/5 border border-white/10 rounded">
+          <div className="flex items-start gap-3 p-4 bg-white/5 border border-white/10 rounded-sm">
             <X className="w-4 h-4 text-white/50 shrink-0 mt-0.5" />
             <p className="text-white/50 text-sm">{message}</p>
           </div>
-          <div className="flex items-start gap-3 p-4 bg-white/3 border border-white/8 rounded">
-            <AlertTriangle className="w-4 h-4 text-white/35 shrink-0 mt-0.5" />
-            <p className="text-white/35 text-xs">
+          <div className="flex items-start gap-3 p-4 bg-white/3 border border-white/8 rounded-sm">
+            <AlertTriangle className="w-4 h-4 text-white/60 shrink-0 mt-0.5" />
+            <p className="text-white/60 text-xs">
               <span className="text-white/55 font-semibold">Stay safe:</span>{" "}
               Access codes are distributed only through official VANTH channels. Never pay for an access code.
             </p>

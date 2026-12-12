@@ -34,7 +34,7 @@ export function GenderTypeControls({
               aria-checked={active}
               onClick={() => onGenderChange(option.id)}
               className={`relative px-6 py-2 font-mono text-[11px] uppercase tracking-[0.3em] transition-colors ${
-                active ? "text-white" : "text-white/35 hover:text-white/70"
+                active ? "text-white" : "text-white/60 hover:text-white/70"
               }`}
             >
               {active && (
@@ -67,7 +67,7 @@ export function GenderTypeControls({
               className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.22em] transition-all ${
                 active
                   ? "border-[#7c3aed]/60 bg-[#7c3aed]/15 text-white"
-                  : "border-white/[0.08] text-white/35 hover:border-white/20 hover:text-white/70"
+                  : "border-white/[0.08] text-white/60 hover:border-white/20 hover:text-white/70"
               }`}
             >
               {option}

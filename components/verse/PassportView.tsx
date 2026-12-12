@@ -18,7 +18,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-white/40 hover:text-white"
+      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-white/60 hover:text-white"
     >
       {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
       {copied ? "Copied" : label}
@@ -68,7 +68,7 @@ function ProfileSettings() {
             onChange={(e) => setName(e.target.value)}
             maxLength={24}
             placeholder={me ? shortWallet(me.wallet) : ""}
-            className="h-10 w-full rounded-sm border border-white/10 bg-black/40 px-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-signal/60 focus:outline-none"
+            className="h-10 w-full rounded-sm border border-white/10 bg-black/40 px-3 font-mono text-sm text-white placeholder:text-white/45 focus:border-signal/60 focus:outline-none"
           />
         </label>
         <label className="flex cursor-pointer items-start gap-3">
@@ -80,7 +80,7 @@ function ProfileSettings() {
           />
           <span className="text-sm text-white/60">
             Public profile
-            <span className="block text-xs text-white/35">
+            <span className="block text-xs text-white/60">
               Off: the board shows only your shortened wallet — no alias, no profile page.
             </span>
           </span>
@@ -136,7 +136,7 @@ export function PassportView() {
             <div className="min-w-0">
               <h1 className="truncate text-3xl font-bold text-white">{me.displayName ?? shortWallet(me.wallet)}</h1>
               <div className="mt-1 flex flex-wrap items-center gap-3">
-                <span className="font-mono text-xs text-white/35">{shortWallet(me.wallet)}</span>
+                <span className="font-mono text-xs text-white/60">{shortWallet(me.wallet)}</span>
                 <CopyButton value={me.wallet} label="Copy wallet" />
               </div>
             </div>
@@ -150,7 +150,7 @@ export function PassportView() {
               { label: "Level", value: `${level.level}` },
             ].map((s) => (
               <div key={s.label}>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">{s.label}</p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">{s.label}</p>
                 <p className="mt-1 flex items-center gap-2 font-mono text-2xl font-bold text-white">
                   {s.value}
                   {s.label === "Rank" && me.rank && <RankDelta delta={me.delta} />}
@@ -160,7 +160,7 @@ export function PassportView() {
           </div>
 
           <div>
-            <div className="mb-2 flex justify-between font-mono text-[11px] text-white/40">
+            <div className="mb-2 flex justify-between font-mono text-[11px] text-white/60">
               <span className="uppercase tracking-widest">{level.title}</span>
               <span>{level.next ? `${level.toNext} XP to ${level.next.title}` : "Max level"}</span>
             </div>
@@ -173,8 +173,8 @@ export function PassportView() {
         {/* Activity */}
         <Panel>
           <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/40">Activity</p>
-            <Link href="/verse/quests" className="text-xs text-white/40 hover:text-white">
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/60">Activity</p>
+            <Link href="/verse/quests" className="text-xs text-white/60 hover:text-white">
               Find quests →
             </Link>
           </div>
@@ -186,7 +186,7 @@ export function PassportView() {
                 <li key={a.id} className="flex items-start justify-between gap-4 border-b border-white/[0.04] px-5 py-3 last:border-0">
                   <div className="min-w-0">
                     <p className="truncate text-sm text-white">{a.questTitle}</p>
-                    <p className="font-mono text-[11px] text-white/30">{timeAgo(a.at)}</p>
+                    <p className="font-mono text-[11px] text-white/55">{timeAgo(a.at)}</p>
                     {a.status === "rejected" && a.rejectReason && (
                       <p className="mt-1 text-xs text-red-300/80">{a.rejectReason}</p>
                     )}
@@ -223,7 +223,7 @@ export function PassportView() {
             <p className="text-sm text-white/45">Not verified. Holder verification opens after mint.</p>
           )}
           {me.holder.checkedAt && (
-            <p className="mt-2 font-mono text-[11px] text-white/30">Checked {timeAgo(me.holder.checkedAt)}</p>
+            <p className="mt-2 font-mono text-[11px] text-white/55">Checked {timeAgo(me.holder.checkedAt)}</p>
           )}
         </Panel>
         {me.isPublic && (
@@ -233,7 +233,7 @@ export function PassportView() {
               <CopyButton value={profileUrl} label="Copy profile link" />
               <Link
                 href={`/verse/u/${me.wallet}`}
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-white/40 hover:text-white"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-white/60 hover:text-white"
               >
                 <ExternalLink className="h-3 w-3" /> View
               </Link>
