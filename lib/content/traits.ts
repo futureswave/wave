@@ -18,6 +18,14 @@ export const GENDERS: { id: Gender; label: string }[] = [
 
 export const VANTH_TYPES: VanthType[] = ["Aegis", "Cyberborn", "Frostbite", "Human"];
 
+/** One line per Type, matching its Origin (lib/content/origins.ts). */
+export const TYPE_DESCRIPTIONS: Record<VanthType, string> = {
+  Human: "A commander of Veyra who took the watch and never came back.",
+  Frostbite: "The last one awake in Nivara, a kingdom he froze to save it.",
+  Cyberborn: "A Novaris engineer who moved his mind into a machine and chose a second life.",
+  Aegis: "A guardian robot that became king of the machines Novaris threw away.",
+};
+
 export type TraitCategoryId =
   | "type"
   | "background"
@@ -51,7 +59,7 @@ const TRAIT_CATEGORIES: TraitCategory[] = [
     id: "type",
     label: "Type",
     blurb:
-      "The kind of body the mind now lives in. It decides the faction: Aegis, Cyberborn, Frostbite, Human.",
+      "Where the bloodline comes from. Four Origins, four realms: Aegis, Cyberborn, Frostbite, Human.",
     anchor: { x: 40, y: 62, side: "left" },
     traits: {
       man: ["Aegis", "Cyberborn", "Frostbite", "Human"],

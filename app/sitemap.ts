@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ORIGINS } from "@/lib/content/origins";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vanthverse.com";
 
@@ -6,6 +7,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vanthverse.com";
 const ROUTES = [
   "",
   "/vision",
+  "/origins",
+  ...ORIGINS.map((o) => `/origins/${o.slug}`),
   "/universe",
   "/collection",
   "/collective",

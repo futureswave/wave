@@ -2,10 +2,11 @@
 
 import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { BaseFigure } from "./BaseFigure";
 import { GenderTypeControls } from "./GenderTypeControls";
-import { splitByExclusivity } from "@/lib/content/traits";
+import { TYPE_DESCRIPTIONS, splitByExclusivity } from "@/lib/content/traits";
 import type {
   Gender,
   TraitCategory,
@@ -258,6 +259,7 @@ export function TraitAnatomy({ categories }: Props) {
               {selectedCategory.blurb}
             </p>
             <CategoryVariants category={selectedCategory} gender={gender} />
+            {selectedCategory.id === "type" && <TypeOrigin type={type} />}
           </motion.section>
         </AnimatePresence>
       </div>
@@ -319,6 +321,7 @@ export function TraitAnatomy({ categories }: Props) {
                           {category.blurb}
                         </p>
                         <CategoryVariants category={category} gender={gender} />
+                        {category.id === "type" && <TypeOrigin type={type} />}
                       </div>
                     </motion.div>
                   )}
@@ -328,6 +331,27 @@ export function TraitAnatomy({ categories }: Props) {
           })}
         </ul>
       </div>
+    </div>
+  );
+}
+
+/** The selected Type's one-line origin, linking to its Origin page. */
+function TypeOrigin({ type }: { type: VanthType }) {
+  return (
+    <div className="mt-6 border-t border-white/[0.07] pt-5">
+      <p className="mb-3 max-w-2xl text-sm leading-relaxed text-white/75">
+        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white">
+          {type}
+        </span>
+        {" · "}
+        {TYPE_DESCRIPTIONS[type]}
+      </p>
+      <Link
+        href={`/origins/${type.toLowerCase()}`}
+        className="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#a78bfa] transition-colors hover:text-white"
+      >
+        Read the {type} Origin <ArrowRight className="h-3.5 w-3.5" />
+      </Link>
     </div>
   );
 }

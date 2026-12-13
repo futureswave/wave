@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CHAPTERS } from "@/lib/content/lore";
+import { ORIGINS } from "@/lib/content/origins";
 import {
   COLLECTIVE,
   FACTIONS,
@@ -19,6 +21,7 @@ export const metadata = {
 
 const NAV = [
   { href: "#origin", label: "The Origin" },
+  { href: "#origins", label: "Origins" },
   { href: "#factions", label: "The Factions" },
   { href: "#collective", label: "The Collective" },
   { href: "#mechanics", label: "The Mechanics" },
@@ -88,10 +91,43 @@ export default function UniversePage() {
           </div>
         </section>
 
+        {/* Origins */}
+        <section id="origins" className={SECTION}>
+          <SectionHeading
+            eyebrow="02"
+            title="Origins"
+            lead="Before the Vanthverse, every bloodline began in a realm of its own."
+            align="left"
+            action={
+              <Button href="/origins" variant="secondary">
+                Read the Origins <ButtonArrow />
+              </Button>
+            }
+          />
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {ORIGINS.map((origin) => (
+              <li key={origin.slug}>
+                <Link
+                  href={`/origins/${origin.slug}`}
+                  className={`block h-full ${CARD} transition-colors hover:border-white/20`}
+                >
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 mb-2">
+                    {origin.realm}
+                  </p>
+                  <h3 className="text-xl font-bold uppercase tracking-display text-white mb-2">
+                    {origin.type}
+                  </h3>
+                  <p className="text-white/70 text-sm leading-relaxed">{origin.title}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* The Factions */}
         <section id="factions" className={SECTION}>
           <SectionHeading
-            eyebrow="02"
+            eyebrow="03"
             title="The Factions"
             lead="The body decides the faction. The faction decides what to fight for."
             align="left"
@@ -124,7 +160,7 @@ export default function UniversePage() {
         {/* The Collective */}
         <section id="collective" className={SECTION}>
           <SectionHeading
-            eyebrow="03"
+            eyebrow="04"
             title={COLLECTIVE.title}
             lead={COLLECTIVE.lead}
             align="left"
@@ -141,7 +177,7 @@ export default function UniversePage() {
         {/* The Mechanics */}
         <section id="mechanics" className={SECTION}>
           <SectionHeading
-            eyebrow="04"
+            eyebrow="05"
             title="The Mechanics"
             lead="Every system has a name inside the story."
             align="left"
@@ -181,7 +217,7 @@ export default function UniversePage() {
         {/* Chapters — previously the standalone /story page. */}
         <section id="chapters" className={SECTION}>
           <SectionHeading
-            eyebrow="05"
+            eyebrow="06"
             title="Chapters"
             lead="We lost. We will remember."
             align="left"
