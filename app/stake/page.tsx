@@ -57,9 +57,9 @@ function useWalletSimulator() {
 
 const STAKING_STEPS = [
   { icon: Wallet, label: "Connect", description: "Connect your Phantom wallet" },
-  { icon: Grid3x3, label: "Select NFTs", description: "Choose which VANTH you want to Sync" },
-  { icon: TrendingUp, label: "Sync", description: "Stake your selected NFTs to start earning VNTH. Each Vanth begins to regain its memory" },
-  { icon: TrendingUp, label: "Track", description: "Monitor your rewards in real time. Unbroken Sync leads to Remembrance" },
+  { icon: Grid3x3, label: "Select NFTs", description: "Choose which VANTH you want to stake" },
+  { icon: TrendingUp, label: "Stake", description: "Stake your selected NFTs to start earning VNTH. Each Vanth begins to regain its memory" },
+  { icon: TrendingUp, label: "Track", description: "Monitor your rewards in real time. Unbroken staking leads to Remembrance" },
   { icon: Gift, label: "Claim VNTH", description: "Claim your earned VNTH tokens whenever you want" },
 ];
 
@@ -88,11 +88,11 @@ export default function StakePage() {
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-12">
         <div className="flex items-center justify-center gap-2 mb-4">
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-wide text-white">Sync</h1>
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-wide text-white">Stake</h1>
           <ComingSoonBadge />
         </div>
         <p className="text-white/60 leading-relaxed">
-          Stake your VANTH NFTs to earn VNTH tokens. In the VANTHVERSE this is Sync: your Vanth connects to the network and slowly remembers who it was. The staking system is currently in development.
+          Stake your VANTH NFTs to earn VNTH tokens. While staked, your Vanth connects to the network and slowly remembers who it was. The staking system is currently in development.
         </p>
       </div>
 
@@ -149,7 +149,7 @@ export default function StakePage() {
 
       {/* How it will work */}
       <div className="bg-[#111111] border border-white/5 rounded-sm p-6 mb-8">
-        <h2 className="text-sm font-mono text-white/55 uppercase tracking-wider mb-6">How Sync Will Work</h2>
+        <h2 className="text-sm font-mono text-white/55 uppercase tracking-wider mb-6">How Staking Will Work</h2>
         <div className="space-y-4">
           {STAKING_STEPS.map((step, i) => (
             <div key={step.label} className="flex items-start gap-4">

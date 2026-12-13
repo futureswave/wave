@@ -11,7 +11,6 @@ const ROUTES = [
   "/universe",
   "/collection",
   "/collective",
-  "/about",
   "/faq",
   "/social",
   "/stake",

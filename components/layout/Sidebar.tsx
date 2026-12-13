@@ -20,7 +20,6 @@ const NAV_LINKS = [
 
 // Secondary links, surfaced only in the expanded drawer.
 const SECONDARY_LINKS = [
-  { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
   { href: "/social", label: "Official Links" },
 ];
@@ -110,10 +109,10 @@ export function Sidebar() {
         <div className="flex flex-col items-center gap-3 pb-1">
           <Link
             href="/stake"
-            aria-label="Sync (staking)"
+            aria-label="Stake"
             className="flex h-11 w-11 items-center justify-center text-[10px] font-mono text-white/60 hover:text-white transition-colors tracking-widest uppercase"
           >
-            Sync
+            Stake
           </Link>
         </div>
       </aside>
@@ -214,7 +213,7 @@ export function Sidebar() {
                   onClick={() => setOpen(false)}
                   className="flex min-h-11 items-center gap-2 px-4 text-sm font-mono border border-white/15 text-white/70 hover:border-white/40 hover:text-white transition-all rounded-sm w-fit"
                 >
-                  Sync <ComingSoonBadge />
+                  Stake <ComingSoonBadge />
                 </Link>
 
                 <Link

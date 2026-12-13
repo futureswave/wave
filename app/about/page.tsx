@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/Button";
 export const metadata = {
   title: "About — VANTH NFT Collection",
   description: "Meet the VANTH team. Transparent, safety-first, long-term focused.",
+  // Hidden for now: no nav, footer or sitemap links, and kept out of search.
+  robots: { index: false, follow: false },
 };
 
 export default function AboutPage() {

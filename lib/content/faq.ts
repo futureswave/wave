@@ -52,11 +52,11 @@ export const FAQS: FAQEntry[] = [
   },
   {
     q: "Will there be holder benefits?",
-    a: "Yes. Holders form The Collective: early announcements, exclusive previews, community discussions, access opportunities, and future experiences. Staking (called Sync in the VANTHVERSE) toward the VNTH token is planned — mechanics are TBA and we will not overpromise on financial returns.",
+    a: "Yes. Holders form The Collective: early announcements, exclusive previews, community discussions, access opportunities, and future experiences. Staking toward the VNTH token is planned — mechanics are TBA and we will not overpromise on financial returns.",
   },
   {
     q: "Is staking live?",
-    a: "Not yet. Staking, called Sync, is coming in a later phase. The staking contract address and VNTH token mechanics are TBA. Only trust the contract address published on this website.",
+    a: "Not yet. Staking is coming in a later phase. The staking contract address and VNTH token mechanics are TBA. Only trust the contract address published on this website.",
     featured: true,
   },
   {
