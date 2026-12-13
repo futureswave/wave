@@ -1,16 +1,14 @@
 import Image from "next/image";
 import { Hero } from "@/components/home/Hero";
 import { TrustBar } from "@/components/home/TrustBar";
-import { CollectionPreview } from "@/components/home/CollectionPreview";
 import { WhatIsVanth } from "@/components/home/WhatIsVanth";
-import { Factions } from "@/components/home/Factions";
 import { CollectiveSection } from "@/components/home/CollectiveSection";
 import { EvolutionSection } from "@/components/home/EvolutionSection";
 import { RequestAccessCTA } from "@/components/home/RequestAccessCTA";
 import { SecurityFAQ } from "@/components/home/SecurityFAQ";
 
-// hero → first generation → what is VANTH → factions → passport & collective →
-// evolution & vision → request access → security & FAQ.
+// hero → what is VANTH → passport & collective → evolution →
+// request access → security & FAQ.
 export default function HomePage() {
   return (
     <div className="relative">
@@ -32,9 +30,7 @@ export default function HomePage() {
       <div className="relative z-10">
         <Hero />
         <TrustBar />
-        <CollectionPreview />
         <WhatIsVanth />
-        <Factions />
         <CollectiveSection />
         <EvolutionSection />
         <RequestAccessCTA />

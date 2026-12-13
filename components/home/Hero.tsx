@@ -96,7 +96,7 @@ export function Hero() {
           >
             <li>{SITE_CONFIG.chain}</li>
             <li aria-hidden className="text-white/50">/</li>
-            <li>4 factions</li>
+            <li>4 Origins</li>
             <li aria-hidden className="text-white/50">/</li>
             <li>10 trait categories</li>
           </motion.ul>

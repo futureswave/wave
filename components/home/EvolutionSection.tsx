@@ -1,19 +1,10 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
 import { EVOLUTION } from "@/lib/content/evolution";
-import { VISION_CARDS } from "@/lib/vision-cards";
-import { VisionModal } from "@/components/ui/VisionModal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 /**
- * PRD 7.07 + 7.08 — what is being built now, next and later, and the six
- * pillars of the vision underneath it. Nothing here animates on scroll.
+ * PRD 7.07 — what is being built now, next and later.
  */
 export function EvolutionSection() {
-  const [selected, setSelected] = useState<number | null>(null);
-
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 border-t border-white/5">
       <SectionHeading
@@ -23,7 +14,7 @@ export function EvolutionSection() {
         align="left"
       />
 
-      <ol className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-12">
+      <ol className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {EVOLUTION.map((phase, i) => (
           <li
             key={phase.marker}
@@ -52,38 +43,6 @@ export function EvolutionSection() {
         ))}
       </ol>
 
-      <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-white/60 mb-4">
-        Six pillars, one universe
-      </h3>
-      <ul className="grid grid-cols-3 md:grid-cols-6 gap-3">
-        {VISION_CARDS.map((card, i) => (
-          <li key={card.num}>
-            <button
-              type="button"
-              onClick={() => setSelected(i)}
-              className="group relative block w-full aspect-[3/4] overflow-hidden rounded-sm border border-white/10 text-left transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-white/30"
-              aria-label={`${card.title}: ${card.description}`}
-            >
-              <Image
-                src={card.image}
-                fill
-                sizes="(max-width: 768px) 33vw, 16vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                alt=""
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-3">
-                <p className="text-white font-mono text-[11px] leading-none mb-1">{card.num}</p>
-                <p className="text-white font-bold text-sm tracking-wide">{card.title}</p>
-              </div>
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      {selected !== null && (
-        <VisionModal card={VISION_CARDS[selected]} onClose={() => setSelected(null)} />
-      )}
     </section>
   );
 }

@@ -20,7 +20,7 @@ const PILLARS = [
     icon: Globe,
     title: "Universe",
     description:
-      "The Severance, four factions, and a memory that returns one fragment at a time. The collection is the entry point, not the destination — the VANTHVERSE grows with the Collective.",
+      "The Severance, four Origins, and a memory that returns one fragment at a time. The collection is the entry point, not the destination — the VANTHVERSE grows with the Collective.",
   },
 ];
 
