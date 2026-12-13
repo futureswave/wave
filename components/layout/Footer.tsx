@@ -32,7 +32,7 @@ export function Footer() {
               <p className="text-xs font-mono text-white/60 uppercase tracking-widest mb-2">Pages</p>
               <ul>
                 {[
-                  ["Vision", "/vision"],
+                  ["Origins", "/origins"],
                   ["Universe", "/universe"],
                   ["Sync", "/stake"],
                   ["Verse Leaderboard", "/verse"],

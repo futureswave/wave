@@ -1,31 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CHAPTERS } from "@/lib/content/lore";
 import { ORIGINS } from "@/lib/content/origins";
-import {
-  COLLECTIVE,
-  FACTIONS,
-  FACTION_ACCENT,
-  MECHANICS,
-  ORIGIN,
-  RARITY_TIERS,
-} from "@/lib/content/universe";
+import { MECHANICS, RARITY_TIERS } from "@/lib/content/universe";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button, ButtonArrow } from "@/components/ui/Button";
 
 export const metadata = {
   title: "Universe",
   description:
-    "The VANTHVERSE: the Severance, the four factions, the Collective, and the chapters that tell how the VANTH woke.",
+    "The VANTHVERSE: the four Origins and the mechanics that move the collection.",
 };
 
 const NAV = [
-  { href: "#origin", label: "The Origin" },
   { href: "#origins", label: "Origins" },
-  { href: "#factions", label: "The Factions" },
-  { href: "#collective", label: "The Collective" },
   { href: "#mechanics", label: "The Mechanics" },
-  { href: "#chapters", label: "Chapters" },
 ];
 
 const SECTION =
@@ -74,27 +62,10 @@ export default function UniversePage() {
           </nav>
         </header>
 
-        {/* The Origin */}
-        <section id="origin" className={SECTION}>
-          <SectionHeading
-            eyebrow="01"
-            title={ORIGIN.title}
-            lead={ORIGIN.lead}
-            align="left"
-          />
-          <div className="max-w-2xl space-y-5">
-            {ORIGIN.body.map((paragraph) => (
-              <p key={paragraph} className="text-white/60 leading-relaxed">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </section>
-
         {/* Origins */}
         <section id="origins" className={SECTION}>
           <SectionHeading
-            eyebrow="02"
+            eyebrow="01"
             title="Origins"
             lead="Before the Vanthverse, every bloodline began in a realm of its own."
             align="left"
@@ -124,60 +95,10 @@ export default function UniversePage() {
           </ul>
         </section>
 
-        {/* The Factions */}
-        <section id="factions" className={SECTION}>
-          <SectionHeading
-            eyebrow="03"
-            title="The Factions"
-            lead="The body decides the faction. The faction decides what to fight for."
-            align="left"
-          />
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {FACTIONS.map((faction) => (
-              <li key={faction.slug} className={`relative ${CARD}`}>
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-0.5 rounded-t-sm"
-                  style={{ background: FACTION_ACCENT[faction.name] }}
-                />
-                <h3 className="text-xl font-bold uppercase tracking-display text-white mb-1">
-                  {faction.name}
-                </h3>
-                <p className="font-mono text-[11px] tracking-[0.15em] text-white/65 mb-1">
-                  {faction.creed}
-                </p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 mb-4">
-                  {faction.type} · {faction.color}
-                </p>
-                <p className="text-white/70 text-sm leading-relaxed">
-                  {faction.description}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* The Collective */}
-        <section id="collective" className={SECTION}>
-          <SectionHeading
-            eyebrow="04"
-            title={COLLECTIVE.title}
-            lead={COLLECTIVE.lead}
-            align="left"
-          />
-          <div className="max-w-2xl space-y-5">
-            {COLLECTIVE.body.map((paragraph) => (
-              <p key={paragraph} className="text-white/60 leading-relaxed">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </section>
-
         {/* The Mechanics */}
         <section id="mechanics" className={SECTION}>
           <SectionHeading
-            eyebrow="05"
+            eyebrow="02"
             title="The Mechanics"
             lead="Every system has a name inside the story."
             align="left"
@@ -212,57 +133,6 @@ export default function UniversePage() {
               </li>
             ))}
           </ul>
-        </section>
-
-        {/* Chapters — previously the standalone /story page. */}
-        <section id="chapters" className={SECTION}>
-          <SectionHeading
-            eyebrow="06"
-            title="Chapters"
-            lead="We lost. We will remember."
-            align="left"
-          />
-          <div className="space-y-16">
-            {CHAPTERS.map((chapter) => (
-              <article
-                key={chapter.id}
-                className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
-              >
-                <div
-                  className={`relative aspect-[4/5] rounded-sm overflow-hidden border border-white/10 ${
-                    chapter.reverse ? "md:order-2" : ""
-                  }`}
-                >
-                  <Image
-                    src={chapter.image}
-                    alt={chapter.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/60 mb-2">
-                    {chapter.number}
-                  </p>
-                  <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-display text-white mb-5">
-                    {chapter.title}
-                  </h3>
-                  <div className="space-y-4">
-                    {chapter.content.split("\n\n").map((paragraph) => (
-                      <p
-                        key={paragraph.slice(0, 40)}
-                        className="text-white/60 leading-relaxed"
-                      >
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
           <div className="mt-20">
             <p className="text-white/70 mb-6 max-w-xl leading-relaxed">
               Every Vanth woke somewhere. Every one is still remembering. The register is open.

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowRight, Crown, RefreshCw, Search, X } from "lucide-react";
+import { ArrowRight, Crown, Radio, RefreshCw, Search, Swords, Trophy, Wallet, X } from "lucide-react";
 import type { LeaderRow, SeasonInfo } from "@/lib/verse/types";
 import { levelFor } from "@/lib/verse/levels";
 import { trackEvent } from "@/lib/analytics";
@@ -11,6 +11,12 @@ import { ConnectWallet } from "./ConnectWallet";
 import { Eyebrow, Glyph, Panel, RankDelta, formatXp, useCountdown } from "./bits";
 
 type Scope = "season" | "all";
+
+const STEPS = [
+  { icon: Wallet, title: "Connect", body: "Sign in with a Solana wallet. A signature, never a transaction." },
+  { icon: Swords, title: "Complete quests", body: "Daily missions, lore quizzes and community tasks earn XP." },
+  { icon: Trophy, title: "Climb the board", body: "Every quest spreads your Signal. The season decides the rest." },
+];
 interface BoardResponse {
   season: SeasonInfo | null;
   scope: Scope;
@@ -47,7 +53,12 @@ function NameCell({ r }: { r: LeaderRow }) {
 function Podium({ rows }: { rows: LeaderRow[] }) {
   // Visual order 2 · 1 · 3
   const order = [rows[1], rows[0], rows[2]].filter(Boolean);
-  const heights: Record<number, string> = { 1: "sm:h-44", 2: "sm:h-36", 3: "sm:h-32" };
+  const heights: Record<number, string> = { 1: "sm:h-48", 2: "sm:h-40", 3: "sm:h-36" };
+  const accents: Record<number, string> = {
+    1: "from-signal via-[#a78bfa] to-signal",
+    2: "from-white/50 to-white/10",
+    3: "from-white/30 to-white/5",
+  };
   return (
     <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:items-end">
       {order.map((r) => (
@@ -57,6 +68,10 @@ function Podium({ rows }: { rows: LeaderRow[] }) {
             r.rank === 1 ? "border-signal/40 shadow-[0_0_40px_rgba(124,58,237,0.15)] sm:order-none" : ""
           } ${r.rank === 1 ? "order-first" : ""}`}
         >
+          <span
+            aria-hidden
+            className={`absolute inset-x-0 top-0 h-0.5 rounded-t-sm bg-gradient-to-r ${accents[r.rank]}`}
+          />
           <div className="mb-3 flex items-center justify-between">
             <span className="font-mono text-3xl font-bold text-white/90">
               {String(r.rank).padStart(2, "0")}
@@ -195,7 +210,7 @@ export function LeaderboardView() {
   return (
     <div>
       {/* Hero */}
-      <section className="mb-10 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+      <section className="mb-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <Eyebrow>{season ? "Season live" : "Pre-season"}</Eyebrow>
           <h1 className="tracking-display mb-4 text-4xl font-bold uppercase leading-[1.05] text-white sm:text-6xl">
@@ -206,21 +221,56 @@ export function LeaderboardView() {
             of any asset.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
-          {countdown && (
-            <div className="font-mono">
-              <p className="text-[10px] uppercase tracking-[0.25em] text-white/60">Season ends in</p>
-              <p className="text-2xl font-bold text-white">{countdown.label}</p>
-            </div>
-          )}
-          <Link
-            href="/verse/quests"
-            className="inline-flex items-center gap-2 rounded-sm bg-white px-6 py-3 text-sm font-semibold text-black transition-[background-color,box-shadow] hover:bg-white/90 hover:shadow-[0_0_24px_rgba(124,58,237,0.35)]"
-          >
-            Start earning XP <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+        <Link
+          href="/verse/quests"
+          className="inline-flex items-center gap-2 self-start rounded-sm bg-white px-6 py-3 text-sm font-semibold text-black transition-[background-color,box-shadow] hover:bg-white/90 hover:shadow-[0_0_24px_rgba(124,58,237,0.35)] lg:self-end"
+        >
+          Start earning XP <ArrowRight className="h-4 w-4" />
+        </Link>
       </section>
+
+      {/* Season at a glance */}
+      <dl className="mb-8 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-white/[0.07] bg-white/[0.06] lg:grid-cols-4">
+        {[
+          { label: "Status", value: season ? "Live" : "Pre-season", accent: Boolean(season) },
+          { label: "Season ends in", value: countdown?.label ?? "TBA" },
+          { label: "Ranked members", value: data ? formatXp(data.total) : "—" },
+          { label: "Top score", value: rows[0] ? `${formatXp(rows[0].xp)} XP` : "—" },
+        ].map((stat) => (
+          <div key={stat.label} className="bg-[#0f0f0f]/95 px-5 py-4">
+            <dt className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/60">{stat.label}</dt>
+            <dd
+              className={`mt-1.5 flex items-center gap-2 font-mono text-xl font-bold ${
+                stat.accent ? "text-[#a78bfa]" : "text-white"
+              }`}
+            >
+              {stat.accent && <Radio className="h-4 w-4" aria-hidden />}
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      {/* How it works */}
+      <ol className="mb-12 grid gap-3 sm:grid-cols-3">
+        {STEPS.map((step, i) => {
+          const Icon = step.icon;
+          return (
+            <li key={step.title} className="flex gap-4 rounded-sm border border-white/[0.07] bg-white/[0.02] p-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-signal/30 bg-signal/10 text-[#a78bfa]">
+                <Icon className="h-4 w-4" aria-hidden />
+              </span>
+              <span>
+                <span className="block font-mono text-[10px] uppercase tracking-[0.25em] text-white/60">
+                  Step {i + 1}
+                </span>
+                <span className="block text-sm font-semibold text-white">{step.title}</span>
+                <span className="mt-0.5 block text-xs leading-relaxed text-white/65">{step.body}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ol>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0">
@@ -274,12 +324,18 @@ export function LeaderboardView() {
           </div>
 
           {error ? (
-            <Panel className="flex flex-col items-center gap-4 p-10 text-center">
-              <p className="text-sm text-white/70">{error}</p>
+            <Panel className="flex flex-col items-center gap-4 px-6 py-14 text-center">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 text-white/60">
+                <Radio className="h-5 w-5" aria-hidden />
+              </span>
+              <div>
+                <p className="text-base font-semibold text-white">Signal lost</p>
+                <p className="mt-1 text-sm text-white/65">{error}</p>
+              </div>
               <button
                 type="button"
                 onClick={() => load(0, scope, search)}
-                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/60 hover:text-white"
+                className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 px-5 font-mono text-xs uppercase tracking-widest text-white/75 transition-colors hover:border-white/40 hover:text-white"
               >
                 <RefreshCw className="h-3.5 w-3.5" /> Retry
               </button>
@@ -291,10 +347,26 @@ export function LeaderboardView() {
               ))}
             </div>
           ) : rows.length === 0 ? (
-            <Panel className="p-10 text-center">
-              <p className="text-sm text-white/70">
-                {search ? "No ranked wallet or alias matches that search." : "The board is empty. Be the first signal."}
-              </p>
+            <Panel className="flex flex-col items-center gap-4 px-6 py-14 text-center">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-signal/30 bg-signal/10 text-[#a78bfa]">
+                {search ? <Search className="h-5 w-5" aria-hidden /> : <Trophy className="h-5 w-5" aria-hidden />}
+              </span>
+              <div>
+                <p className="text-base font-semibold text-white">
+                  {search ? "No match" : "The board is empty"}
+                </p>
+                <p className="mt-1 text-sm text-white/65">
+                  {search ? "No ranked wallet or alias matches that search." : "Complete a quest and be the first signal."}
+                </p>
+              </div>
+              {!search && (
+                <Link
+                  href="/verse/quests"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-white px-5 text-sm font-semibold text-black hover:bg-white/90"
+                >
+                  See the quests <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
             </Panel>
           ) : (
             <>
@@ -311,8 +383,8 @@ export function LeaderboardView() {
                   {tableRows.map((r) => (
                     <li
                       key={r.rank}
-                      className={`grid grid-cols-[3rem_1fr_auto] items-center gap-3 border-b border-white/[0.04] px-4 py-3 last:border-0 sm:grid-cols-[3.5rem_1fr_5rem_6rem_3.5rem] ${
-                        r.isYou ? "bg-signal/10" : ""
+                      className={`grid grid-cols-[3rem_1fr_auto] items-center gap-3 border-b border-white/[0.04] px-4 py-3 transition-colors last:border-0 sm:grid-cols-[3.5rem_1fr_5rem_6rem_3.5rem] ${
+                        r.isYou ? "bg-signal/10 shadow-[inset_2px_0_0_var(--color-signal)]" : "hover:bg-white/[0.03]"
                       }`}
                     >
                       <span className="font-mono text-sm text-white/50">{r.rank}</span>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { RULE_SECTIONS, RULES_UPDATED, RULES_VERSION, XP_TABLE } from "@/lib/content/verse-rules";
 
 export const metadata: Metadata = {
-  title: "Scoring & Rules — VANTH Verse",
+  title: "Scoring & Rules · Verse",
   description: "How XP, seasons, tie-breakers, fair play and privacy work in the VANTH Verse.",
 };
 

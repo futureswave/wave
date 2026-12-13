@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { QuestBoard } from "@/components/verse/QuestBoard";
 
 export const metadata: Metadata = {
-  title: "Quests — VANTH Verse",
+  title: "Quests · Verse",
   description: "Daily missions, lore quizzes and community quests. Every quest spreads your Signal: earn XP and climb the VANTH Verse leaderboard.",
 };
 

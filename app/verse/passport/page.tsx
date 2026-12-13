@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PassportView } from "@/components/verse/PassportView";
 
 export const metadata: Metadata = {
-  title: "Vanth Passport — VANTH Verse",
+  title: "Vanth Passport · Verse",
   robots: { index: false, follow: true },
 };
 

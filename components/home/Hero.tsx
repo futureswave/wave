@@ -36,8 +36,8 @@ export function Hero() {
             })}
       >
         <Image
-          src="/images/optimized/background2.webp"
-          alt="The first VANTH, mid-leap above a broken city"
+          src="/images/optimized/background.webp"
+          alt="The VANTH cast mid-battle above a ruined fortress"
           fill
           priority
           sizes="100vw"

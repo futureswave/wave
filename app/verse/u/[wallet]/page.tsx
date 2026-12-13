@@ -39,11 +39,11 @@ const loadProfile = cache(async (wallet: string) => {
 export async function generateMetadata({ params }: { params: Promise<{ wallet: string }> }): Promise<Metadata> {
   const { wallet } = await params;
   const p = await loadProfile(wallet);
-  if (!p) return { title: "Passport — VANTH Verse", robots: { index: false } };
+  if (!p) return { title: "Passport · Verse", robots: { index: false } };
   const name = p.user.display_name ?? shortWallet(p.user.wallet);
   const rank = p.standing.rank ? `Rank #${p.standing.rank} · ` : "";
   return {
-    title: `${name} — Vanth Passport`,
+    title: `${name} · Vanth Passport`,
     description: `${rank}${p.lifetime} XP in the VANTH Verse.`,
     robots: { index: false, follow: true },
     openGraph: { title: `${name} — Vanth Passport`, description: `${rank}${p.lifetime} XP in the VANTH Verse.` },

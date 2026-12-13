@@ -20,7 +20,7 @@ export default function HomePage() {
         aria-hidden
       >
         <Image
-          src="/images/optimized/background.webp"
+          src="/images/optimized/background2.webp"
           alt=""
           fill
           className="object-cover object-center"

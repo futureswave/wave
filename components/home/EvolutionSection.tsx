@@ -6,7 +6,6 @@ import { EVOLUTION } from "@/lib/content/evolution";
 import { VISION_CARDS } from "@/lib/vision-cards";
 import { VisionModal } from "@/components/ui/VisionModal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button, ButtonArrow } from "@/components/ui/Button";
 
 /**
  * PRD 7.07 + 7.08 — what is being built now, next and later, and the six
@@ -22,11 +21,6 @@ export function EvolutionSection() {
         title="Now · Next · Future"
         lead="Not a roadmap of promises. A record of what is being built, what follows, and where it leads."
         align="left"
-        action={
-          <Button href="/vision" variant="link" className="hidden sm:inline-flex">
-            Explore the vision <ButtonArrow />
-          </Button>
-        }
       />
 
       <ol className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-12">

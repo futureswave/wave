@@ -6,7 +6,6 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vanthverse.com";
 // Public, indexable routes (admin/api intentionally excluded).
 const ROUTES = [
   "",
-  "/vision",
   "/origins",
   ...ORIGINS.map((o) => `/origins/${o.slug}`),
   "/universe",
