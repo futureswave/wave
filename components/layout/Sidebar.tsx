@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/origins", label: "Origins" },
   { href: "/universe", label: "Universe" },
+  { href: "/world", label: "World" },
   { href: "/collection", label: "Collection" },
   { href: "/collective", label: "The Collective" },
   { href: "/verse", label: "Verse" },

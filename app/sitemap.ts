@@ -9,6 +9,7 @@ const ROUTES = [
   "/origins",
   ...ORIGINS.map((o) => `/origins/${o.slug}`),
   "/universe",
+  "/world",
   "/collection",
   "/collective",
   "/faq",
