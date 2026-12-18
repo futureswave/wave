@@ -45,10 +45,15 @@ export function WorldExperience() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const reducedMotion = !!useReducedMotion();
+  // `?region=<id>` (homepage links) opens that region once the map is up.
+  const [pendingRegion, setPendingRegion] = useState<string | null>(null);
 
   useEffect(() => {
     // `?2d=1` forces the flat map (handy for testing the fallback).
-    const force2d = new URLSearchParams(window.location.search).has("2d");
+    const params = new URLSearchParams(window.location.search);
+    const force2d = params.has("2d");
+    const wanted = params.get("region");
+    if (wanted && REGIONS.some((r) => r.id === wanted)) setPendingRegion(wanted);
     setQuality(detectQuality());
     setMode(!force2d && hasWebGL() ? "3d" : "2d");
   }, []);
@@ -78,6 +83,16 @@ export function WorldExperience() {
   const close = useCallback(() => setSelectedId(null), []);
   const onReady = useCallback(() => setReady(true), []);
   const to2d = useCallback(() => setMode("2d"), []);
+
+  useEffect(() => {
+    if (!pendingRegion || !(mode === "2d" || (mode === "3d" && ready))) return;
+    // Let the intro flight start first, then fly on to the region.
+    const t = window.setTimeout(() => {
+      select(pendingRegion);
+      setPendingRegion(null);
+    }, mode === "3d" && !reducedMotion ? 900 : 0);
+    return () => window.clearTimeout(t);
+  }, [pendingRegion, mode, ready, reducedMotion, select]);
 
   const selectedIndex = REGIONS.findIndex((r) => r.id === selectedId);
   const selected = selectedIndex >= 0 ? REGIONS[selectedIndex] : null;
