@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { ORIGINS } from "@/lib/content/origins";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vanthverse.com";
+import { SITE_URL } from "@/lib/config/site-url";
 
 // Public, indexable routes (admin/api intentionally excluded).
 const ROUTES = [

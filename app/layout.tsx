@@ -5,6 +5,7 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { Footer } from "@/components/layout/Footer";
 import { IntroScreen } from "@/components/ui/IntroScreen";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { SITE_URL } from "@/lib/config/site-url";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -17,7 +18,6 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vanthverse.com";
 const DESCRIPTION =
   "Enter the VANTHVERSE — a collectible universe where anime, cyberpunk, and digital identity converge.";
 
