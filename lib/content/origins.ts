@@ -1,5 +1,5 @@
 // The four Origins: where each Type's bloodline comes from, before the events
-// of the wider VANTHVERSE. Rendered on /origins and /origins/[slug].
+// of the wider VANTHVERSE. Rendered in the Origins section of /universe.
 //
 // Translated from the author's Turkish source. Keep every plot point; do not
 // add events, names or characters. Characters are referred to by their Type.

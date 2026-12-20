@@ -347,7 +347,7 @@ function TypeOrigin({ type }: { type: VanthType }) {
         {TYPE_DESCRIPTIONS[type]}
       </p>
       <Link
-        href={`/origins/${type.toLowerCase()}`}
+        href={`/universe#${type.toLowerCase()}`}
         className="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#a78bfa] transition-colors hover:text-white"
       >
         Read the {type} Origin <ArrowRight className="h-3.5 w-3.5" />

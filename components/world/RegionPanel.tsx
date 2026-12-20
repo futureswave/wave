@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import type { Region } from "@/lib/content/regions";
@@ -121,7 +122,20 @@ function PanelBody({
         <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-white/15 md:hidden" aria-hidden />
 
         <header className="relative shrink-0 overflow-hidden px-6 pb-6 pt-5 md:px-8 md:pt-10 scanlines">
-          <div className="flex items-start justify-between gap-4">
+          {region.cover && (
+            <div className="absolute inset-0" aria-hidden>
+              <Image
+                src={region.cover}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, 440px"
+                className="object-cover opacity-45"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/40 via-[#0a0a0a]/70 to-[#0a0a0a]" />
+            </div>
+          )}
+          <div className="relative flex items-start justify-between gap-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/45">
               Region {num} <span className="text-white/25">/ {String(total).padStart(2, "0")}</span>
             </p>
@@ -135,7 +149,7 @@ function PanelBody({
             </button>
           </div>
 
-          <div className="mt-4 flex items-center gap-5">
+          <div className="relative mt-4 flex items-center gap-5">
             <div className="relative h-16 w-16 shrink-0">
               <div
                 className="absolute -inset-2 rounded-full opacity-60 blur-xl"
@@ -154,9 +168,23 @@ function PanelBody({
             </div>
           </div>
 
-          <p className="mt-6 border-l-2 pl-4 text-base italic leading-snug text-white/80" style={{ borderColor: accent }}>
+          <p className="relative mt-6 border-l-2 pl-4 text-base italic leading-snug text-white/85" style={{ borderColor: accent }}>
             {region.tagline}
           </p>
+
+          {region.origin && (
+            <p className="relative mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.25em] text-white/50">
+              <span>
+                Realm of the <span className="text-white/85">{region.origin.type}</span>
+              </span>
+              <Link
+                href={`/universe#${region.origin.slug}`}
+                className="inline-flex min-h-11 items-center text-[#a78bfa] transition-colors hover:text-white md:min-h-0"
+              >
+                Read the Origin →
+              </Link>
+            </p>
+          )}
         </header>
 
         <div

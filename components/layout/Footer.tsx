@@ -3,7 +3,6 @@ import Image from "next/image";
 import { SOCIAL_LINKS } from "@/lib/config/links";
 
 const PAGES = [
-  ["Origins", "/origins"],
   ["Universe", "/universe"],
   ["Collection", "/collection"],
   ["Stake", "/stake"],

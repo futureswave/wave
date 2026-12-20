@@ -1,20 +1,26 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { PerformanceMonitor, useProgress, useTexture } from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import type { Region } from "@/lib/content/regions";
-import { CAMERA, DISPLACEMENT_SCALE, MAP_SIZE, MARKER_HOVER_HEIGHT, TEXTURES, uvToWorld } from "./config";
+import { ATMOSPHERE, CAMERA, DISPLACEMENT_SCALE, HOLOGRAM, MAP_SIZE, MARKER_HOVER_HEIGHT, SHADOWS, TEXTURES, uvToWorld } from "./config";
 import { Terrain } from "./Terrain";
 import { Ocean } from "./Ocean";
 import { RegionMarker } from "./RegionMarker";
 import { CameraRig, type CameraGoal } from "./CameraRig";
+import { Clouds } from "./Clouds";
+import { RegionFx } from "./RegionFx";
+import { CharacterHologram } from "./CharacterHologram";
 import { createSampler } from "./sampler";
 import type { Quality } from "./useQuality";
 
 const BACKGROUND = "#0a0a0a";
+
+/** "/images/character/m-Frostbite.webp" -> "/map/characters/m-Frostbite-depth.webp" */
+const depthFor = (src: string) => `/map/characters/${src.split("/").pop()!.replace(/\.\w+$/, "")}-depth.webp`;
 
 export type WorldSceneProps = {
   regions: Region[];
@@ -41,6 +47,7 @@ export default function WorldScene(props: WorldSceneProps) {
   return (
     <Canvas
       flat
+      shadows={!quality.low}
       dpr={dpr}
       camera={{ fov: CAMERA.fov, near: 0.1, far: 200, position: [...CAMERA.introFrom] }}
       gl={{ antialias: !quality.bloom, powerPreference: "high-performance" }}
@@ -54,6 +61,7 @@ export default function WorldScene(props: WorldSceneProps) {
       style={{ touchAction: "none" }}
     >
       <color attach="background" args={[BACKGROUND]} />
+      <fogExp2 attach="fog" args={[ATMOSPHERE.fogColor, ATMOSPHERE.fogDensity]} />
       <PerformanceMonitor
         onDecline={() => {
           setDpr([1, 1]);
@@ -61,7 +69,20 @@ export default function WorldScene(props: WorldSceneProps) {
         }}
       />
       <ambientLight intensity={0.78} />
-      <directionalLight position={[-6, 9, -5]} intensity={0.95} />
+      <directionalLight
+        position={[-6, 9, -5]}
+        intensity={0.95}
+        castShadow={!quality.low}
+        shadow-mapSize={[SHADOWS.mapSize, SHADOWS.mapSize]}
+        shadow-bias={SHADOWS.bias}
+        shadow-normalBias={SHADOWS.normalBias}
+        shadow-camera-left={-7.5}
+        shadow-camera-right={7.5}
+        shadow-camera-top={7.5}
+        shadow-camera-bottom={-7.5}
+        shadow-camera-near={1}
+        shadow-camera-far={30}
+      />
       <Suspense fallback={null}>
         <World {...props} />
       </Suspense>
@@ -80,6 +101,20 @@ function World({ regions, selectedId, hoveredId, onHover, onSelect, onReady, qua
   const textures = useTexture(TEXTURES);
   const icons = useTexture(regions.map((r) => r.icon));
 
+  // Character busts and their depth maps, four per region that has them.
+  const withChars = regions.filter((r) => r.origin?.characters);
+  const charUrls = withChars.flatMap((r) => {
+    const c = r.origin!.characters!;
+    return [c.man, c.woman, depthFor(c.man), depthFor(c.woman)];
+  });
+  const charTex = useTexture(charUrls.length ? charUrls : [TEXTURES.mask]);
+
+  // One clock for every animated shader. It stops for prefers-reduced-motion.
+  const timeRef = useRef(0);
+  useFrame((_, dt) => {
+    if (!reducedMotion) timeRef.current += Math.min(dt, 0.1);
+  });
+
   useMemo(() => {
     textures.color.colorSpace = THREE.SRGBColorSpace;
     textures.color.anisotropy = gl.capabilities.getMaxAnisotropy();
@@ -90,8 +125,13 @@ function World({ regions, selectedId, hoveredId, onHover, onSelect, onReady, qua
       icon.colorSpace = THREE.SRGBColorSpace;
       icon.anisotropy = 4;
     }
+    for (let i = 0; i < charUrls.length; i++) {
+      // Colour maps are sRGB; depth maps (every 3rd and 4th) are data.
+      if (i % 4 < 2) charTex[i].colorSpace = THREE.SRGBColorSpace;
+      charTex[i].needsUpdate = true;
+    }
     for (const t of [textures.color, textures.mask, ...icons]) t.needsUpdate = true;
-  }, [textures, icons, gl]);
+  }, [textures, icons, gl, charTex, charUrls.length]);
 
   const heightAt = useMemo(() => createSampler(textures.height), [textures.height]);
   const maskAt = useMemo(() => createSampler(textures.mask), [textures.mask]);
@@ -145,10 +185,22 @@ function World({ regions, selectedId, hoveredId, onHover, onSelect, onReady, qua
   const distanceScale = aspect < 1.3 ? THREE.MathUtils.clamp(1.3 / aspect, 1, 2.7) : 1;
   const narrow = size.width < 768;
 
+  /** World position of a region's hologram base, beside its marker. */
+  const hologramAt = (r: Region): [number, number, number] => {
+    const [x, z] = uvToWorld(r.position.x, r.position.y);
+    const hx = x + HOLOGRAM.offset[0];
+    const hz = z + HOLOGRAM.offset[2];
+    return [hx, heightAt(hx / MAP_SIZE + 0.5, hz / MAP_SIZE + 0.5) * DISPLACEMENT_SCALE, hz];
+  };
+
   const goal = useMemo<CameraGoal>(() => {
     const selected = regions.find((r) => r.id === selectedId);
     if (selected) {
-      const [x, z] = uvToWorld(selected.position.x, selected.position.y);
+      const [mx, mz] = uvToWorld(selected.position.x, selected.position.y);
+      // Frame the marker and its hologram together.
+      const hasHolo = !!selected.origin?.characters;
+      const x = mx + (hasHolo ? HOLOGRAM.offset[0] / 2 : 0);
+      const z = mz + (hasHolo ? HOLOGRAM.offset[2] / 2 : 0);
       const y = heightAt(selected.position.x, selected.position.y) * DISPLACEMENT_SCALE + MARKER_HOVER_HEIGHT * 0.5;
       // On phones the panel is a bottom sheet: aim below the region so it sits high on screen.
       const target = new THREE.Vector3(x, y, z + (narrow ? 1.1 : 0));
@@ -169,6 +221,8 @@ function World({ regions, selectedId, hoveredId, onHover, onSelect, onReady, qua
         normalMap={textures.normal}
         maskMap={textures.mask}
         segments={quality.segments}
+        shadows={!quality.low}
+        timeRef={timeRef}
         highlight={highlightRegion?.maskIndex ?? 0}
         highlightColor={highlightRegion?.color ?? "#ffffff"}
         highlightStrength={hovered ? 1 : 0.45}
@@ -188,7 +242,23 @@ function World({ regions, selectedId, hoveredId, onHover, onSelect, onReady, qua
           else if (isTouch(e)) onHover(null);
         }}
       />
-      <Ocean background={BACKGROUND} />
+      <Ocean background={BACKGROUND} heightMap={textures.height} />
+      <Clouds timeRef={timeRef} />
+      <RegionFx regions={regions} maskAt={maskAt} heightAt={heightAt} timeRef={timeRef} low={quality.low} />
+      {withChars.map((region, i) => (
+        <CharacterHologram
+          key={`holo-${region.id}`}
+          region={region}
+          position={hologramAt(region)}
+          maps={{ man: charTex[i * 4], woman: charTex[i * 4 + 1], manDepth: charTex[i * 4 + 2], womanDepth: charTex[i * 4 + 3] }}
+          hovered={hoveredId === region.id}
+          selected={selectedId === region.id}
+          dimmed={selectedId !== null && selectedId !== region.id}
+          timeRef={timeRef}
+          onHover={onHover}
+          onActivate={activate}
+        />
+      ))}
       {regions.map((region, i) => (
         <RegionMarker
           key={region.id}

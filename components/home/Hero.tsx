@@ -90,19 +90,8 @@ export function Hero() {
             A collectible universe on {SITE_CONFIG.chain}.
           </motion.p>
 
-          <motion.ul
-            {...enter(0.36)}
-            className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70"
-          >
-            <li>{SITE_CONFIG.chain}</li>
-            <li aria-hidden className="text-white/50">/</li>
-            <li>4 Origins</li>
-            <li aria-hidden className="text-white/50">/</li>
-            <li>10 trait categories</li>
-          </motion.ul>
-
           <motion.div
-            {...enter(0.44)}
+            {...enter(0.36)}
             className="mt-10 flex flex-col sm:flex-row gap-3"
           >
             <Button href="/whitelist">

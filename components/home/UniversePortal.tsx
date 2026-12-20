@@ -21,7 +21,7 @@ const GATES = [
   },
   {
     label: "The Collective",
-    href: "/collective",
+    href: "/universe#collective",
     caption: "Four factions against the Council",
   },
 ];

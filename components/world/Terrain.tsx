@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
-import { DISPLACEMENT_SCALE, MAP_SIZE, NORMALMAP_BAKED_SCALE } from "./config";
+import { ATMOSPHERE, DISPLACEMENT_SCALE, MAP_SIZE, NORMALMAP_BAKED_SCALE, NORMAL_INTENSITY } from "./config";
+import { NOISE_GLSL } from "./glsl";
 
 type TerrainProps = {
   colorMap: THREE.Texture;
@@ -11,6 +12,9 @@ type TerrainProps = {
   normalMap: THREE.Texture;
   maskMap: THREE.Texture;
   segments: number;
+  shadows: boolean;
+  /** Seconds, shared with the clouds so their shadows line up. */
+  timeRef: { current: number };
   /** maskIndex of the region to tint, or 0 for none. */
   highlight: number;
   highlightColor: string;
@@ -30,6 +34,8 @@ export function Terrain({
   normalMap,
   maskMap,
   segments,
+  shadows,
+  timeRef,
   highlight,
   highlightColor,
   highlightStrength = 1,
@@ -43,6 +49,7 @@ export function Terrain({
       uAmount: { value: 0 },
       uTint: { value: new THREE.Color(highlightColor) },
       uTime: { value: 0 },
+      uCloudShadow: { value: ATMOSPHERE.cloudShadow },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [maskMap],
@@ -61,7 +68,7 @@ export function Terrain({
   useFrame((_, dt) => {
     const goal = target.current.region ? target.current.strength : 0;
     uniforms.uAmount.value = THREE.MathUtils.damp(uniforms.uAmount.value, goal, 8, dt);
-    uniforms.uTime.value += dt;
+    uniforms.uTime.value = timeRef.current;
   });
 
   const material = useMemo(() => {
@@ -70,7 +77,7 @@ export function Terrain({
       displacementMap: heightMap,
       displacementScale: DISPLACEMENT_SCALE,
       normalMap,
-      normalScale: new THREE.Vector2(1, 1).multiplyScalar(DISPLACEMENT_SCALE / NORMALMAP_BAKED_SCALE),
+      normalScale: new THREE.Vector2(1, 1).multiplyScalar((DISPLACEMENT_SCALE / NORMALMAP_BAKED_SCALE) * NORMAL_INTENSITY),
       roughness: 0.95,
       metalness: 0,
     });
@@ -84,7 +91,19 @@ export function Terrain({
           uniform float uRegion;
           uniform float uAmount;
           uniform vec3 uTint;
-          uniform float uTime;`,
+          uniform float uTime;
+          uniform float uCloudShadow;
+          ${NOISE_GLSL}`,
+        )
+        .replace(
+          "#include <map_fragment>",
+          `#include <map_fragment>
+          {
+            // World XZ of this texel; clouds sit up-sun of it (sun is to the NW).
+            vec2 world = vec2(vMapUv.x - 0.5, 0.5 - vMapUv.y) * ${MAP_SIZE.toFixed(1)};
+            vec2 cloudAt = world + vec2(-6.0, -5.0) * (${(ATMOSPHERE.cloudHeight / 9).toFixed(4)});
+            diffuseColor.rgb *= 1.0 - uCloudShadow * cloudDensity(cloudAt, uTime);
+          }`,
         )
         .replace(
           "#include <emissivemap_fragment>",
@@ -106,6 +125,8 @@ export function Terrain({
     <mesh
       rotation-x={-Math.PI / 2}
       material={material}
+      castShadow={shadows}
+      receiveShadow={shadows}
       onPointerMove={(e) => e.uv && onHoverUv(e.uv, e)}
       onPointerOut={(e) => onHoverUv(null, e)}
       onClick={(e) => {

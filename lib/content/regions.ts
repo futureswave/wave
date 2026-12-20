@@ -9,6 +9,15 @@
 
 export type RegionImage = { src: string; alt: string };
 
+/** The Origin whose realm this region is (see lib/content/origins.ts). */
+export type RegionOrigin = {
+  type: string;
+  /** Anchor of its story on /universe (#slug). */
+  slug: string;
+  /** Trait-less busts shown as holograms above the region. Optional. */
+  characters?: { man: string; woman: string };
+};
+
 export type Region = {
   id: string;
   name: string;
@@ -27,7 +36,15 @@ export type Region = {
   nftLink?: string;
   /** Region id in region-mask.png (value / 50). */
   maskIndex?: number;
+  /** Wide key art shown at the top of the panel. Optional. */
+  cover?: string;
+  origin?: RegionOrigin;
 };
+
+const chars = (type: string) => ({
+  man: `/images/character/m-${type}.webp`,
+  woman: `/images/character/w-${type}.webp`,
+});
 
 // The stories follow the canon in lib/content/origins.ts: each region is the
 // realm of one Origin (Nivara: Frostbite, Veyra: Human, The Void: Aegis,
@@ -51,6 +68,8 @@ export const REGIONS: Region[] = [
     images: [],
     nftLink: "/collection",
     maskIndex: 1,
+    cover: "/images/regions/nivara.webp",
+    origin: { type: "Frostbite", slug: "frostbite", characters: chars("Frostbite") },
   },
   {
     id: "veyra",
@@ -68,6 +87,8 @@ export const REGIONS: Region[] = [
     images: [],
     nftLink: "/collection",
     maskIndex: 2,
+    cover: "/images/regions/veyra.webp",
+    origin: { type: "Human", slug: "human", characters: chars("Human") },
   },
   {
     id: "the-void",
@@ -86,6 +107,8 @@ export const REGIONS: Region[] = [
     images: [],
     nftLink: "/collection",
     maskIndex: 3,
+    cover: "/images/regions/the-void.webp",
+    origin: { type: "Aegis", slug: "aegis", characters: chars("Aegis") },
   },
   {
     id: "novaris",
@@ -103,5 +126,7 @@ export const REGIONS: Region[] = [
     images: [],
     nftLink: "/collection",
     maskIndex: 4,
+    cover: "/images/regions/novaris.webp",
+    origin: { type: "Cyberborn", slug: "cyberborn", characters: chars("Cyberborn") },
   },
 ];

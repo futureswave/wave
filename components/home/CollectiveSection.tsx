@@ -77,7 +77,7 @@ export function CollectiveSection() {
             <Button href={SOCIAL_LINKS.discord.url} external>
               Enter the Discord <ButtonArrow />
             </Button>
-            <Button href="/collective" variant="secondary">
+            <Button href="/universe#collective" variant="secondary">
               About the Collective
             </Button>
           </div>

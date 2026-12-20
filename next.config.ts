@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
       // folded into /universe and /collection.
       { source: "/story", destination: "/universe", permanent: true },
       { source: "/gallery", destination: "/collection", permanent: true },
+      // V3: Origins and the Collective were folded into /universe.
+      { source: "/origins", destination: "/universe#origins", permanent: true },
+      { source: "/origins/:slug", destination: "/universe#:slug", permanent: true },
+      { source: "/collective", destination: "/universe#collective", permanent: true },
     ];
   },
 };

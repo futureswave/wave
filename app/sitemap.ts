@@ -1,16 +1,12 @@
 import type { MetadataRoute } from "next";
-import { ORIGINS } from "@/lib/content/origins";
 import { SITE_URL } from "@/lib/config/site-url";
 
 // Public, indexable routes (admin/api intentionally excluded).
 const ROUTES = [
   "",
-  "/origins",
-  ...ORIGINS.map((o) => `/origins/${o.slug}`),
   "/universe",
   "/world",
   "/collection",
-  "/collective",
   "/faq",
   "/social",
   "/stake",

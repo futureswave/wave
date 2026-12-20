@@ -8,11 +8,14 @@
 //         public/map/normalmap.webp             lighting detail for the relief
 //         public/map/region-mask.png            region id per pixel (id * 50)
 //         public/map/icons/<id>.webp            the four blue region sigils
+//         public/map/characters/<name>-depth.webp  relief for the character holograms
+//         public/images/regions/<id>.webp       region key art for the panel
 //
 // Everything worth tuning lives in CONFIG below. Coordinates are UV: top-left
 // of the painting is (0,0), bottom-right is (1,1). Safe to re-run any time.
 
-import { mkdir } from "node:fs/promises";
+import { mkdir, readdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -67,20 +70,40 @@ const CONFIG = {
 
   /** Per-region terrain recipe (height units, 1 = brightest pixel). */
   terrain: {
-    nivara: { base: 0.45, shoreWidth: 80, detail: 0.7, brightBoost: 0.2 },
+    nivara: { base: 0.45, shoreWidth: 80, detail: 0.85, brightBoost: 0.24 },
     veyra: { base: 0.12, shoreWidth: 35, detail: 0.35, ridge: 0.52 },
     "the-void": { base: 0.18, shoreWidth: 45, detail: 0.4 },
-    novaris: { base: 0.24, shoreWidth: 55, detail: 1.4 },
+    novaris: { base: 0.24, shoreWidth: 55, detail: 1.5 },
   },
   /** Land never sits lower than this right at the coast, so it clears the water. */
   coastLift: 0.035,
-  /** Final smoothing. Higher = softer, less spiky terrain. */
+  /** Final smoothing at the coast. Higher = softer, less spiky shores. */
   blurSigma: 3,
+  /** Smoothing inland, where ridges should stay crisp. */
+  inlandBlurSigma: 1.3,
+  /** How far inland (px) the crisp smoothing takes over from the coastal one. */
+  inlandBlend: 40,
+  /** Weight of the finest relief band (single ridges, crater rims). 0 = off. */
+  fineDetail: 0.35,
   /** Height (0..1) to world-slope factor baked into normalmap.webp: 0.9 * 1024 / 10. */
   normalStrength: 92,
   /** Max brightness (0-255) of texture detail copied into painted-out areas. */
   fillDetail: 22,
   textureQuality: 86,
+
+  /** Trait-less character busts (transparent PNG/WebP) that get a depth map. */
+  characterDir: "public/images/character",
+  /** Rounded "pillow" depth: px from the silhouette edge to full depth. */
+  characterDepthRadius: 90,
+  characterDepthSize: 320,
+
+  /** Region key art: source file (in sourceDir) -> region id. */
+  regionArt: {
+    sourceDir: "public/images/mapbackground",
+    width: 1600,
+    quality: 78,
+    files: { nivara: "Nivara.jpeg", veyra: "Veyra.jpeg", "the-void": "The Voit.jpeg", novaris: "Novaris.jpeg" },
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -399,7 +422,13 @@ for (const r of CONFIG.regions) {
 // --- 4. Heightmap -------------------------------------------------------------
 const coastDist = distanceInside(landMask);
 const Yb = blur(Y, 10);
-const detail = blur(Float32Array.from(Y, (v, p) => v - Yb[p]), 1.2);
+// Two relief bands taken from the painting's own shading: a medium band for
+// mountain masses and a fine one for single ridges and rims.
+const Y3 = blur(Y, 3);
+const Y14 = blur(Y, 14);
+const midBand = blur(Float32Array.from(Y3, (v, p) => v - Y14[p]), 1);
+const fineBand = blur(Float32Array.from(Y, (v, p) => v - Y3[p]), 0.8);
+const detail = Float32Array.from(midBand, (v, p) => v * 1.25 + fineBand[p] * CONFIG.fineDetail);
 const weight = Object.fromEntries(
   CONFIG.regions.map((r) => [r.key, blur(Float32Array.from(regionOf, (v) => (v === r.id ? 1 : 0)), 6)]),
 );
@@ -436,7 +465,13 @@ for (const c of CONFIG.craters) {
       height[p] += c.depth * (bowl + rim);
     }
 }
-const finalH = blur(height, CONFIG.blurSigma);
+// Soft at the coast, crisper inland.
+const softH = blur(height, CONFIG.blurSigma);
+const crispH = blur(height, CONFIG.inlandBlurSigma);
+const finalH = Float32Array.from(softH, (v, p) => {
+  const k = smooth(0, CONFIG.inlandBlend, coastDist[p]);
+  return v + (crispH[p] - v) * k;
+});
 // Keep the sea exactly flat at zero.
 const seaSoft = blur(Float32Array.from(landMask), 1);
 const hmap = Buffer.alloc(N);
@@ -453,7 +488,8 @@ console.log(`\nheightmap peak ${maxH.toFixed(3)} (normalised to 255)`);
 // map; the scene rescales normalScale when the displacement scale changes.
 {
   const hn = new Float32Array(N);
-  for (let p = 0; p < N; p++) hn[p] = hmap[p] / 255;
+  // From the float heights, not the 8-bit PNG, so slopes carry no banding.
+  for (let p = 0; p < N; p++) hn[p] = clamp01((finalH[p] * seaSoft[p]) / maxH);
   const s = CONFIG.normalStrength;
   const nmap = Buffer.alloc(N * 3);
   for (let y = 0; y < H; y++)
@@ -477,4 +513,66 @@ const mask = Buffer.alloc(N);
 for (let p = 0; p < N; p++) mask[p] = regionOf[p] * 50;
 await sharp(mask, { raw: { width: W, height: H, channels: 1 } }).png({ compressionLevel: 9 }).toFile(path.join(MAP_DIR, "region-mask.png"));
 
-console.log("\nwrote public/map/{world-of-vanth.clean.webp, heightmap.png, normalmap.webp, region-mask.png, icons/*.webp}");
+// --- 7. Character depth maps ---------------------------------------------------
+// The busts are flat drawings. A depth that rises from the silhouette edge to a
+// rounded plateau gives the hologram plane some body when it is displaced.
+{
+  const dir = path.join(ROOT, CONFIG.characterDir);
+  const outDir = path.join(MAP_DIR, "characters");
+  await mkdir(outDir, { recursive: true });
+  const files = existsSync(dir) ? (await readdir(dir)).filter((f) => /\.(png|webp)$/i.test(f)) : [];
+  for (const file of files) {
+    const size = CONFIG.characterDepthSize;
+    const { data: a } = await sharp(path.join(dir, file))
+      .resize(size, size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .ensureAlpha()
+      .extractChannel(3)
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    // Distance inside the silhouette, on the small canvas.
+    const n = size * size;
+    const d = new Float32Array(n);
+    for (let i = 0; i < n; i++) d[i] = a[i] > 127 ? 1e6 : 0;
+    for (let pass = 0; pass < 2; pass++)
+      for (let k = 0; k < n; k++) {
+        const i = pass ? n - 1 - k : k;
+        if (!d[i]) continue;
+        const x = i % size, y = (i / size) | 0, step = pass ? 1 : -1;
+        const nx = x + step, ny = y + step;
+        if (nx >= 0 && nx < size) d[i] = Math.min(d[i], d[y * size + nx] + 1);
+        if (ny >= 0 && ny < size) d[i] = Math.min(d[i], d[ny * size + x] + 1);
+      }
+    const R = (CONFIG.characterDepthRadius * size) / 640;
+    const out = Buffer.alloc(n);
+    for (let i = 0; i < n; i++) {
+      const t = Math.min(1, d[i] / R);
+      out[i] = Math.round(Math.sqrt(1 - (1 - t) * (1 - t)) * 255);
+    }
+    const name = file.replace(/\.(png|webp)$/i, "");
+    await sharp(out, { raw: { width: size, height: size, channels: 1 } })
+      .blur(2)
+      .webp({ quality: 85 })
+      .toFile(path.join(outDir, `${name}-depth.webp`));
+  }
+  console.log(`character depth maps: ${files.length}`);
+}
+
+// --- 8. Region key art ------------------------------------------------------------
+{
+  const art = CONFIG.regionArt;
+  const outDir = path.join(ROOT, "public", "images", "regions");
+  await mkdir(outDir, { recursive: true });
+  let count = 0;
+  for (const [id, file] of Object.entries(art.files)) {
+    const from = path.join(ROOT, art.sourceDir, file);
+    if (!existsSync(from)) {
+      console.warn(`region art missing: ${file}`);
+      continue;
+    }
+    await sharp(from).resize({ width: art.width, withoutEnlargement: true }).webp({ quality: art.quality, effort: 6 }).toFile(path.join(outDir, `${id}.webp`));
+    count++;
+  }
+  console.log(`region art: ${count}`);
+}
+
+console.log("\nwrote public/map/{world-of-vanth.clean.webp, heightmap.png, normalmap.webp, region-mask.png, icons/*.webp, characters/*}, public/images/regions/*");
