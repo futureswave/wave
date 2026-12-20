@@ -42,6 +42,14 @@ const CONFIG = {
     { id: "novaris", x0: 0.56, y0: 0.59, x1: 0.66, y1: 0.69 },
   ],
   iconSize: 128,
+  /** Clean region logos. When one exists it replaces the sigil cropped from the map. */
+  logos: {
+    nivara: "public/images/NIVARA LOGO.png",
+    veyra: "public/images/VEYRA LOGO.png",
+    "the-void": "public/images/The Void LOGO.png",
+    novaris: "public/images/NOVARIS LOGO.png",
+  },
+  logoSize: 256,
 
   /**
    * Region seeds. The landmass under each seed becomes that region; the big
@@ -244,6 +252,27 @@ for (const icon of CONFIG.icons) {
   for (let y = Math.floor(cy - r - 3); y <= cy + r + 3; y++)
     for (let x = Math.floor(cx - r - 3); x <= cx + r + 3; x++)
       if (Math.hypot(x - cx, y - cy) <= r + 3) iconMask[y * W + x] = 1;
+
+  const logo = CONFIG.logos[icon.id] && path.join(ROOT, CONFIG.logos[icon.id]);
+  if (logo && existsSync(logo)) {
+    // The logos sit at different sizes in their canvases: trim to the disc,
+    // then give each the same small margin.
+    const trimmed = await sharp(logo).trim({ threshold: 1 }).png().toBuffer();
+    const inner = Math.round(CONFIG.logoSize * 0.98);
+    await sharp(trimmed)
+      .resize(inner, inner, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 }, kernel: "lanczos3" })
+      .extend({
+        top: (CONFIG.logoSize - inner) >> 1,
+        bottom: (CONFIG.logoSize - inner + 1) >> 1,
+        left: (CONFIG.logoSize - inner) >> 1,
+        right: (CONFIG.logoSize - inner + 1) >> 1,
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      })
+      .webp({ quality: 92, alphaQuality: 100 })
+      .toFile(path.join(MAP_DIR, "icons", `${icon.id}.webp`));
+    console.log(`sigil ${icon.id.padEnd(9)} from logo`);
+    continue;
+  }
 
   const side = Math.ceil(r * 2 + 2);
   const left = Math.round(cx - side / 2), top = Math.round(cy - side / 2);
