@@ -44,10 +44,10 @@ export const metadata: Metadata = {
     siteName: "VANTH",
     images: [
       {
-        url: "/images/optimized/banner.jpg",
+        url: "/images/og/vanth-og.jpg",
         width: 1200,
         height: 630,
-        alt: "VANTH — enter the Vanthverse",
+        alt: "The VANTH cast mid-battle above a ruined fortress",
       },
     ],
   },
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     title: "VANTH — Enter the Vanthverse",
     description: DESCRIPTION,
     site: "@vanthverse",
-    images: ["/images/optimized/banner.jpg"],
+    images: ["/images/og/vanth-og.jpg"],
   },
 };
 
