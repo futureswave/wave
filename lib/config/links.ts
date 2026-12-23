@@ -20,6 +20,12 @@ export const SOCIAL_LINKS = {
   },
 } as const;
 
+/**
+ * Mint opening time, read by the homepage countdown. null = not announced.
+ * Write it with a time zone, e.g. "2027-03-01T18:00:00+03:00".
+ */
+export const MINT_DATE: string | null = null;
+
 export const SITE_CONFIG = {
   name: "VANTH",
   tagline: "Vanth is a web3 focused project inspired by the best with an innovative and dynamic style.",
@@ -28,7 +34,6 @@ export const SITE_CONFIG = {
   mintVenue: null as string | null, // TBA
 
   supply: null, // TBA
-  mintDate: null, // TBA
   stakingToken: "VNTH",
   scamWarning: {
     title: "Stay Safe — Official Links Only",

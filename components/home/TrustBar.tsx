@@ -1,22 +1,20 @@
-import { Zap, Store, Shield, Calendar, Users, Layers } from "lucide-react";
+import { Zap, Store, Shield, Users, Layers } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config/links";
 import { ORIGINS } from "@/lib/content/origins";
 import { getTraitTotals } from "@/lib/content/traits";
 
 type Fact = { icon: typeof Zap; label: string; value: string };
 
-// Mint facts come from lib/config/links.ts and appear as soon as they are set.
-// Until then one line says the mint is unannounced, instead of a row of TBAs.
+// Supply and venue come from lib/config/links.ts and appear once they are set.
+// The mint date has its own section (MintCountdown).
 function getFacts(): Fact[] {
-  const { mintVenue, supply, mintDate } = SITE_CONFIG as {
+  const { mintVenue, supply } = SITE_CONFIG as {
     mintVenue: string | null;
     supply: string | number | null;
-    mintDate: string | null;
   };
   const mint: Fact[] = [
     ...(supply ? [{ icon: Shield, label: "Supply", value: String(supply) }] : []),
     ...(mintVenue ? [{ icon: Store, label: "Mint Venue", value: mintVenue }] : []),
-    { icon: Calendar, label: "Mint", value: mintDate ?? "To be announced" },
   ];
   return [
     { icon: Zap, label: "Chain", value: SITE_CONFIG.chain },
