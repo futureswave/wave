@@ -106,14 +106,17 @@ export default function VisionPage() {
         </button>
 
         {/* Dots */}
-        <div className="flex justify-center gap-2 mt-8">
+        <div className="mt-4 flex justify-center">
           {VISION_CARDS.map((_, i) => (
             <button
               key={i}
               onClick={() => setActive(i)}
-              className={`rounded-full transition-all duration-300 ${i === active ? "w-6 h-1.5 bg-white" : "w-1.5 h-1.5 bg-white/20 hover:bg-white/40"}`}
               aria-label={`Go to ${i + 1}`}
-            />
+              aria-current={i === active || undefined}
+              className="group flex h-11 min-w-8 items-center justify-center"
+            >
+              <span className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-white" : "w-1.5 bg-white/40 group-hover:bg-white/70"}`} />
+            </button>
           ))}
         </div>
       </div>

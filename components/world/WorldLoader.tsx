@@ -21,7 +21,7 @@ export function WorldLoader({ progress, visible }: { progress: number; visible: 
           <span className="absolute inset-7 rounded-full bg-[#5B6CFF] shadow-[0_0_30px_#5B6CFF] animate-pulse" />
         </div>
         <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-white/70">
-          Syncing world <span className="text-white/35">//</span> {String(pct).padStart(3, "0")}%
+          Syncing world <span className="text-white/65">//</span> {String(pct).padStart(3, "0")}%
         </p>
         <div className="mt-4 h-px w-56 overflow-hidden bg-white/10">
           <div
@@ -29,7 +29,7 @@ export function WorldLoader({ progress, visible }: { progress: number; visible: 
             style={{ width: `${Math.max(4, pct)}%` }}
           />
         </div>
-        <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.3em] text-white/30">The World of Vanth</p>
+        <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.3em] text-white/65">The World of Vanth</p>
       </div>
     </div>
   );

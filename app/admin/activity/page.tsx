@@ -11,6 +11,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true },
 };
 
+/** {"from":"PENDING","count":3} -> "from: PENDING · count: 3". Empty values are left out. */
+function describe(details: Record<string, unknown>): string {
+  return Object.entries(details)
+    .filter(([, v]) => v !== null && v !== "")
+    .map(([k, v]) => `${k.replaceAll("_", " ")}: ${typeof v === "object" ? `(${describe(v as Record<string, unknown>)})` : v}`)
+    .join(" · ");
+}
+
 export default async function AdminActivityPage() {
   const admin = await getAdmin();
   if (!admin) redirect("/admin/login?next=/admin/activity");
@@ -40,7 +48,7 @@ export default async function AdminActivityPage() {
               <span className="min-w-0 text-white">
                 {event.event_type.replaceAll("_", " ").toLowerCase()}
                 {Object.keys(details).length > 0 && (
-                  <span className="mt-0.5 block break-all font-mono text-xs text-white/60">{JSON.stringify(details)}</span>
+                  <span className="mt-0.5 block break-all font-mono text-xs text-white/60">{describe(details)}</span>
                 )}
               </span>
             </li>

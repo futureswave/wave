@@ -141,13 +141,13 @@ export function CharacterLab({ data }: { data: LabData }) {
   return (
     <section id="builder" className="scroll-mt-24">
       <header className="mb-8">
-        <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.35em] text-white/40">
+        <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.35em] text-white/65">
           Admin · Confidential
         </p>
         <h2 className="mb-3 text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
           Character Lab
         </h2>
-        <p className="max-w-xl text-sm leading-relaxed text-white/45">
+        <p className="max-w-xl text-sm leading-relaxed text-white/65">
           The same layers the collection was generated from, stacked live. Visible
           to signed-in admins only — do not share exports before mint.
         </p>
@@ -218,7 +218,7 @@ export function CharacterLab({ data }: { data: LabData }) {
                   <span className="min-w-0">
                     <span
                       className={`block font-mono text-[10px] uppercase tracking-[0.28em] ${
-                        isOpen ? "text-[#a78bfa]" : "text-white/40"
+                        isOpen ? "text-[#a78bfa]" : "text-white/65"
                       }`}
                     >
                       {category.label}
@@ -228,11 +228,11 @@ export function CharacterLab({ data }: { data: LabData }) {
                     </span>
                   </span>
                   <span className="flex shrink-0 items-center gap-3">
-                    <span className="font-mono text-[10px] text-white/25">
+                    <span className="font-mono text-[10px] text-white/65">
                       {variants.length}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 text-white/35 transition-transform ${
+                      className={`h-4 w-4 text-white/65 transition-transform ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />

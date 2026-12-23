@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase";
+import { getAdmin } from "@/lib/admin-auth";
 import { adminGuard } from "@/lib/verse/admin";
 import { audit } from "@/lib/verse/data";
 
@@ -43,7 +44,7 @@ export async function POST(req: NextRequest) {
   const { data, error } = await sb.rpc("verse_review_completion", {
     p_completion: id,
     p_approve: approve,
-    p_reviewer: "admin",
+    p_reviewer: (await getAdmin())?.name ?? "admin",
     p_reason: reason || null,
   });
   if (error) {

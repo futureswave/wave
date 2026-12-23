@@ -13,7 +13,7 @@ export function Panel({ children, className = "" }: { children?: React.ReactNode
 
 export function RankDelta({ delta }: { delta: number | null }) {
   if (delta === null) {
-    return <span className="font-mono text-[10px] uppercase tracking-widest text-signal">new</span>;
+    return <span className="font-mono text-[10px] uppercase tracking-widest text-violet-300">new</span>;
   }
   if (delta === 0) return <Minus className="h-3 w-3 text-white/50" aria-label="No change" />;
   const up = delta > 0;

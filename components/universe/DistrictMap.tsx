@@ -51,7 +51,7 @@ export function DistrictMap({ districts }: { districts: District[] }) {
               )}
               <span
                 className={`absolute left-1/2 top-5 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
-                  isActive ? "text-white" : "text-white/45 group-hover:text-white/80"
+                  isActive ? "text-white" : "text-white/65 group-hover:text-white/80"
                 }`}
               >
                 {district.name}
@@ -63,7 +63,7 @@ export function DistrictMap({ districts }: { districts: District[] }) {
 
       {active && (
         <div className="rounded-sm border border-white/10 bg-white/[0.02] p-6 sm:p-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/40 mb-2">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/65 mb-2">
             {active.tagline}
           </p>
           <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-display text-white mb-4">

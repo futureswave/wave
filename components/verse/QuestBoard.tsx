@@ -262,7 +262,7 @@ function QuestCard({ q, onChange }: { q: PublicQuest; onChange: () => void }) {
       {q.loreRef && (
         <Link
           href={q.loreHref ?? "/universe"}
-          className="mb-4 inline-flex items-center gap-1.5 text-xs text-signal hover:text-white"
+          className="mb-2 inline-flex min-h-8 items-center gap-1.5 text-xs text-violet-300 hover:text-white"
         >
           <BookOpen className="h-3.5 w-3.5" /> {q.loreRef}
         </Link>
@@ -369,7 +369,7 @@ export function QuestBoard() {
         <div className="space-y-14">
           {featured && (
             <section>
-              <h2 className="mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-signal">
+              <h2 className="mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-violet-300">
                 <Sparkles className="h-3.5 w-3.5" /> Featured
               </h2>
               <div className="max-w-2xl">

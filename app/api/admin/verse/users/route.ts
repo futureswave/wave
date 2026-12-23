@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase";
+import { getAdmin } from "@/lib/admin-auth";
 import { adminGuard } from "@/lib/verse/admin";
 import { audit, lifetimeXp } from "@/lib/verse/data";
 
@@ -67,7 +68,7 @@ export async function POST(req: NextRequest) {
       amount,
       source: amount < 0 ? "reversal" : "adjustment",
       reason,
-      actor: "admin",
+      actor: (await getAdmin())?.name ?? "admin",
     })
     .select("*")
     .single();

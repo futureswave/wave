@@ -153,7 +153,7 @@ export function WorldExperience() {
           ))}
         </ul>
         {mode === "3d" && (
-          <p className="pointer-events-none hidden font-mono text-[10px] uppercase tracking-[0.25em] text-white/35 md:block">
+          <p className="pointer-events-none hidden font-mono text-[10px] uppercase tracking-[0.25em] text-white/65 md:block">
             Drag to orbit · Scroll to zoom · Click a sigil
           </p>
         )}

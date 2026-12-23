@@ -136,8 +136,8 @@ function PanelBody({
             </div>
           )}
           <div className="relative flex items-start justify-between gap-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/45">
-              Region {num} <span className="text-white/25">/ {String(total).padStart(2, "0")}</span>
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/65">
+              Region {num} <span className="text-white/65">/ {String(total).padStart(2, "0")}</span>
             </p>
             <button
               ref={closeRef}
@@ -162,7 +162,7 @@ function PanelBody({
               <h2 id={titleId} className="text-5xl uppercase leading-none tracking-display text-white md:text-6xl">
                 {region.name}
               </h2>
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.25em] text-white/35">
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.25em] text-white/65">
                 LAT {lat} · LON {lon}
               </p>
             </div>
@@ -193,7 +193,7 @@ function PanelBody({
           tabIndex={0}
           aria-label={`${region.name} story`}
         >
-          <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">// Archive record</p>
+          <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-white/65">// Archive record</p>
           <div className="space-y-4 text-[15px] leading-relaxed text-white/70">
             {region.story.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
@@ -202,7 +202,7 @@ function PanelBody({
 
           {region.images.length > 0 && (
             <div className="mt-8">
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">// Visual record</p>
+              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/65">// Visual record</p>
               <div className="grid grid-cols-2 gap-2">
                 {region.images.map((img, i) => (
                   <div
