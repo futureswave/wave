@@ -1,7 +1,13 @@
-// Analytics event tracking
-// Replace console.log with your actual analytics provider (e.g., Plausible, PostHog, GA4)
+import { track } from "@vercel/analytics";
+
+// Custom events, sent to Vercel Web Analytics. Page views are automatic.
+// Never put a wallet address, handle or access code in the properties.
 
 type AnalyticsEvent =
+  | "access_code_valid"
+  | "access_code_rejected"
+  | "access_apply_success"
+  | "access_apply_error"
   | "click_whitelist"
   | "submit_whitelist_success"
   | "submit_whitelist_error"
@@ -19,10 +25,6 @@ type AnalyticsEvent =
   | "scroll_depth_50"
   | "scroll_depth_90";
 
-export function trackEvent(event: AnalyticsEvent, properties?: Record<string, unknown>) {
-  if (process.env.NODE_ENV === "development") {
-    console.log(`[Analytics] ${event}`, properties);
-  }
-  // TODO: integrate your analytics provider here
-  // Example: window.plausible?.(event, { props: properties })
+export function trackEvent(event: AnalyticsEvent, properties?: Record<string, string | number | boolean>) {
+  track(event, properties);
 }

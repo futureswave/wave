@@ -61,6 +61,7 @@ export default function WhitelistPage() {
                 <li>We store: wallet address, X username, and Discord username.</li>
                 <li>Purpose: Whitelist processing and eligibility review.</li>
                 <li>No email is collected. Data is not sold or shared with third parties.</li>
+                <li>Site visits are counted anonymously, without cookies. Your details are never part of it.</li>
                 <li>Stored securely with no public read access.</li>
               </ul>
             </div>

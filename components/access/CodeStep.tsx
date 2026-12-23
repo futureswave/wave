@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import { SOCIAL_LINKS } from "@/lib/config/links";
 import { Check, X, Lock, AlertTriangle, Loader2 } from "lucide-react";
@@ -24,12 +25,15 @@ export function CodeStep({ onValidCode }: CodeStepProps) {
       const res = await fetch(`/api/access/validate?code=${encodeURIComponent(trimmed)}`);
       const data = await res.json();
       if (data.valid) {
+        trackEvent("access_code_valid");
         setStatus("valid");
         setMessage(data.message ?? "Code accepted.");
       } else if (data.state === "LOCKED") {
+        trackEvent("access_code_rejected", { reason: "locked" });
         setStatus("locked");
         setMessage(data.message ?? "This code is currently locked.");
       } else {
+        trackEvent("access_code_rejected", { reason: "invalid" });
         setStatus("invalid");
         setMessage(data.message ?? "Invalid access code.");
       }

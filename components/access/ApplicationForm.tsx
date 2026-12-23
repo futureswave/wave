@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Loader2, AlertCircle } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { validateSolanaWallet, validateXHandle, validateDiscordHandle } from "@/lib/validation";
 
 interface Props {
@@ -69,8 +70,10 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
       const data = await res.json();
 
       if (res.ok && data.success) {
+        trackEvent("access_apply_success");
         onSuccess();
       } else {
+        trackEvent("access_apply_error", { status: res.status });
         setSubmitState("error");
         setErrorMessage(
           res.status === 429

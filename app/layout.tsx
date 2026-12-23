@@ -5,6 +5,7 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { Footer } from "@/components/layout/Footer";
 import { IntroScreen } from "@/components/ui/IntroScreen";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { SiteAnalytics } from "@/components/providers/SiteAnalytics";
 import { SITE_URL } from "@/lib/config/site-url";
 
 const spaceGrotesk = Space_Grotesk({
@@ -74,6 +75,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <SiteAnalytics />
         <SmoothScroll />
         <IntroScreen />
         <Sidebar />
