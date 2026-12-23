@@ -159,7 +159,7 @@ function PanelBody({
               <Image src={region.icon} alt="" width={64} height={64} className="relative h-16 w-16" />
             </div>
             <div className="min-w-0">
-              <h2 id={titleId} className="text-3xl font-bold uppercase leading-none tracking-display text-white md:text-4xl">
+              <h2 id={titleId} className="text-5xl uppercase leading-none tracking-display text-white md:text-6xl">
                 {region.name}
               </h2>
               <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.25em] text-white/35">

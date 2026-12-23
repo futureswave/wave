@@ -159,10 +159,13 @@ body {
   z-index: 1;
 }
 
-/* Display headings — PRD: bold, geometric, wide spacing. Space Grotesk is
-   already wide, so the tracking stays modest. */
+/* Display headings: heavy condensed italic, the voice of the lettering on the
+   Origin banners. It runs narrow, so it is set large and nearly untracked. */
 .tracking-display {
-  letter-spacing: 0.06em;
+  font-family: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.005em;
 }
 
 /* One keyboard focus style for every interactive element. */

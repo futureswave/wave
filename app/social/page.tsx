@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/PageHero";
 import { pageMetadata } from "@/lib/seo";
 import { ExternalLink } from "lucide-react";
 import { SOCIAL_LINKS, SITE_CONFIG } from "@/lib/config/links";
@@ -38,17 +39,15 @@ const links = [
 
 export default function SocialPage() {
   return (
+    <>
+      <PageHero
+        width="max-w-3xl"
+        eyebrow="Verify before you click"
+        title="Official links"
+        lead="The single source of truth for every VANTH link. Bookmark it, and check here before trusting anything that claims to be us."
+        art="/images/regions/the-void.webp"
+      />
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-wide text-white mb-4">
-          Official Links
-        </h1>
-        <p className="text-white/60 max-w-lg mx-auto leading-relaxed">
-          This page is the single source of truth for all VANTH links. Bookmark
-          it and always verify before clicking any link claiming to be VANTH.
-        </p>
-      </div>
-
       <div className="mb-8">
         <ScamWarningBanner />
       </div>
@@ -103,5 +102,6 @@ export default function SocialPage() {
         </p>
       </div>
     </div>
+    </>
   );
 }

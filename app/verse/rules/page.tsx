@@ -14,7 +14,7 @@ export default function RulesPage() {
       <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-white/60">
         Rules v{RULES_VERSION} · updated {RULES_UPDATED}
       </p>
-      <h1 className="tracking-display mb-10 text-4xl font-bold uppercase leading-[1.05] text-white sm:text-6xl">
+      <h1 className="tracking-display mb-10 text-6xl uppercase leading-[0.88] text-white sm:text-8xl">
         Scoring &amp; Rules
       </h1>
 

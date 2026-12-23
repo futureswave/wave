@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/PageHero";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
@@ -35,47 +36,30 @@ const CARD = "rounded-sm border border-white/8 bg-white/[0.02] p-6";
 export default function UniversePage() {
   return (
     <div className="relative">
-      <div
-        className="pointer-events-none fixed top-0 right-0 bottom-0 left-0 md:left-14 z-0"
-        aria-hidden
+      <PageHero
+        width="max-w-5xl"
+        eyebrow="Enter the Universe"
+        title="The Vanthverse"
+        lead="Remember who you were."
+        art="/images/optimized/background2.webp"
+        focus="center 15%"
       >
-        <Image
-          src="/images/optimized/background.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-[#0a0a0a]/90" />
-      </div>
-
-      <OpenFromHash ids={ORIGINS.map((o) => o.slug)} />
-
-      <div className="relative z-10">
-        {/* Header */}
-        <header className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-          <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/60 mb-3">
-            Enter the Universe
-          </p>
-          <h1 className="text-4xl sm:text-6xl font-bold text-white uppercase tracking-display mb-5">
-            The Vanthverse
-          </h1>
-          <p className="text-white/70 max-w-2xl text-lg leading-relaxed mb-8">
-            Remember who you were.
-          </p>
-          <nav className="flex flex-wrap gap-x-6 gap-y-2">
+          <nav className="flex flex-wrap gap-x-6 gap-y-1 mt-6">
             {NAV.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="font-mono text-xs uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors"
+                className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.2em] text-white/80 hover:text-white transition-colors"
               >
                 {item.label}
               </a>
             ))}
           </nav>
-        </header>
+      </PageHero>
 
+      <OpenFromHash ids={ORIGINS.map((o) => o.slug)} />
+
+      <div className="relative z-10">
         {/* 01 Origins */}
         <section id="origins" className={SECTION}>
           <SectionHeading
@@ -101,7 +85,7 @@ export default function UniversePage() {
                     <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 mb-2">
                       {origin.type} · {origin.realm}
                     </p>
-                    <h3 className="text-2xl font-bold uppercase tracking-display text-white mb-3">
+                    <h3 className="text-4xl uppercase leading-none tracking-display text-white mb-3">
                       {origin.title}
                     </h3>
                     <p className="text-white/70 leading-relaxed max-w-3xl">{origin.summary}</p>
@@ -219,7 +203,7 @@ export default function UniversePage() {
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 mb-2">
                   {m.mechanic}
                 </p>
-                <h3 className="text-xl font-bold uppercase tracking-display text-white mb-3">
+                <h3 className="text-3xl uppercase leading-none tracking-display text-white mb-3">
                   {m.name}
                 </h3>
                 <p className="text-white/70 text-sm leading-relaxed">{m.meaning}</p>
@@ -236,7 +220,7 @@ export default function UniversePage() {
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 mb-2">
                   {t.range}
                 </p>
-                <h4 className="text-lg font-bold uppercase tracking-display text-white mb-2">
+                <h4 className="text-2xl uppercase leading-none tracking-display text-white mb-2">
                   {t.tier}
                 </h4>
                 <p className="text-white/70 text-sm leading-relaxed">{t.meaning}</p>

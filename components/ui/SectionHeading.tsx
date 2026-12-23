@@ -33,7 +33,7 @@ export function SectionHeading({
             {eyebrow}
           </p>
         )}
-        <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-display uppercase leading-[1.05] text-balance">
+        <h2 className="text-5xl sm:text-7xl text-white tracking-display uppercase leading-[0.9] text-balance">
           {title}
         </h2>
         {lead && (

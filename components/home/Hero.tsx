@@ -65,7 +65,7 @@ export function Hero() {
       />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-32 sm:py-24">
-        <div className="max-w-xl">
+        <div className="max-w-2xl">
           <motion.p
             {...enter(0.1)}
             className="font-mono text-xs uppercase tracking-[0.3em] text-white/70 mb-5"
@@ -75,7 +75,7 @@ export function Hero() {
 
           <motion.h1
             {...enter(0.18)}
-            className="text-[2.6rem] sm:text-7xl font-bold text-white tracking-display uppercase leading-[0.98]"
+            className="text-[4.5rem] sm:text-[8.5rem] text-white tracking-display uppercase leading-[0.84]"
           >
             Enter the
             <br />
@@ -84,7 +84,7 @@ export function Hero() {
 
           <motion.p
             {...enter(0.28)}
-            className="text-base sm:text-lg text-white/80 mt-6 leading-relaxed text-pretty"
+            className="text-base sm:text-lg text-white/85 mt-6 max-w-lg leading-relaxed text-pretty"
           >
             Anime characters with a cyberpunk past they are still remembering.
             A collectible universe on {SITE_CONFIG.chain}.

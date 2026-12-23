@@ -337,7 +337,7 @@ export function QuestBoard() {
       <section className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <Eyebrow>Quest board</Eyebrow>
-          <h1 className="tracking-display mb-4 text-4xl font-bold uppercase leading-[1.05] text-white sm:text-6xl">
+          <h1 className="tracking-display mb-4 text-6xl uppercase leading-[0.88] text-white sm:text-8xl">
             Quests
           </h1>
           <p className="max-w-xl text-white/75">

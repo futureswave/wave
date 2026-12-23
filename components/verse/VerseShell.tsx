@@ -23,18 +23,18 @@ export function VerseShell({ children }: { children: ReactNode }) {
   return (
     <VerseProvider>
       <div className="relative min-h-screen">
-        {/* Key art held far back, a violet glow at the top, scanlines over it. */}
-        <div className="pointer-events-none fixed top-0 right-0 bottom-0 left-0 md:left-14 z-0" aria-hidden>
+        {/* Novaris fades out behind the page title; the board itself sits on plain ground. */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[34rem]" aria-hidden>
           <Image
-            src="/images/optimized/background2.webp"
+            src="/images/regions/novaris.webp"
             alt=""
             fill
+            priority
             sizes="100vw"
-            className="object-cover object-top"
+            className="object-cover object-[center_30%] opacity-60"
           />
-          <div className="absolute inset-0 bg-[#0a0a0a]/[0.93]" />
-          <div className="absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.22),transparent_65%)]" />
-          <div className="scanlines absolute inset-0 opacity-40" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.35),transparent_70%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/30 via-[#0a0a0a]/60 to-[#0a0a0a]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6 lg:px-8">

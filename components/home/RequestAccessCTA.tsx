@@ -8,25 +8,25 @@ export function RequestAccessCTA() {
     <section className="relative py-32 border-t border-white/5 overflow-hidden">
       <div className="absolute inset-0 z-0" aria-hidden>
         <Image
-          src="/images/optimized/background3.webp"
+          src="/images/regions/veyra.webp"
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-40"
+          className="object-cover object-[center_40%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/70 to-[#0a0a0a]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/45 to-[#0a0a0a]" />
       </div>
 
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/70 mb-4">
           Remember who you were
         </p>
-        <h2 className="text-4xl sm:text-6xl font-bold text-white uppercase tracking-display leading-[1.02]">
+        <h2 className="text-6xl sm:text-8xl text-white uppercase tracking-display leading-[0.88]">
           Request access to
           <br />
           the Vanthverse
         </h2>
-        <p className="text-white/75 text-lg mt-5">
+        <p className="text-white/90 text-lg mt-5">
           Join the early Collective with an Access Code. No wallet connection, no payment. No code yet? They are shared on our Discord and X.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row justify-center gap-3">

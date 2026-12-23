@@ -127,7 +127,7 @@ export function WorldExperience() {
       {/* HUD */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#0a0a0a]/80 to-transparent px-5 pb-10 pt-6 sm:px-8 sm:pt-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">Cartography // Vanthverse</p>
-        <h1 className="mt-2 text-2xl font-bold uppercase tracking-display text-white sm:text-4xl">The World of Vanth</h1>
+        <h1 className="mt-2 text-4xl uppercase leading-none tracking-display text-white sm:text-6xl">The World of Vanth</h1>
       </div>
 
       <nav

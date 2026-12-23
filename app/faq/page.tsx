@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PageHero } from "@/components/ui/PageHero";
 import { ChevronDown } from "lucide-react";
 import { ScamWarningBanner } from "@/components/ui/ScamWarningBanner";
 import { SOCIAL_LINKS } from "@/lib/config/links";
@@ -34,27 +34,15 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
 export default function FAQPage() {
   return (
     <div className="relative">
-      <div
-        className="pointer-events-none fixed top-0 right-0 bottom-0 left-0 md:left-14 z-0"
-        aria-hidden
-      >
-        <Image
-          src="/images/optimized/background.webp"
-          alt=""
-          fill
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-[#0a0a0a]/90" />
-      </div>
+      <PageHero
+        width="max-w-3xl"
+        title="FAQ"
+        lead="Common questions answered. If yours is not here, ask in our Discord."
+        art="/images/optimized/vision3.webp"
+        kind="cutout"
+      />
 
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-wide text-white mb-4">FAQ</h1>
-        <p className="text-white/75 max-w-lg mx-auto">
-          Common questions answered. If you have a question not covered here, ask in our Discord.
-        </p>
-      </div>
-
       <div className="mb-8">
         <ScamWarningBanner compact />
       </div>

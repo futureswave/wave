@@ -213,7 +213,7 @@ export function LeaderboardView() {
       <section className="mb-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <Eyebrow>{season ? "Season live" : "Pre-season"}</Eyebrow>
-          <h1 className="tracking-display mb-4 text-4xl font-bold uppercase leading-[1.05] text-white sm:text-6xl">
+          <h1 className="tracking-display mb-4 text-6xl uppercase leading-[0.88] text-white sm:text-8xl">
             {season?.title ?? "The Registry"}
           </h1>
           <p className="max-w-xl text-white/75">

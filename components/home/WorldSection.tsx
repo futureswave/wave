@@ -12,13 +12,13 @@ import { Button, ButtonArrow } from "@/components/ui/Button";
 export function WorldSection() {
   return (
     <section className="relative border-t border-white/5 py-28">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:px-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:px-8">
         <div>
           <SectionHeading
             align="left"
             eyebrow="Cartography // Vanthverse"
             title="The World of Vanth"
-            lead={`${REGIONS.length} regions, one fractured world. Fly over the snow of Nivara, the rift of Veyra, the craters of The Void and the burnt ridges of Novaris.`}
+            lead="Four regions, one fractured world. Fly over the snow of Nivara, the rift of Veyra, the craters of The Void and the burnt ridges of Novaris."
           />
 
           <ul className="-mt-6 mb-10 grid grid-cols-1 gap-2 sm:grid-cols-2">

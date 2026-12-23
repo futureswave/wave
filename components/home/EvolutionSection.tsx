@@ -29,12 +29,12 @@ export function EvolutionSection() {
               />
               {phase.marker}
             </p>
-            <h3 className="text-xl font-bold uppercase tracking-display text-white mb-4">
+            <h3 className="text-3xl uppercase leading-none tracking-display text-white mb-4">
               {phase.title}
             </h3>
             <ul className="space-y-1.5">
               {phase.items.map((item) => (
-                <li key={item} className="text-white/65 text-sm">
+                <li key={item} className="text-white/70">
                   {item}
                 </li>
               ))}

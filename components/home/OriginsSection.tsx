@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ORIGINS, type OriginSlug } from "@/lib/content/origins";
+import { REGIONS } from "@/lib/content/regions";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button, ButtonArrow } from "@/components/ui/Button";
 
@@ -11,6 +12,9 @@ const FOCUS: Record<OriginSlug, string> = {
   cyberborn: "11%",
   aegis: "1%",
 };
+
+// Each Origin carries the colour of its realm on the world map.
+const accentOf = (slug: OriginSlug) => REGIONS.find((r) => r.origin?.slug === slug)?.color;
 
 /**
  * The four Origins as character cards: the art, early on the homepage. The
@@ -26,9 +30,11 @@ export function OriginsSection() {
         lead="Four Types, four realms. Every VANTH descends from one of them."
         align="left"
         action={
-          <Button href="/collection" variant="link" className="hidden sm:inline-flex">
-            Explore the collection <ButtonArrow />
-          </Button>
+          <div className="hidden shrink-0 sm:block">
+            <Button href="/collection" variant="link">
+              Explore the collection <ButtonArrow />
+            </Button>
+          </div>
         }
       />
 
@@ -37,7 +43,7 @@ export function OriginsSection() {
           <li key={origin.slug}>
             <Link
               href={`/universe#${origin.slug}`}
-              className="group relative block aspect-[4/5] overflow-hidden rounded-sm border border-white/10 transition-colors hover:border-white/40"
+              className="group relative block aspect-[4/5] lg:aspect-[3/4] overflow-hidden rounded-sm border border-white/10 transition-colors hover:border-white/40"
             >
               <Image
                 src={origin.image}
@@ -49,14 +55,20 @@ export function OriginsSection() {
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/25 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/35 to-transparent"
                 aria-hidden
               />
+              <span
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+                style={{ background: accentOf(origin.slug) }}
+              />
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/75">
+                <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white [text-shadow:0_1px_6px_#000]">
+                  <span aria-hidden className="h-2 w-2 shrink-0" style={{ background: accentOf(origin.slug) }} />
                   {origin.realm}
                 </p>
-                <h3 className="mt-1 text-lg sm:text-2xl font-bold uppercase tracking-display text-white">
+                <h3 className="mt-1 text-3xl sm:text-5xl uppercase leading-[0.9] tracking-display text-white">
                   {origin.type}
                 </h3>
                 <p className="mt-1 text-sm text-white/75">{origin.title}</p>

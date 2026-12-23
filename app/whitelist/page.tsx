@@ -1,5 +1,5 @@
+import { PageHero } from "@/components/ui/PageHero";
 import { pageMetadata } from "@/lib/seo";
-import Image from "next/image";
 import { Shield } from "lucide-react";
 import { AccessFlow } from "@/components/access/AccessFlow";
 import { ScamWarningBanner } from "@/components/ui/ScamWarningBanner";
@@ -14,35 +14,15 @@ export const metadata = pageMetadata({
 export default function WhitelistPage() {
   return (
     <div className="relative min-h-screen">
-      <div
-        className="pointer-events-none fixed top-0 right-0 bottom-0 left-0 md:left-14 z-0"
-        aria-hidden
-      >
-        <Image
-          src="/images/optimized/background.webp"
-          alt=""
-          fill
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-[#0a0a0a]/90" />
-      </div>
+      <PageHero
+        width="max-w-3xl"
+        eyebrow="Join the early collective"
+        title="Request access"
+        lead="VANTH access is invite-only. An Access Code lets you apply, but acceptance is not guaranteed."
+        art="/images/regions/veyra.webp"
+      />
 
-      <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-6">
-        {/* Header */}
-        <div className="text-center mb-10">
-          <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/60 mb-3">
-            Join the early collective
-          </p>
-          <h1 className="text-[1.7rem] sm:text-5xl font-bold uppercase tracking-display text-white mb-4">
-            Request access to
-            <br />
-            the Vanthverse
-          </h1>
-          <p className="text-white/75 leading-relaxed max-w-md mx-auto">
-            VANTH access is invite-only. An Access Code lets you apply, but acceptance is not guaranteed.
-          </p>
-        </div>
-
+      <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-6">
         {/* Scam warning */}
         <ScamWarningBanner compact />
 

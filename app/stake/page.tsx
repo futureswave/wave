@@ -1,7 +1,7 @@
-import Image from "next/image";
+import { PageHero } from "@/components/ui/PageHero";
 import { Shield, Wallet, Grid3x3, TrendingUp, Gift, AlertTriangle } from "lucide-react";
 import { ScamWarningBanner } from "@/components/ui/ScamWarningBanner";
-import { ComingSoonBadge, TBABadge } from "@/components/ui/TBABadge";
+import { TBABadge } from "@/components/ui/TBABadge";
 import { Button, ButtonArrow } from "@/components/ui/Button";
 import { SOCIAL_LINKS } from "@/lib/config/links";
 import { pageMetadata } from "@/lib/seo";
@@ -24,30 +24,15 @@ const STAKING_STEPS = [
 export default function StakePage() {
   return (
     <div className="relative">
-      <div
-        className="pointer-events-none fixed top-0 right-0 bottom-0 left-0 md:left-14 z-0"
-        aria-hidden
-      >
-        <Image
-          src="/images/optimized/background.webp"
-          alt=""
-          fill
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-[#0a0a0a]/90" />
-      </div>
+      <PageHero
+        width="max-w-3xl"
+        eyebrow="In development"
+        title="Stake"
+        lead="Stake your VANTH NFTs to earn VNTH tokens. While staked, your Vanth connects to the network and slowly remembers who it was."
+        art="/images/regions/novaris.webp"
+      />
 
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="text-center mb-12">
-        <div className="flex items-center justify-center gap-2 mb-4">
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-wide text-white">Stake</h1>
-          <ComingSoonBadge />
-        </div>
-        <p className="text-white/60 leading-relaxed">
-          Stake your VANTH NFTs to earn VNTH tokens. While staked, your Vanth connects to the network and slowly remembers who it was. The staking system is currently in development.
-        </p>
-      </div>
-
       {/* Status banner */}
       <div className="bg-white/5 border border-white/10 rounded-sm p-5 mb-8 flex items-start gap-3">
         <AlertTriangle className="w-5 h-5 text-white/60 shrink-0 mt-0.5" />
