@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ADMIN_COOKIE, TOKEN_TTL_MS, signAdminToken, verifyPassword } from "@/lib/admin-auth";
+import { createServiceClient } from "@/lib/supabase";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 
 /** Upper bound on what we feed into scrypt. */
 const MAX_PASSWORD_LENGTH = 256;
 
-const invalid = () => NextResponse.json({ error: "Invalid password." }, { status: 401 });
+const invalid = () => NextResponse.json({ error: "Invalid sign-in." }, { status: 401 });
 
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req.headers);
@@ -14,8 +15,9 @@ export async function POST(req: NextRequest) {
   }
 
   let password: unknown;
+  let username: unknown;
   try {
-    ({ password } = await req.json());
+    ({ password, username } = await req.json());
   } catch {
     return invalid();
   }
@@ -29,12 +31,30 @@ export async function POST(req: NextRequest) {
     return invalid();
   }
 
-  if (!(await verifyPassword(password, storedHash))) {
-    return invalid();
+  // No username: the shared owner password. Otherwise a personal account.
+  const name = typeof username === "string" ? username.trim().toLowerCase() : "";
+  const sb = createServiceClient();
+  let user: { id: string; password_hash: string; session_version: number } | null = null;
+  if (name) {
+    const { data } = await sb
+      .from("admin_users")
+      .select("id, password_hash, session_version")
+      .eq("username", name)
+      .eq("active", true)
+      .maybeSingle();
+    user = data;
+  }
+
+  // An unknown username costs the same work as a wrong password, so timing does not reveal it.
+  const matches = await verifyPassword(password, user?.password_hash ?? storedHash);
+  if (!matches || (name && !user)) return invalid();
+
+  if (user) {
+    await sb.from("admin_users").update({ last_login_at: new Date().toISOString() }).eq("id", user.id);
   }
 
   const res = NextResponse.json({ success: true });
-  res.cookies.set(ADMIN_COOKIE, signAdminToken(), {
+  res.cookies.set(ADMIN_COOKIE, signAdminToken(user ?? undefined), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",

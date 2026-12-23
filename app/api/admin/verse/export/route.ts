@@ -1,18 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase";
 import { adminGuard } from "@/lib/verse/admin";
+import { toCsv } from "@/lib/csv";
 import { audit } from "@/lib/verse/data";
-
-function csvCell(v: unknown): string {
-  let s = v === null || v === undefined ? "" : String(v);
-  // Neutralise spreadsheet formula injection from user-supplied text.
-  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
-
-function toCsv(header: string[], rows: unknown[][]): string {
-  return [header, ...rows].map((r) => r.map(csvCell).join(",")).join("\n");
-}
 
 // GET ?type=leaderboard&season=<id|all>  |  ?type=submissions
 export async function GET(req: NextRequest) {

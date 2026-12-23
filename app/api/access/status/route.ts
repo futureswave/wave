@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase";
 import { validateSolanaWallet } from "@/lib/validation";
 
+// Status only. Wallet addresses are public, so invite codes are never returned
+// here: /api/access/my-codes gives them to whoever can sign with the wallet.
 export async function GET(req: NextRequest) {
   const wallet = req.nextUrl.searchParams.get("wallet")?.trim();
   if (!wallet) {
@@ -24,29 +26,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ found: false });
   }
 
-  let invite_codes: { code: string; state: string }[] = [];
-
-  if (data.status === "APPROVED") {
-    const { data: member } = await supabase
-      .from("members")
-      .select("id")
-      .eq("wallet_address", wallet)
-      .single();
-
-    if (member) {
-      const { data: codes } = await supabase
-        .from("access_codes")
-        .select("code, state")
-        .eq("referrer_member_id", member.id);
-      invite_codes = codes ?? [];
-    }
-  }
-
   return NextResponse.json({
     found: true,
     status: data.status,
     updated_at: data.updated_at,
     created_at: data.created_at,
-    invite_codes,
   });
 }

@@ -2,20 +2,19 @@
 
 import { useState } from "react";
 import { ChevronDown, ExternalLink, ShieldAlert } from "lucide-react";
-import { SOCIAL_LINKS, SITE_CONFIG } from "@/lib/config/links";
-import { FEATURED_FAQS } from "@/lib/content/faq";
+import { SOCIAL_LINKS } from "@/lib/config/links";
+import type { FAQEntry } from "@/lib/content/faq";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button, ButtonArrow } from "@/components/ui/Button";
 
 /**
  * PRD 7.10 + 7.11 — verify VANTH, then the questions people ask first.
- * Every URL comes from lib/config/links.ts so this list can never drift from /social.
+ * URLs come from lib/config/links.ts and the mint settings, so this list never drifts from /social.
  */
 const OFFICIAL = [
   { label: "Official Website", value: "vanthverse.com", href: "https://vanthverse.com" as string | null },
   { label: "Official X", value: SOCIAL_LINKS.x.handle, href: SOCIAL_LINKS.x.url },
   { label: "Official Discord", value: SOCIAL_LINKS.discord.url.replace("https://", ""), href: SOCIAL_LINKS.discord.url },
-  { label: "Official Mint", value: SITE_CONFIG.mintVenue ?? "TBA", href: SOCIAL_LINKS.mintVenue.url },
 ];
 
 function FAQItem({ q, a }: { q: string; a: string }) {
@@ -39,7 +38,16 @@ function FAQItem({ q, a }: { q: string; a: string }) {
   );
 }
 
-export function SecurityFAQ() {
+export function SecurityFAQ({
+  faqs,
+  mintVenue,
+  mintUrl,
+}: {
+  faqs: FAQEntry[];
+  mintVenue: string | null;
+  mintUrl: string | null;
+}) {
+  const official = [...OFFICIAL, { label: "Official Mint", value: mintVenue ?? (mintUrl ? "Open mint" : "TBA"), href: mintUrl }];
   return (
     <section
       id="security"
@@ -55,7 +63,7 @@ export function SecurityFAQ() {
           />
 
           <ul className="divide-y divide-white/10 border-y border-white/10 mb-6">
-            {OFFICIAL.map((item) => (
+            {official.map((item) => (
               <li key={item.label} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 py-3 min-h-14">
                 <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/60">
                   {item.label}
@@ -94,7 +102,7 @@ export function SecurityFAQ() {
         <div>
           <SectionHeading eyebrow="FAQ" title="Questions, answered" align="left" />
           <ul className="border-t border-white/10 mb-6">
-            {FEATURED_FAQS.map((faq) => (
+            {faqs.map((faq) => (
               <FAQItem key={faq.q} q={faq.q} a={faq.a} />
             ))}
           </ul>

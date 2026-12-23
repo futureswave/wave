@@ -12,7 +12,7 @@ export function AdminSignOut() {
     <button
       type="button"
       onClick={handleLogout}
-      className="flex items-center gap-1.5 font-mono text-xs text-white/30 transition-colors hover:text-white/70"
+      className="flex items-center gap-1.5 font-mono text-xs text-white/70 transition-colors hover:text-white/70"
     >
       <LogOut className="h-3.5 w-3.5" />
       Sign out

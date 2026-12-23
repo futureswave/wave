@@ -2,8 +2,12 @@ import { PageHero } from "@/components/ui/PageHero";
 import { ChevronDown } from "lucide-react";
 import { ScamWarningBanner } from "@/components/ui/ScamWarningBanner";
 import { SOCIAL_LINKS } from "@/lib/config/links";
-import { FAQS } from "@/lib/content/faq";
+import { getFaqs } from "@/lib/content/faq";
 import { pageMetadata } from "@/lib/seo";
+import { getMintSettings } from "@/lib/site-settings";
+
+// Saving /admin/settings refreshes this page at once; the interval is a safety net.
+export const revalidate = 300;
 
 export const metadata = pageMetadata({
   title: "FAQ",
@@ -31,7 +35,8 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
   );
 }
 
-export default function FAQPage() {
+export default async function FAQPage() {
+  const faqs = getFaqs(await getMintSettings());
   return (
     <div className="relative">
       <PageHero
@@ -48,7 +53,7 @@ export default function FAQPage() {
       </div>
 
       <div className="space-y-2">
-        {FAQS.map((faq, i) => (
+        {faqs.map((faq, i) => (
           <FAQItem key={faq.q} q={faq.q} a={faq.a} index={i} />
         ))}
       </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Search, Loader2, Copy, Check } from "lucide-react";
+import { Search, Loader2 } from "lucide-react";
+import { InviteCodes } from "./InviteCodes";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 
 const STATUS_COPY: Record<string, string> = {
@@ -16,8 +17,7 @@ const STATUS_COPY: Record<string, string> = {
 export function StatusChecker() {
   const [wallet, setWallet] = useState("");
   const [state, setState] = useState<"idle" | "loading" | "found" | "not_found" | "error">("idle");
-  const [result, setResult] = useState<{ status: string; updated_at: string; invite_codes: { code: string; state: string }[] } | null>(null);
-  const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const [result, setResult] = useState<{ status: string; updated_at: string} | null>(null);
 
   async function handleCheck() {
     const trimmed = wallet.trim();
@@ -27,7 +27,7 @@ export function StatusChecker() {
       const res = await fetch(`/api/access/status?wallet=${encodeURIComponent(trimmed)}`);
       const data = await res.json();
       if (data.found) {
-        setResult({ ...data, invite_codes: data.invite_codes ?? [] });
+        setResult(data);
         setState("found");
       } else {
         setState("not_found");
@@ -81,52 +81,7 @@ export function StatusChecker() {
             })}
           </p>
 
-          {result.status === "APPROVED" && result.invite_codes.length > 0 && (
-            <div className="bg-white/[0.02] border border-white/5 rounded-sm p-4 mt-2">
-              <p className="text-xs font-mono text-white/65 uppercase tracking-wider mb-1">
-                Your Invite Codes
-              </p>
-              <p className="text-white/55 text-xs mb-4">
-                Share these with people you&apos;d like to invite.
-              </p>
-              <div className="space-y-2">
-                {result.invite_codes.map(({ code, state: codeState }) => {
-                  const stateLabel =
-                    codeState === "AVAILABLE" ? "Available"
-                    : codeState === "LOCKED" ? "In Use"
-                    : "Used";
-                  const stateColor =
-                    codeState === "AVAILABLE" ? "text-green-400/70"
-                    : codeState === "LOCKED" ? "text-amber-400/70"
-                    : "text-white/50";
-
-                  return (
-                    <div key={code} className="flex items-center justify-between gap-3 py-2 border-b border-white/5 last:border-0">
-                      <span className={`font-mono text-sm ${codeState === "FINALIZED" ? "line-through text-white/50" : "text-white/70"}`}>
-                        {code}
-                      </span>
-                      <div className="flex items-center gap-3 shrink-0">
-                        <span className={`text-xs font-mono ${stateColor}`}>{stateLabel}</span>
-                        <button
-                          onClick={() => {
-                            navigator.clipboard.writeText(code);
-                            setCopiedCode(code);
-                            setTimeout(() => setCopiedCode(null), 1500);
-                          }}
-                          className="text-white/55 hover:text-white/60 transition-colors"
-                          title="Copy code"
-                        >
-                          {copiedCode === code
-                            ? <Check className="w-3.5 h-3.5 text-green-400" />
-                            : <Copy className="w-3.5 h-3.5" />}
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          {result.status === "APPROVED" && <InviteCodes wallet={wallet.trim()} />}
         </div>
       )}
 

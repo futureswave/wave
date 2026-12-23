@@ -1,172 +1,244 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { FlaskConical, Trophy, LogOut, RefreshCw, Users, Clock, CheckCircle, XCircle } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Download, RefreshCw } from "lucide-react";
 import { ApplicationRow, type Application } from "./ApplicationRow";
+import { Overview } from "./Overview";
+import { adminApi, buttonClass, inputClass } from "./ui";
 
-const STATUS_TABS = ["ALL", "SUBMITTED", "UNDER_REVIEW", "PENDING", "APPROVED", "REJECTED", "FLAGGED"];
+const TABS = ["ALL", "SUBMITTED", "UNDER_REVIEW", "PENDING", "APPROVED", "REJECTED", "FLAGGED"];
+const BULK = [
+  ["APPROVED", "Approve"],
+  ["REJECTED", "Reject"],
+  ["UNDER_REVIEW", "Move to review"],
+] as const;
+const BATCH = 20;
+const PAGE = 50;
 
-interface Props {
-  initialApplications: Application[];
-}
+const SORTS: Record<string, (a: Application, b: Application) => number> = {
+  newest: (a, b) => b.created_at.localeCompare(a.created_at),
+  oldest: (a, b) => a.created_at.localeCompare(b.created_at),
+  score: (a, b) => (b.committee_score ?? 0) - (a.committee_score ?? 0),
+};
 
-export function AdminDashboard({ initialApplications }: Props) {
-  const [applications, setApplications] = useState<Application[]>(initialApplications);
-  const [activeTab, setActiveTab] = useState("ALL");
-  const [refreshing, setRefreshing] = useState(false);
+export function AdminDashboard({ initial, isOwner }: { initial: Application[]; isOwner: boolean }) {
+  const [applications, setApplications] = useState(initial);
+  const [version, setVersion] = useState(0);
+  const [tab, setTab] = useState("ALL");
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("newest");
+  const [shown, setShown] = useState(PAGE);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [confirming, setConfirming] = useState<string | null>(null);
+  const [busy, setBusy] = useState("");
+  const [message, setMessage] = useState("");
 
-  const filtered =
-    activeTab === "ALL"
-      ? applications
-      : applications.filter((a) => a.status === activeTab);
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase().replace(/^@/, "");
+    return applications
+      .filter((a) => tab === "ALL" || a.status === tab)
+      .filter(
+        (a) =>
+          !q ||
+          [a.applicant_wallet, a.twitter_handle, a.discord_handle, a.access_codes?.code ?? "", a.referrer_wallet ?? ""].some(
+            (v) => v.toLowerCase().includes(q),
+          ),
+      )
+      .sort(SORTS[sort]);
+  }, [applications, tab, query, sort]);
 
-  const stats = {
-    total: applications.length,
-    new: applications.filter((a) => a.status === "SUBMITTED").length,
-    inReview: applications.filter((a) => a.status === "UNDER_REVIEW" || a.status === "PENDING").length,
-    approved: applications.filter((a) => a.status === "APPROVED").length,
-    rejected: applications.filter((a) => a.status === "REJECTED").length,
-  };
+  // Only what the current filter shows can be acted on, never a hidden leftover selection.
+  const chosen = visible.filter((a) => selected.has(a.id));
+  const allChosen = visible.length > 0 && chosen.length === visible.length;
 
-  function handleUpdate(id: string, updates: Partial<Application>) {
-    setApplications((prev) =>
-      prev.map((a) => (a.id === id ? { ...a, ...updates } : a))
-    );
+  function toggle(id: string) {
+    setConfirming(null);
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
   }
 
-  async function handleRefresh() {
-    setRefreshing(true);
+  async function refresh() {
+    const data = await adminApi<{ applications: Application[] }>("/api/admin/applications");
+    setApplications(data.applications);
+    setVersion((v) => v + 1);
+  }
+
+  async function onRefresh() {
+    setBusy("Refreshing…");
+    setMessage("");
     try {
-      const res = await fetch("/api/admin/applications");
-      const data = await res.json();
-      if (data.applications) setApplications(data.applications);
+      await refresh();
+    } catch (e) {
+      setMessage((e as Error).message);
     } finally {
-      setRefreshing(false);
+      setBusy("");
     }
   }
 
-  async function handleLogout() {
-    await fetch("/api/admin/auth", { method: "DELETE" });
-    window.location.href = "/admin/login";
+  async function applyBulk(status: string) {
+    const ids = chosen.map((a) => a.id);
+    setConfirming(null);
+    setMessage("");
+    let updated = 0;
+    const errors: string[] = [];
+    try {
+      for (let i = 0; i < ids.length; i += BATCH) {
+        setBusy(`Saving ${Math.min(i + BATCH, ids.length)} of ${ids.length}…`);
+        const r = await adminApi<{ updated: string[]; failed: { error: string }[] }>(
+          "/api/admin/applications/bulk",
+          "POST",
+          { ids: ids.slice(i, i + BATCH), status },
+        );
+        updated += r.updated.length;
+        errors.push(...r.failed.map((f) => f.error));
+      }
+    } catch (e) {
+      errors.push((e as Error).message);
+    }
+    setSelected(new Set());
+    await refresh().catch((e) => errors.push((e as Error).message));
+    setBusy("");
+    setMessage(
+      `${updated} of ${ids.length} updated.` + (errors.length ? ` Problems: ${[...new Set(errors)].join(" ")}` : ""),
+    );
   }
 
   return (
-    <div className="min-h-screen bg-[#080808]">
-      {/* Top bar */}
-      <div className="border-b border-white/5 bg-[#0a0a0a]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-bold tracking-[0.2em] text-white font-mono">VANTH</span>
-            <span className="text-white/15 text-sm">/</span>
-            <span className="text-sm text-white/40 font-mono">admin</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/admin/verse"
-              className="flex items-center gap-1.5 text-white/30 hover:text-white text-xs font-mono transition-colors"
-            >
-              <Trophy className="w-3.5 h-3.5" />
-              Verse
-            </Link>
-            <Link
-              href="/admin/lab"
-              className="flex items-center gap-1.5 text-white/30 hover:text-white text-xs font-mono transition-colors"
-            >
-              <FlaskConical className="w-3.5 h-3.5" />
-              Character Lab
-            </Link>
-            <button
-              onClick={handleRefresh}
-              disabled={refreshing}
-              className="flex items-center gap-1.5 text-white/30 hover:text-white text-xs font-mono transition-colors"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
-              Refresh
-            </button>
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-1.5 text-white/30 hover:text-white/70 text-xs font-mono transition-colors"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              Sign out
-            </button>
-          </div>
+    <>
+      <Overview applications={applications} />
+
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setShown(PAGE);
+          }}
+          placeholder="Search wallet, X, Discord or code"
+          aria-label="Search applications"
+          className={`${inputClass} w-full sm:w-80`}
+        />
+        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort" className={inputClass}>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="score">Highest score</option>
+        </select>
+        <div className="flex flex-wrap gap-2 sm:ml-auto">
+          <button type="button" onClick={onRefresh} disabled={!!busy} className={buttonClass}>
+            <RefreshCw className="h-4 w-4" aria-hidden /> Refresh
+          </button>
+          {isOwner && (
+            <>
+              <a href="/api/admin/applications/export?type=wallets" className={buttonClass}>
+                <Download className="h-4 w-4" aria-hidden /> Approved wallets
+              </a>
+              <a href="/api/admin/applications/export?type=full" className={buttonClass}>
+                <Download className="h-4 w-4" aria-hidden /> Full CSV
+              </a>
+            </>
+          )}
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        {/* Page title */}
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-white mb-1">Applications</h1>
-          <p className="text-white/30 text-sm font-mono">
-            {stats.new > 0
-              ? `${stats.new} new application${stats.new > 1 ? "s" : ""} awaiting review`
-              : "No new applications"}
-          </p>
-        </div>
+      <div className="mb-4 flex gap-1 overflow-x-auto border-b border-white/10 [scrollbar-width:none]">
+        {TABS.map((t) => (
+          <button
+            key={t}
+            type="button"
+            aria-pressed={tab === t}
+            onClick={() => {
+              setTab(t);
+              setShown(PAGE);
+              setConfirming(null);
+            }}
+            className={`-mb-px min-h-10 shrink-0 border-b-2 px-3 text-sm capitalize ${
+              tab === t ? "border-violet-500 text-white" : "border-transparent text-white/60 hover:text-white"
+            }`}
+          >
+            {t.replace("_", " ").toLowerCase()}{" "}
+            <span className="text-white/50">
+              {t === "ALL" ? applications.length : applications.filter((a) => a.status === t).length}
+            </span>
+          </button>
+        ))}
+      </div>
 
-        {/* Stats row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-          {[
-            { label: "Total", value: stats.total, icon: Users, color: "text-white/50" },
-            { label: "New", value: stats.new, icon: Clock, color: "text-blue-400" },
-            { label: "Approved", value: stats.approved, icon: CheckCircle, color: "text-green-400" },
-            { label: "Rejected", value: stats.rejected, icon: XCircle, color: "text-red-400" },
-          ].map((stat) => (
-            <div key={stat.label} className="bg-[#111111] border border-white/5 rounded p-4">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono text-white/30 uppercase tracking-wider">{stat.label}</span>
-                <stat.icon className={`w-3.5 h-3.5 ${stat.color}`} />
-              </div>
-              <p className={`text-2xl font-bold ${stat.color}`}>{stat.value}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Filter tabs */}
-        <div className="flex gap-1 mb-6 overflow-x-auto pb-1">
-          {STATUS_TABS.map((tab) => {
-            const count =
-              tab === "ALL"
-                ? applications.length
-                : applications.filter((a) => a.status === tab).length;
-            const isActive = activeTab === tab;
-            return (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-3 py-1.5 rounded text-xs font-mono whitespace-nowrap transition-all ${
-                  isActive
-                    ? "bg-white text-black font-semibold"
-                    : "text-white/35 hover:text-white hover:bg-white/5 border border-transparent"
-                }`}
-              >
-                {tab}
-                {count > 0 && (
-                  <span className={`ml-1.5 ${isActive ? "opacity-60" : "opacity-40"}`}>
-                    ({count})
-                  </span>
-                )}
+      <div className="mb-3 flex min-h-12 flex-wrap items-center gap-2 text-sm text-white/70">
+        <label className="flex min-h-10 cursor-pointer items-center gap-3 pl-4 pr-2">
+          <input
+            type="checkbox"
+            checked={allChosen}
+            disabled={!visible.length || !!busy}
+            onChange={() => {
+              setConfirming(null);
+              setSelected(allChosen ? new Set() : new Set(visible.map((a) => a.id)));
+            }}
+          />
+          {chosen.length ? `${chosen.length} selected` : `Select all ${visible.length}`}
+        </label>
+        {chosen.length > 0 &&
+          !busy &&
+          (confirming ? (
+            <>
+              <span>
+                {BULK.find(([s]) => s === confirming)?.[1]} {chosen.length}{" "}
+                {chosen.length === 1 ? "application" : "applications"}?
+              </span>
+              <button type="button" onClick={() => applyBulk(confirming)} className={buttonClass}>
+                Yes, continue
               </button>
-            );
-          })}
-        </div>
-
-        {/* Applications list */}
-        {filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-24 text-white/20">
-            <Users className="w-8 h-8 mb-3 opacity-30" />
-            <p className="text-sm font-mono">No applications in this category.</p>
-          </div>
-        ) : (
-          <div className="space-y-2">
-            {filtered.map((app) => (
-              <ApplicationRow key={app.id} app={app} onUpdate={handleUpdate} />
-            ))}
-          </div>
-        )}
+              <button type="button" onClick={() => setConfirming(null)} className={buttonClass}>
+                Cancel
+              </button>
+            </>
+          ) : (
+            BULK.map(([status, label]) => (
+              <button key={status} type="button" onClick={() => setConfirming(status)} className={buttonClass}>
+                {label}
+              </button>
+            ))
+          ))}
+        <span role="status">{busy || message}</span>
       </div>
-    </div>
+
+      {visible.length === 0 ? (
+        <p className="rounded border border-white/10 py-16 text-center text-sm text-white/60">
+          {applications.length ? "Nothing matches this search." : "No applications yet. Create access codes to open the door."}
+        </p>
+      ) : (
+        <ul className="space-y-2">
+          {visible.slice(0, shown).map((app) => (
+            <li key={`${app.id}-${version}`} className="flex items-start gap-1">
+              <label className="flex min-h-14 cursor-pointer items-center px-4">
+                <input
+                  type="checkbox"
+                  checked={selected.has(app.id)}
+                  disabled={!!busy}
+                  onChange={() => toggle(app.id)}
+                  aria-label={`Select @${app.twitter_handle}`}
+                />
+              </label>
+              <div className="min-w-0 flex-1">
+                <ApplicationRow
+                  app={app}
+                  onUpdate={(id, updates) =>
+                    setApplications((prev) => prev.map((a) => (a.id === id ? { ...a, ...updates } : a)))
+                  }
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      {visible.length > shown && (
+        <button type="button" onClick={() => setShown(shown + PAGE)} className={`${buttonClass} mx-auto mt-4 flex`}>
+          Show {Math.min(PAGE, visible.length - shown)} more
+        </button>
+      )}
+    </>
   );
 }

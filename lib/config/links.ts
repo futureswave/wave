@@ -21,8 +21,8 @@ export const SOCIAL_LINKS = {
 } as const;
 
 /**
- * Mint opening time, read by the homepage countdown. null = not announced.
- * Write it with a time zone, e.g. "2027-03-01T18:00:00+03:00".
+ * Fallbacks for the mint details (this, supply, mintVenue) while nothing is saved
+ * in /admin/settings, which is where to change them. null = not announced.
  */
 export const MINT_DATE: string | null = null;
 

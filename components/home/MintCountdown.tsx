@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MINT_DATE, SOCIAL_LINKS } from "@/lib/config/links";
+import { SOCIAL_LINKS } from "@/lib/config/links";
 import { Button, ButtonArrow } from "@/components/ui/Button";
 
 const UNITS = [
@@ -21,11 +21,11 @@ function split(ms: number): string[] {
 }
 
 /**
- * Mint countdown, driven by MINT_DATE in lib/config/links.ts. With no date it
+ * Mint countdown, driven by the date in /admin/settings. With no date it
  * shows an empty clock and says so; it never counts towards an invented date.
  */
-export function MintCountdown() {
-  const parsed = MINT_DATE ? Date.parse(MINT_DATE) : NaN;
+export function MintCountdown({ mintDate, mintUrl }: { mintDate: string | null; mintUrl: string | null }) {
+  const parsed = mintDate ? Date.parse(mintDate) : NaN;
   const target = Number.isNaN(parsed) ? null : parsed;
 
   // The page is prerendered, so the clock starts only once it is in the browser.
@@ -40,7 +40,6 @@ export function MintCountdown() {
 
   const started = target !== null && now !== null && now >= target;
   const digits = target !== null && now !== null ? split(Math.max(0, target - now)) : UNITS.map(() => "--");
-  const mintUrl: string | null = SOCIAL_LINKS.mintVenue.url;
 
   let title = "Mint date to be announced";
   let note = "The date will be published here and on our official channels. Never trust a date sent by DM.";

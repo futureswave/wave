@@ -33,6 +33,7 @@ export function AdminLoginScreen({ next }: { next: string }) {
   const shake = useAnimationControls();
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [reveal, setReveal] = useState(false);
   const [capsLock, setCapsLock] = useState(false);
@@ -69,7 +70,7 @@ export function AdminLoginScreen({ next }: { next: string }) {
       res = await fetch("/api/admin/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ username, password }),
       });
     } catch {
       fail({ kind: "error", message: "Network error. Check your connection and try again." });
@@ -91,7 +92,7 @@ export function AdminLoginScreen({ next }: { next: string }) {
       return;
     }
 
-    fail({ kind: "error", message: "Incorrect password." });
+    fail({ kind: "error", message: "Username or password is not correct." });
   }
 
   function trackCapsLock(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -183,20 +184,28 @@ export function AdminLoginScreen({ next }: { next: string }) {
               </div>
               <h1 className="text-2xl font-bold tracking-tight text-white sm:text-[28px]">Sign in to Admin</h1>
               <p className="mt-2 text-sm leading-relaxed text-white/45">
-                Enter the committee password to continue.
+                Use your personal username, or leave it empty for the shared owner password.
               </p>
             </div>
 
             <motion.form animate={shake} onSubmit={handleSubmit} noValidate className="space-y-5">
-              {/* Lets password managers file the credential under a stable name. */}
-              <input
-                type="text"
-                name="username"
-                autoComplete="username"
-                value="vanth-admin"
-                readOnly
-                hidden
-              />
+              <div>
+                <label htmlFor="admin-username" className="mb-2 block text-[13px] font-medium text-white/75">
+                  Username <span className="text-white/55">(optional)</span>
+                </label>
+                <input
+                  id="admin-username"
+                  name="username"
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  disabled={busy || locked}
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className="h-12 w-full rounded-md border border-white/10 bg-white/[0.03] px-4 text-sm text-white hover:border-white/20 focus:border-[#7c3aed]/70 focus:outline-none"
+                />
+              </div>
 
               <div>
                 <div className="mb-2 flex items-baseline justify-between">

@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { getAdmin } from "@/lib/admin-auth";
 import { shortWallet } from "./levels";
 import type { LeaderRow, SeasonInfo } from "./types";
 
@@ -137,5 +138,6 @@ export async function lifetimeXp(sb: SupabaseClient, userId: string): Promise<nu
 
 /** Writes an admin action to the shared audit trail. */
 export async function audit(sb: SupabaseClient, eventType: string, metadata: Record<string, unknown>) {
-  await sb.from("audit_events").insert({ event_type: eventType, metadata });
+  const actor = (await getAdmin())?.name;
+  await sb.from("audit_events").insert({ event_type: eventType, metadata: { ...metadata, actor } });
 }

@@ -1,9 +1,13 @@
 import { PageHero } from "@/components/ui/PageHero";
 import { pageMetadata } from "@/lib/seo";
 import { ExternalLink } from "lucide-react";
-import { SOCIAL_LINKS, SITE_CONFIG } from "@/lib/config/links";
+import { SOCIAL_LINKS } from "@/lib/config/links";
 import { ScamWarningBanner } from "@/components/ui/ScamWarningBanner";
 import { TBABadge } from "@/components/ui/TBABadge";
+import { getMintSettings, type MintSettings } from "@/lib/site-settings";
+
+// Saving /admin/settings refreshes this page at once; the interval is a safety net.
+export const revalidate = 300;
 
 export const metadata = pageMetadata({
   title: "Official Links",
@@ -12,7 +16,7 @@ export const metadata = pageMetadata({
   path: "/social",
 });
 
-const links = [
+const getLinks = (mint: MintSettings) => [
   {
     label: "X (Twitter)",
     description: "Follow for announcements, art drops, and updates.",
@@ -30,14 +34,17 @@ const links = [
   },
   {
     label: SOCIAL_LINKS.mintVenue.label,
-    description: "The official mint venue is TBA. The exact link is published here before launch.",
-    url: SOCIAL_LINKS.mintVenue.url,
-    handle: SITE_CONFIG.mintVenue ?? "TBA",
-    available: false,
+    description: mint.mintUrl
+      ? `The only place to mint${mint.mintVenue ? `: ${mint.mintVenue}` : ""}.`
+      : "The exact mint link is published here before launch.",
+    url: mint.mintUrl,
+    handle: mint.mintVenue ?? "TBA",
+    available: mint.mintUrl !== null,
   },
 ];
 
-export default function SocialPage() {
+export default async function SocialPage() {
+  const mint = await getMintSettings();
   return (
     <>
       <PageHero
@@ -53,7 +60,7 @@ export default function SocialPage() {
       </div>
 
       <div className="space-y-3">
-        {links.map((link) => (
+        {getLinks(mint).map((link) => (
           <div
             key={link.label}
             className="border border-white/8 rounded-sm bg-white/3 p-5"

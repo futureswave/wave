@@ -1,5 +1,5 @@
 // Single source of truth for FAQ content.
-// Consumed by app/faq/page.tsx (full list) and components/home/FAQPreview.tsx
+// Consumed by app/faq/page.tsx (full list) and components/home/SecurityFAQ.tsx
 // (the `featured` subset).
 
 export type FAQEntry = {
@@ -9,7 +9,7 @@ export type FAQEntry = {
   featured?: boolean;
 };
 
-export const FAQS: FAQEntry[] = [
+const FAQS: FAQEntry[] = [
   {
     q: "What is VANTH?",
     a: "VANTH is a collection of characters — anime art and cyberpunk culture rendered as digital identities. Each one is a mind that escaped a collapsed network and built itself a new body. Owning one is not just holding an asset; it is your place inside an expanding universe.",
@@ -94,4 +94,21 @@ export const FAQS: FAQEntry[] = [
   },
 ];
 
-export const FEATURED_FAQS = FAQS.filter((f) => f.featured);
+/** Answers that change once the mint details are announced in /admin/settings. */
+export function getFaqs(mint: {
+  mintDate: string | null;
+  supply: string | null;
+  mintVenue: string | null;
+  mintUrl: string | null;
+}): FAQEntry[] {
+  const announced: Record<string, string | null> = {
+    "What is the supply?": mint.supply && `The supply is ${mint.supply}.`,
+    "When is the mint?":
+      mint.mintDate &&
+      `The mint opens on ${new Date(mint.mintDate).toLocaleString("en", { dateStyle: "long", timeStyle: "short", timeZone: "UTC" })} UTC. The countdown on the homepage shows it in your own time zone. We will never announce a different date via DM.`,
+    "Where do I mint?":
+      (mint.mintVenue || mint.mintUrl) &&
+      `Only${mint.mintVenue ? ` on ${mint.mintVenue}, and only` : ""} through the mint link on this website's Official Links page. Never mint from any other source.`,
+  };
+  return FAQS.map((f) => ({ ...f, a: announced[f.q] || f.a }));
+}

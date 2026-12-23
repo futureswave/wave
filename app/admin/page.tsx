@@ -1,37 +1,39 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { cookies } from "next/headers";
-import { verifyAdminToken } from "@/lib/admin-auth";
-import { createServiceClient } from "@/lib/supabase";
+import { getAdmin } from "@/lib/admin-auth";
+import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
+import { listApplications } from "@/lib/admin/applications";
+import { createServiceClient } from "@/lib/supabase";
 import type { Application } from "@/components/admin/ApplicationRow";
 
-export const metadata = {
-  title: "Admin — VANTH",
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Applications · Admin",
+  robots: { index: false, follow: false, nocache: true },
 };
 
 export default async function AdminPage() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("vanth_admin")?.value;
+  const admin = await getAdmin();
+  if (!admin) redirect("/admin/login?next=/admin");
 
-  if (!token || !verifyAdminToken(token)) {
-    redirect("/admin/login");
+  let applications: Application[] | null = null;
+  try {
+    applications = await listApplications(createServiceClient());
+  } catch (e) {
+    console.error("Admin page fetch error:", e);
   }
 
-  const supabase = createServiceClient();
-  const { data, error } = await supabase
-    .from("applications")
-    .select(
-      `id, applicant_wallet, twitter_handle, discord_handle,
-       essay_alignment, essay_reputation, essay_value,
-       reference_links, status, committee_score, committee_notes,
-       created_at, updated_at,
-       access_codes ( code, referrer_member_id )`
-    )
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("Admin page fetch error:", error);
-  }
-
-  return <AdminDashboard initialApplications={(data as unknown as Application[]) ?? []} />;
+  return (
+    <AdminShell admin={admin} active="/admin" title="Applications" lead="Approving makes the applicant a member with three invite codes. Withdrawing an approval stops their unused codes.">
+      {applications ? (
+        <AdminDashboard initial={applications} isOwner={admin.role === "OWNER"} />
+      ) : (
+        <p role="alert" className="text-sm text-red-300">
+          The applications could not be loaded. Reload the page; if it keeps happening, check the database connection.
+        </p>
+      )}
+    </AdminShell>
+  );
 }

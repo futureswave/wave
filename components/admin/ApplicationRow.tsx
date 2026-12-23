@@ -19,6 +19,8 @@ export interface Application {
   created_at: string;
   updated_at: string;
   access_codes: { code: string } | null;
+  /** Wallet of the member whose code was used; null for codes the team handed out. */
+  referrer_wallet: string | null;
 }
 
 const STATUSES = ["SUBMITTED", "UNDER_REVIEW", "PENDING", "APPROVED", "REJECTED", "FLAGGED"];
@@ -94,31 +96,39 @@ export function ApplicationRow({ app, onUpdate }: Props) {
       {/* Row header */}
       <div
         className="flex items-center gap-3 px-4 py-3 cursor-pointer"
+        role="button"
+        tabIndex={0}
+        aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          setExpanded(!expanded);
+        }}
       >
         {/* Left: identity */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-mono text-xs text-white/70">{truncate(app.applicant_wallet)}</span>
-            <span className="text-white/15 text-xs">·</span>
-            <span className="text-white/50 text-xs font-mono">@{app.twitter_handle}</span>
-            <span className="text-white/15 text-xs">·</span>
-            <span className="text-white/30 text-xs font-mono">{app.discord_handle}</span>
+            <span className="text-white/60 text-xs">·</span>
+            <span className="text-white/70 text-xs font-mono">@{app.twitter_handle}</span>
+            <span className="text-white/60 text-xs">·</span>
+            <span className="text-white/60 text-xs font-mono">{app.discord_handle}</span>
             {app.access_codes?.code && (
               <>
-                <span className="text-white/15 text-xs">·</span>
-                <span className="text-white/20 text-xs font-mono">{app.access_codes.code}</span>
+                <span className="text-white/60 text-xs">·</span>
+                <span className="text-white/60 text-xs font-mono">{app.access_codes.code}</span>
               </>
             )}
           </div>
-          <p className="text-white/20 text-xs mt-0.5 font-mono">
+          <p className="text-white/60 text-xs mt-0.5 font-mono">
             {new Date(app.created_at).toLocaleDateString("en-US", {
               month: "short",
               day: "numeric",
               year: "numeric",
             })}
             {app.committee_score !== null && (
-              <span className="ml-2 text-white/35">Score: {app.committee_score}/10</span>
+              <span className="ml-2 text-white/60">Score: {app.committee_score}/10</span>
             )}
           </p>
         </div>
@@ -127,8 +137,8 @@ export function ApplicationRow({ app, onUpdate }: Props) {
         <div className="flex items-center gap-2 shrink-0">
           <StatusBadge status={app.status} />
           {expanded
-            ? <ChevronUp className="w-4 h-4 text-white/20" />
-            : <ChevronDown className="w-4 h-4 text-white/20" />}
+            ? <ChevronUp className="w-4 h-4 text-white/60" />
+            : <ChevronDown className="w-4 h-4 text-white/60" />}
         </div>
       </div>
 
@@ -139,12 +149,12 @@ export function ApplicationRow({ app, onUpdate }: Props) {
           <div className="px-4 py-4 bg-white/[0.02] border-b border-white/5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
-                <p className="text-white/25 font-mono uppercase tracking-wider mb-1">Wallet</p>
+                <p className="text-white/60 font-mono uppercase tracking-wider mb-1">Wallet</p>
                 <div className="flex items-center gap-2">
                   <span className="text-white/60 font-mono break-all">{app.applicant_wallet}</span>
                   <button
                     onClick={copyWallet}
-                    className="text-white/25 hover:text-white/60 transition-colors shrink-0"
+                    className="text-white/60 hover:text-white transition-colors shrink-0"
                     title="Copy wallet address"
                   >
                     {copied ? <Check className="w-3 h-3 text-green-400" /> : <Copy className="w-3 h-3" />}
@@ -152,7 +162,7 @@ export function ApplicationRow({ app, onUpdate }: Props) {
                 </div>
               </div>
               <div>
-                <p className="text-white/25 font-mono uppercase tracking-wider mb-1">X (Twitter)</p>
+                <p className="text-white/60 font-mono uppercase tracking-wider mb-1">X (Twitter)</p>
                 <a
                   href={`https://x.com/${app.twitter_handle}`}
                   target="_blank"
@@ -164,20 +174,21 @@ export function ApplicationRow({ app, onUpdate }: Props) {
                 </a>
               </div>
               <div>
-                <p className="text-white/25 font-mono uppercase tracking-wider mb-1">Discord</p>
+                <p className="text-white/60 font-mono uppercase tracking-wider mb-1">Discord</p>
                 <span className="text-white/60">{app.discord_handle}</span>
               </div>
             </div>
           </div>
 
           {/* Essays */}
-          <div className="px-4 py-5 space-y-6 border-b border-white/5">
-            {(["essay_alignment", "essay_reputation", "essay_value"] as const).map((key) => (
+          <div className="space-y-6 border-b border-white/5 px-4 py-5 empty:hidden">
+            {/* The current form has no essays; older applications do. */}
+            {(["essay_alignment", "essay_reputation", "essay_value"] as const).filter((key) => app[key]).map((key) => (
               <div key={key}>
-                <p className="text-xs font-mono text-white/25 uppercase tracking-wider mb-2">
+                <p className="text-xs font-mono text-white/60 uppercase tracking-wider mb-2">
                   {ESSAY_LABELS[key]}
                 </p>
-                <p className="text-sm text-white/55 leading-relaxed whitespace-pre-wrap bg-white/[0.02] rounded p-3 border border-white/5">
+                <p className="text-sm text-white/70 leading-relaxed whitespace-pre-wrap bg-white/[0.02] rounded p-3 border border-white/5">
                   {app[key]}
                 </p>
               </div>
@@ -185,7 +196,7 @@ export function ApplicationRow({ app, onUpdate }: Props) {
 
             {app.reference_links && app.reference_links.length > 0 && (
               <div>
-                <p className="text-xs font-mono text-white/25 uppercase tracking-wider mb-2">Reference Links</p>
+                <p className="text-xs font-mono text-white/60 uppercase tracking-wider mb-2">Reference Links</p>
                 <ul className="space-y-1">
                   {app.reference_links.map((link, i) => (
                     <li key={i}>
@@ -193,7 +204,7 @@ export function ApplicationRow({ app, onUpdate }: Props) {
                         href={link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-white/45 hover:text-white text-xs hover:underline flex items-center gap-1.5 transition-colors"
+                        className="text-white/70 hover:text-white text-xs hover:underline flex items-center gap-1.5 transition-colors"
                       >
                         <ExternalLink className="w-3 h-3 shrink-0" />
                         {link}
@@ -207,10 +218,10 @@ export function ApplicationRow({ app, onUpdate }: Props) {
 
           {/* Review controls */}
           <div className="px-4 py-4 bg-[#0d0d0d]">
-            <p className="text-xs font-mono text-white/20 uppercase tracking-wider mb-3">Review</p>
+            <p className="text-xs font-mono text-white/60 uppercase tracking-wider mb-3">Review</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
               <div>
-                <label className="text-xs text-white/30 font-mono mb-1 block">Status</label>
+                <label className="text-xs text-white/60 font-mono mb-1 block">Status</label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
@@ -222,7 +233,7 @@ export function ApplicationRow({ app, onUpdate }: Props) {
                 </select>
               </div>
               <div>
-                <label className="text-xs text-white/30 font-mono mb-1 block">Score (1–10)</label>
+                <label className="text-xs text-white/60 font-mono mb-1 block">Score (1–10)</label>
                 <input
                   type="number"
                   min={1}
@@ -257,7 +268,7 @@ export function ApplicationRow({ app, onUpdate }: Props) {
             )}
 
             <div>
-              <label className="text-xs text-white/30 font-mono mb-1 block">Committee Notes</label>
+              <label className="text-xs text-white/60 font-mono mb-1 block">Committee Notes</label>
               <textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
