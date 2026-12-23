@@ -17,12 +17,12 @@ export const FAQS: FAQEntry[] = [
   },
   {
     q: "What is the VANTHVERSE?",
-    a: "The VANTHVERSE is the network humanity uploaded its memory into, and the world the collection lives in. When it collapsed in the Severance, the VANTH woke in new bodies. Four factions (Echo, Rift, Shroud, Halo) now stand against the Council. It expands as the Collective grows.",
+    a: "The VANTHVERSE is the network humanity uploaded its memory into, and the world the collection lives in. When it collapsed in the Severance, the VANTH woke in new bodies. They come from four Origins (Human, Frostbite, Cyberborn, Aegis), each with its own realm. It expands as the Collective grows.",
     featured: true,
   },
   {
     q: "What is Request Access?",
-    a: "Request Access is how you join the early Collective. You submit your X and Discord identity (and wallet address for the allowlist) and your request is logged for review. It is not a mint, and it never requires connecting your wallet.",
+    a: "Request Access is how you join the early Collective. With an Access Code, you submit your X and Discord identity (and wallet address for the allowlist) and your request is logged for review. It is not a mint, and it never requires connecting your wallet.",
     featured: true,
   },
   {
@@ -44,7 +44,7 @@ export const FAQS: FAQEntry[] = [
   },
   {
     q: "How can I join?",
-    a: "Use the Request Access page on this site. Fill in your Solana wallet address (Phantom), X username, and Discord username. No wallet connection required — just the address.",
+    a: "Get an Access Code from our official X or Discord, then open the Request Access page on this site. Enter the code and fill in your Solana wallet address (Phantom), X username, and Discord username. No wallet connection required — just the address.",
   },
   {
     q: "Do I need to connect my wallet to request access?",
@@ -74,7 +74,7 @@ export const FAQS: FAQEntry[] = [
   },
   {
     q: "What wallets are supported?",
-    a: "Phantom is the recommended wallet for VANTH. It is supported on the Stake page (coming soon).",
+    a: "Phantom is the recommended wallet for VANTH. You can use it to sign in to the Verse leaderboard today, and it will be supported for staking when that opens.",
   },
   {
     q: "Will there be royalties?",
@@ -82,7 +82,7 @@ export const FAQS: FAQEntry[] = [
   },
   {
     q: "Is the team public?",
-    a: "Yes. The VANTH team includes a CEO, CTO, Designer, and Developer. You can learn more about the team on the About page.",
+    a: "Yes. The VANTH team includes a CEO, CTO, Designer, and Developer. Talk to us in the official Discord.",
   },
   {
     q: "Where will updates be posted?",

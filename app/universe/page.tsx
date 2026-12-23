@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { ORIGINS, ORIGIN_CONNECTIONS } from "@/lib/content/origins";
@@ -13,11 +14,12 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button, ButtonArrow } from "@/components/ui/Button";
 import { OpenFromHash } from "@/components/universe/OpenFromHash";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Universe",
   description:
     "The VANTHVERSE in one place: the four Origins and their realms, the Collective, and the mechanics that move the collection.",
-};
+  path: "/universe",
+});
 
 const NAV = [
   { href: "#origins", label: "Origins" },
@@ -34,7 +36,7 @@ export default function UniversePage() {
   return (
     <div className="relative">
       <div
-        className="pointer-events-none fixed top-0 right-0 bottom-0 left-14 z-0"
+        className="pointer-events-none fixed top-0 right-0 bottom-0 left-0 md:left-14 z-0"
         aria-hidden
       >
         <Image

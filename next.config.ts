@@ -6,6 +6,20 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/admin/traits/[...path]": ["./private/traits/**/*"],
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          // Nobody else may frame the site: blocks clickjacking and fake "mint" wrappers.
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // The roadmap page was renamed to /vision. Keep old links working.

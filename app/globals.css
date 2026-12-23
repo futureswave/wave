@@ -354,3 +354,9 @@ details summary::-webkit-details-marker {
     @apply bg-background text-foreground;
   }
 }
+/* The mobile top bar is 3.5rem tall; keep #anchors clear of it. */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 3.5rem;
+  }
+}

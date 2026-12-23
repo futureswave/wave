@@ -23,7 +23,7 @@ export function Hero() {
         };
 
   return (
-    <section className="relative min-h-[100svh] flex items-end sm:items-center overflow-hidden">
+    <section className="relative min-h-[calc(100svh-3.5rem)] md:min-h-[100svh] flex items-end sm:items-center overflow-hidden">
       {/* Key art */}
       <motion.div
         className="absolute inset-0 z-0"

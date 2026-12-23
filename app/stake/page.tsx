@@ -1,59 +1,17 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
-import { Shield, Wallet, Grid3x3, TrendingUp, Gift, AlertTriangle, ChevronRight } from "lucide-react";
+import { Shield, Wallet, Grid3x3, TrendingUp, Gift, AlertTriangle } from "lucide-react";
 import { ScamWarningBanner } from "@/components/ui/ScamWarningBanner";
 import { ComingSoonBadge, TBABadge } from "@/components/ui/TBABadge";
-import { trackEvent } from "@/lib/analytics";
+import { Button, ButtonArrow } from "@/components/ui/Button";
+import { SOCIAL_LINKS } from "@/lib/config/links";
+import { pageMetadata } from "@/lib/seo";
 
-type PhantomProvider = {
-  isPhantom?: boolean;
-  connect: () => Promise<{ publicKey: { toString: () => string } }>;
-  disconnect: () => Promise<void>;
-};
-
-function getPhantom(): PhantomProvider | undefined {
-  return (window as unknown as { solana?: PhantomProvider }).solana;
-}
-
-function useWalletSimulator() {
-  const [address, setAddress] = useState<string | null>(null);
-  const [connecting, setConnecting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function connect() {
-    setConnecting(true);
-    setError(null);
-    try {
-      const provider = getPhantom();
-      if (provider?.isPhantom) {
-        const { publicKey } = await provider.connect();
-        setAddress(publicKey.toString());
-        trackEvent("wallet_connect_success");
-      } else {
-        setError("Phantom not detected. Install the Phantom browser extension first.");
-      }
-    } catch {
-      // User rejected the connection request
-    } finally {
-      setConnecting(false);
-    }
-  }
-
-  async function disconnect() {
-    try {
-      await getPhantom()?.disconnect();
-    } catch {
-      // Provider already disconnected
-    }
-    setAddress(null);
-    setError(null);
-    trackEvent("wallet_disconnect");
-  }
-
-  return { address, connecting, error, connect, disconnect };
-}
+export const metadata = pageMetadata({
+  title: "Stake",
+  description:
+    "How VANTH staking will work. It is not live yet: the contract address will only ever be published on this website.",
+  path: "/stake",
+});
 
 const STAKING_STEPS = [
   { icon: Wallet, label: "Connect", description: "Connect your Phantom wallet" },
@@ -64,16 +22,10 @@ const STAKING_STEPS = [
 ];
 
 export default function StakePage() {
-  const { address, connecting, error, connect, disconnect } = useWalletSimulator();
-
-  function truncate(addr: string) {
-    return `${addr.slice(0, 4)}...${addr.slice(-4)}`;
-  }
-
   return (
     <div className="relative">
       <div
-        className="pointer-events-none fixed top-0 right-0 bottom-0 left-14 z-0"
+        className="pointer-events-none fixed top-0 right-0 bottom-0 left-0 md:left-14 z-0"
         aria-hidden
       >
         <Image
@@ -107,46 +59,6 @@ export default function StakePage() {
         </div>
       </div>
 
-      {/* Wallet connect */}
-      <div className="bg-[#111111] border border-white/5 rounded-sm p-6 mb-8">
-        <h2 className="text-sm font-mono text-white/55 uppercase tracking-wider mb-4">Wallet</h2>
-
-        {address ? (
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse" />
-              <div>
-                <p className="text-white font-mono text-sm font-semibold">{truncate(address)}</p>
-                <p className="text-white/55 text-xs mt-0.5">Connected · No staking available yet</p>
-              </div>
-            </div>
-            <button
-              onClick={disconnect}
-              className="text-white/55 hover:text-white text-xs transition-colors border border-white/10 hover:border-white/25 rounded-sm px-3 py-1.5"
-            >
-              Disconnect
-            </button>
-          </div>
-        ) : (
-          <div>
-            <p className="text-white/60 text-sm mb-4">Connect your wallet to see your future staking position.</p>
-            <button
-              onClick={connect}
-              disabled={connecting}
-              className="flex items-center justify-between gap-3 w-full bg-white/3 border border-white/10 hover:border-white/20 hover:bg-white/5 rounded-sm px-4 py-3 transition-all disabled:opacity-50 disabled:cursor-not-allowed group"
-            >
-              <span className="text-white font-semibold text-sm">Phantom</span>
-              <ChevronRight className="w-4 h-4 text-white/50 group-hover:text-white transition-colors" />
-            </button>
-            {error && (
-              <p role="alert" className="text-red-400 text-xs mt-3">
-                {error}
-              </p>
-            )}
-          </div>
-        )}
-      </div>
-
       {/* How it will work */}
       <div className="bg-[#111111] border border-white/5 rounded-sm p-6 mb-8">
         <h2 className="text-sm font-mono text-white/55 uppercase tracking-wider mb-6">How Staking Will Work</h2>
@@ -165,6 +77,23 @@ export default function StakePage() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* The useful next step while staking is closed. */}
+      <div className="bg-[#111111] border border-white/10 rounded-sm p-6 mb-8">
+        <h2 className="text-xl font-bold text-white mb-2">Staking starts with a VANTH</h2>
+        <p className="text-white/70 text-sm leading-relaxed mb-5">
+          There is nothing to connect or sign here yet. Request access to join the early Collective,
+          and follow the Discord for the staking announcement.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Button href="/whitelist">
+            Request Access <ButtonArrow />
+          </Button>
+          <Button href={SOCIAL_LINKS.discord.url} external variant="secondary">
+            Join the Discord
+          </Button>
         </div>
       </div>
 

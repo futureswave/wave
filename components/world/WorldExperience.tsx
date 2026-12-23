@@ -100,7 +100,7 @@ export function WorldExperience() {
 
   return (
     <section
-      className="relative h-[100dvh] w-full overflow-hidden bg-[#0a0a0a] select-none"
+      className="relative h-[calc(100dvh-3.5rem)] md:h-[100dvh] w-full overflow-hidden bg-[#0a0a0a] select-none"
       aria-label="Interactive map of the World of Vanth"
       data-lenis-prevent
     >

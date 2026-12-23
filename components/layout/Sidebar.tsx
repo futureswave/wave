@@ -4,17 +4,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Globe, Home, Layers, Map, Menu, Trophy, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ComingSoonBadge } from "@/components/ui/TBABadge";
 
 // PRD 6 — primary information architecture.
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/universe", label: "Universe" },
-  { href: "/world", label: "World" },
-  { href: "/collection", label: "Collection" },
-  { href: "/verse", label: "Verse" },
+  { href: "/", label: "Home", icon: Home },
+  { href: "/universe", label: "Universe", icon: Globe },
+  { href: "/world", label: "World", icon: Map },
+  { href: "/collection", label: "Collection", icon: Layers },
+  { href: "/verse", label: "Verse", icon: Trophy },
 ];
 
 // Secondary links, surfaced only in the expanded drawer.
@@ -32,6 +32,7 @@ export function Sidebar() {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLButtonElement>(null);
 
   // Drawer: focus moves in on open, Esc closes it, focus returns to the menu button.
   useEffect(() => {
@@ -41,7 +42,8 @@ export function Sidebar() {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    const menu = menuRef.current;
+    // Only one of the two menu buttons is displayed at a time.
+    const menu = menuRef.current?.offsetParent ? menuRef.current : mobileMenuRef.current;
     return () => {
       window.removeEventListener("keydown", onKey);
       menu?.focus();
@@ -52,7 +54,33 @@ export function Sidebar() {
 
   return (
     <>
-      <aside className="fixed left-0 top-0 h-screen w-14 bg-[#0a0a0a] border-r border-white/[0.06] z-50 flex flex-col items-center py-5">
+      {/* Mobile: a top bar, so pages keep the full screen width. */}
+      <header className="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between border-b border-white/[0.06] bg-[#0a0a0a] pl-4 pr-1.5 md:hidden">
+        <Link href="/" aria-label="VANTH home" className="flex min-h-11 items-center gap-2">
+          <Image src="/images/gallery/logo.png" alt="" width={26} height={26} className="h-6 w-6 object-contain" />
+          <span className="font-mono text-sm font-bold tracking-[0.2em] text-white">VANTH</span>
+        </Link>
+        <div className="flex items-center gap-1">
+          <Link
+            href="/whitelist"
+            className="flex min-h-9 items-center rounded-sm bg-white px-3 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-black"
+          >
+            Request Access
+          </Link>
+          <button
+            ref={mobileMenuRef}
+            onClick={() => setOpen(true)}
+            className="flex h-11 w-11 items-center justify-center text-white/80"
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="site-drawer"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
+      </header>
+
+      <aside className="fixed left-0 top-0 h-dvh w-14 bg-[#0a0a0a] border-r border-white/[0.06] z-50 hidden md:flex flex-col items-center py-5">
         <button
           ref={menuRef}
           onClick={() => setOpen(true)}
@@ -83,16 +111,15 @@ export function Sidebar() {
                 href={link.href}
                 aria-label={link.label}
                 aria-current={active ? "page" : undefined}
-                className="group relative flex h-9 w-11 items-center justify-center"
+                className="group relative flex h-11 w-11 items-center justify-center"
               >
-                <span
+                <link.icon
                   aria-hidden
-                  className={`rounded-full transition-all duration-200 ${
-                    active
-                      ? "h-1.5 w-1.5 bg-white"
-                      : "h-1 w-1 bg-white/35 group-hover:bg-white group-focus-visible:bg-white"
+                  className={`h-[18px] w-[18px] transition-colors duration-200 ${
+                    active ? "text-white" : "text-white/50 group-hover:text-white group-focus-visible:text-white"
                   }`}
                 />
+                {active && <span aria-hidden className="absolute -left-1.5 h-5 w-0.5 bg-white" />}
                 {/* Label slides out on hover and keyboard focus. */}
                 <span
                   aria-hidden
@@ -105,15 +132,15 @@ export function Sidebar() {
           })}
         </nav>
 
-        <div className="flex flex-col items-center gap-3 pb-1">
-          <Link
-            href="/stake"
-            aria-label="Stake"
-            className="flex h-11 w-11 items-center justify-center text-[10px] font-mono text-white/60 hover:text-white transition-colors tracking-widest uppercase"
-          >
-            Stake
-          </Link>
-        </div>
+        {/* The one action the site exists for stays on screen everywhere. */}
+        <Link
+          href="/whitelist"
+          aria-label="Request Access"
+          aria-current={isActive(pathname, "/whitelist") ? "page" : undefined}
+          className="flex h-28 w-9 items-center justify-center rounded-sm bg-white font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-black transition-shadow hover:shadow-[0_0_24px_rgba(124,58,237,0.6)]"
+        >
+          <span className="rotate-180 [writing-mode:vertical-rl]">Access</span>
+        </Link>
       </aside>
 
       <AnimatePresence>

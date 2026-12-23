@@ -116,7 +116,7 @@ export function TraitAnatomy({ categories }: Props) {
 
   return (
     <div>
-      <div className="sticky top-0 z-30 -mx-4 mb-10 bg-[#0a0a0a]/80 px-4 py-4 backdrop-blur-md sm:-mx-6 sm:px-6">
+      <div className="sticky top-14 md:top-0 z-30 -mx-4 mb-10 bg-[#0a0a0a]/80 px-4 py-4 backdrop-blur-md sm:-mx-6 sm:px-6">
         <GenderTypeControls
           gender={gender}
           onGenderChange={setGender}

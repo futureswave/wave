@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SOCIAL_LINKS } from "@/lib/config/links";
 import { Button, ButtonArrow } from "@/components/ui/Button";
 
 /** PRD 7.09 — the funnel into the access flow. */
@@ -26,11 +27,14 @@ export function RequestAccessCTA() {
           the Vanthverse
         </h2>
         <p className="text-white/75 text-lg mt-5">
-          Join the early Collective. No wallet connection, no mint, just your place in line.
+          Join the early Collective with an Access Code. No wallet connection, no payment. No code yet? They are shared on our Discord and X.
         </p>
-        <div className="mt-10 flex justify-center">
+        <div className="mt-10 flex flex-col sm:flex-row justify-center gap-3">
           <Button href="/whitelist">
             Request Access <ButtonArrow />
+          </Button>
+          <Button href={SOCIAL_LINKS.discord.url} external variant="secondary">
+            Join the Discord
           </Button>
         </div>
       </div>

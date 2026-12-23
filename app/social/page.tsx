@@ -1,13 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import { ExternalLink } from "lucide-react";
 import { SOCIAL_LINKS, SITE_CONFIG } from "@/lib/config/links";
 import { ScamWarningBanner } from "@/components/ui/ScamWarningBanner";
 import { TBABadge } from "@/components/ui/TBABadge";
 
-export const metadata = {
-  title: "Official Links — VANTH NFT",
+export const metadata = pageMetadata({
+  title: "Official Links",
   description:
     "Official VANTH community links. Always verify links through this page to stay safe.",
-};
+  path: "/social",
+});
 
 const links = [
   {

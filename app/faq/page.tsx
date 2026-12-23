@@ -1,36 +1,33 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { ScamWarningBanner } from "@/components/ui/ScamWarningBanner";
 import { SOCIAL_LINKS } from "@/lib/config/links";
 import { FAQS } from "@/lib/content/faq";
+import { pageMetadata } from "@/lib/seo";
 
+export const metadata = pageMetadata({
+  title: "FAQ",
+  description:
+    "What VANTH is, how to request access, which chain it is on, what is known about the mint, and how to stay safe from scams.",
+  path: "/faq",
+});
 
+// Native <details>: the answers are in the HTML and it works without JavaScript.
 function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
-  const [open, setOpen] = useState(false);
   return (
-    <div className="border border-white/5 rounded-sm overflow-hidden">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-white/3 transition-colors"
-        aria-expanded={open}
-      >
-        <div className="flex items-center gap-3">
+    <details className="group border border-white/5 rounded-sm">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-white/3 [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-3">
           <span className="text-white/60 text-xs font-mono w-5 shrink-0">{String(index + 1).padStart(2, "0")}</span>
           <span className="text-sm font-semibold text-white">{q}</span>
-        </div>
+        </span>
         <ChevronDown
-          className={`w-4 h-4 text-white/55 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          aria-hidden
+          className="w-4 h-4 text-white/55 shrink-0 transition-transform duration-200 group-open:rotate-180"
         />
-      </button>
-      {open && (
-        <div className="px-5 pb-5 pl-14">
-          <p className="text-white/75 text-sm leading-relaxed">{a}</p>
-        </div>
-      )}
-    </div>
+      </summary>
+      <p className="px-5 pb-5 pl-[3.25rem] text-white/75 text-sm leading-relaxed">{a}</p>
+    </details>
   );
 }
 
@@ -38,7 +35,7 @@ export default function FAQPage() {
   return (
     <div className="relative">
       <div
-        className="pointer-events-none fixed top-0 right-0 bottom-0 left-14 z-0"
+        className="pointer-events-none fixed top-0 right-0 bottom-0 left-0 md:left-14 z-0"
         aria-hidden
       >
         <Image

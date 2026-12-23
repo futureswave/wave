@@ -93,10 +93,15 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
       {/* Identity fields */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2">
-          <label className="block text-sm font-semibold text-white/60 mb-1.5">
+          <label htmlFor="wallet_address" className="block text-sm font-semibold text-white/60 mb-1.5">
             Solana Wallet Address <span className="text-white/60">*</span>
           </label>
           <input
+            id="wallet_address"
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            aria-invalid={!!errors.wallet_address}
             value={form.wallet_address}
             onChange={(e) => setField("wallet_address", e.target.value)}
             placeholder="Your Solana wallet address"
@@ -106,10 +111,15 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-white/60 mb-1.5">
+          <label htmlFor="twitter_handle" className="block text-sm font-semibold text-white/60 mb-1.5">
             X (Twitter) Username <span className="text-white/60">*</span>
           </label>
           <input
+            id="twitter_handle"
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            aria-invalid={!!errors.twitter_handle}
             value={form.twitter_handle}
             onChange={(e) => setField("twitter_handle", e.target.value)}
             placeholder="@yourhandle"
@@ -119,10 +129,15 @@ export function ApplicationForm({ accessCode, onSuccess }: Props) {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-white/60 mb-1.5">
+          <label htmlFor="discord_handle" className="block text-sm font-semibold text-white/60 mb-1.5">
             Discord Username <span className="text-white/60">*</span>
           </label>
           <input
+            id="discord_handle"
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            aria-invalid={!!errors.discord_handle}
             value={form.discord_handle}
             onChange={(e) => setField("discord_handle", e.target.value)}
             placeholder="yourname"

@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 // PRD 7.01 / 11 — the boot sequence. Short (about 1.2 s), skippable, shown once
-// per session, and never shown to people who ask for reduced motion.
+// per session, and never shown to people who ask for reduced motion. Homepage
+// only: someone arriving on a shared link goes straight to that page.
 const BOOT_LINES = [
   { at: 0, text: "CONNECTING..." },
   { at: 55, text: "SIGNAL FOUND." },
@@ -16,6 +18,7 @@ const DURATION = 1200;
 const SEEN_KEY = "vanth_intro_seen";
 
 export function IntroScreen() {
+  const isHome = usePathname() === "/";
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -29,6 +32,7 @@ export function IntroScreen() {
   }, []);
 
   useEffect(() => {
+    if (!isHome) return;
     let seen = false;
     try {
       seen = !!sessionStorage.getItem(SEEN_KEY);
@@ -61,13 +65,13 @@ export function IntroScreen() {
       if (done) clearTimeout(done);
       window.removeEventListener("keydown", onKey);
     };
-  }, [finish]);
+  }, [finish, isHome]);
 
   const revealed = BOOT_LINES.filter((line) => progress >= line.at);
 
   return (
     <AnimatePresence>
-      {visible && (
+      {visible && isHome && (
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}

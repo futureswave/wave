@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { SOCIAL_LINKS } from "@/lib/config/links";
 import { Check, X, Lock, AlertTriangle, Loader2 } from "lucide-react";
 
 interface CodeStepProps {
@@ -68,6 +70,23 @@ export function CodeStep({ onValidCode }: CodeStepProps) {
           </button>
         </div>
       </div>
+
+      {status !== "valid" && (
+        <div className="flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-white/70">
+            <span className="font-semibold text-white">No code yet?</span> Codes are only shared
+            through our official channels, and they are always free.
+          </p>
+          <div className="flex shrink-0 gap-3">
+            <Button href={SOCIAL_LINKS.discord.url} external variant="secondary" size="sm">
+              Discord
+            </Button>
+            <Button href={SOCIAL_LINKS.x.url} external variant="secondary" size="sm">
+              X
+            </Button>
+          </div>
+        </div>
+      )}
 
       {status === "valid" && (
         <div className="flex items-start gap-3 p-4 bg-white/8 border border-white/15 rounded-sm">

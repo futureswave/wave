@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LeaderboardView } from "@/components/verse/LeaderboardView";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Verse Leaderboard",
-  description: "Season rankings of the VANTH Verse. Complete quests, earn XP and claim your place in the registry.",
-};
+  description:
+    "Season rankings of the VANTH Verse. Complete quests, earn XP and claim your place in the registry.",
+  path: "/verse",
+});
 
 export default function VersePage() {
   return <LeaderboardView />;

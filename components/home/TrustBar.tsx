@@ -1,38 +1,45 @@
-import { TBABadge } from "@/components/ui/TBABadge";
-import { Shield, Zap, Store, Calendar } from "lucide-react";
+import { Zap, Store, Shield, Calendar, Users, Layers } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config/links";
+import { ORIGINS } from "@/lib/content/origins";
+import { getTraitTotals } from "@/lib/content/traits";
 
-// Values come from lib/config/links.ts; anything still null renders as TBA.
-const items: { icon: typeof Zap; label: string; value: string | null }[] = [
-  { icon: Zap, label: "Chain", value: SITE_CONFIG.chain },
-  { icon: Store, label: "Mint Venue", value: SITE_CONFIG.mintVenue },
-  { icon: Shield, label: "Supply", value: SITE_CONFIG.supply },
-  { icon: Calendar, label: "Mint Date", value: SITE_CONFIG.mintDate },
-];
+type Fact = { icon: typeof Zap; label: string; value: string };
+
+// Mint facts come from lib/config/links.ts and appear as soon as they are set.
+// Until then one line says the mint is unannounced, instead of a row of TBAs.
+function getFacts(): Fact[] {
+  const { mintVenue, supply, mintDate } = SITE_CONFIG as {
+    mintVenue: string | null;
+    supply: string | number | null;
+    mintDate: string | null;
+  };
+  const mint: Fact[] = [
+    ...(supply ? [{ icon: Shield, label: "Supply", value: String(supply) }] : []),
+    ...(mintVenue ? [{ icon: Store, label: "Mint Venue", value: mintVenue }] : []),
+    { icon: Calendar, label: "Mint", value: mintDate ?? "To be announced" },
+  ];
+  return [
+    { icon: Zap, label: "Chain", value: SITE_CONFIG.chain },
+    { icon: Users, label: "Origins", value: String(ORIGINS.length) },
+    { icon: Layers, label: "Trait variants", value: String(getTraitTotals().genderSpecific) },
+    ...mint,
+  ];
+}
 
 export function TrustBar() {
   return (
-    <section className="relative border-y border-white/5 bg-[#0f0f0f] overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/5 to-transparent" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
-          {items.map((item) => (
-            <div key={item.label} className="flex items-center gap-3">
-              <item.icon className="w-4 h-4 text-white/50" aria-hidden />
-              <div className="flex flex-col items-start">
-                <span className="text-[10px] text-white/55 uppercase tracking-widest leading-none mb-0.5 font-mono">{item.label}</span>
-                {item.value ? (
-                  <span className="text-sm font-semibold font-mono text-white/90 leading-none py-0.5">{item.value}</span>
-                ) : (
-                  <TBABadge />
-                )}
-              </div>
+    <section aria-label="Collection facts" className="relative border-y border-white/5 bg-[#0f0f0f]">
+      <dl className="max-w-7xl mx-auto grid grid-cols-2 gap-x-6 gap-y-5 px-4 py-5 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-14 sm:px-6 lg:px-8">
+        {getFacts().map((fact) => (
+          <div key={fact.label} className="flex items-center gap-3">
+            <fact.icon className="w-4 h-4 shrink-0 text-white/50" aria-hidden />
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-widest text-white/60">{fact.label}</dt>
+              <dd className="font-mono text-sm font-semibold text-white/90">{fact.value}</dd>
             </div>
-          ))}
-        </div>
-      </div>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

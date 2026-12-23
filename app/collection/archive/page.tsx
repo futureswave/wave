@@ -18,7 +18,7 @@ export default function CollectionArchivePage() {
   return (
     <div className="relative">
       <div
-        className="pointer-events-none fixed top-0 right-0 bottom-0 left-14 z-0"
+        className="pointer-events-none fixed top-0 right-0 bottom-0 left-0 md:left-14 z-0"
         aria-hidden
       >
         <Image

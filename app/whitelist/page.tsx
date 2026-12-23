@@ -1,18 +1,21 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Shield } from "lucide-react";
 import { AccessFlow } from "@/components/access/AccessFlow";
 import { ScamWarningBanner } from "@/components/ui/ScamWarningBanner";
 
-export const metadata = {
-  title: "Request Access — VANTH",
-  description: "VANTH access is invite-only. Apply with your Access Code.",
-};
+export const metadata = pageMetadata({
+  title: "Request Access",
+  description:
+    "Join the early VANTH Collective on Solana. Apply with an Access Code. No wallet connection, no payment.",
+  path: "/whitelist",
+});
 
 export default function WhitelistPage() {
   return (
     <div className="relative min-h-screen">
       <div
-        className="pointer-events-none fixed top-0 right-0 bottom-0 left-14 z-0"
+        className="pointer-events-none fixed top-0 right-0 bottom-0 left-0 md:left-14 z-0"
         aria-hidden
       >
         <Image
@@ -30,7 +33,7 @@ export default function WhitelistPage() {
           <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/60 mb-3">
             Join the early collective
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold uppercase tracking-display text-white mb-4">
+          <h1 className="text-[1.7rem] sm:text-5xl font-bold uppercase tracking-display text-white mb-4">
             Request access to
             <br />
             the Vanthverse

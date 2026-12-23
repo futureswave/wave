@@ -77,7 +77,7 @@ export default function RootLayout({
         <SmoothScroll />
         <IntroScreen />
         <Sidebar />
-        <div className="relative z-10 pl-14 flex flex-col min-h-screen">
+        <div className="relative z-10 pt-14 md:pt-0 md:pl-14 flex flex-col min-h-screen">
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
