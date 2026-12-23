@@ -2,7 +2,7 @@
 
 /** The Collective inside the story: the alliance against the Council. */
 export const COLLECTIVE_LORE =
-  "Echo, Rift, Shroud and Halo agree on almost nothing. They agree on the Council. Together they are the Collective, and every holder is part of it.";
+  "Human, Aegis, Frostbite and Cyberborn agree on almost nothing. They agree on the Council. Together they are the Collective, and every holder is part of it.";
 
 /** Status inside the Collective. */
 export const COLLECTIVE_RANKS = [

@@ -1,0 +1,8 @@
+# Full-size source art, kept in the repository. No page uses these files,
+# so they are left out of the deployment (about 215 MB).
+/public/images/gallery/about.png
+/public/images/gallery/background.png
+/public/images/gallery/background2.png
+/public/images/gallery/background3.png
+/public/images/gallery/banner.png
+/public/images/gallery/vision[1-6].png
