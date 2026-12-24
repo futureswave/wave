@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ADMIN_COOKIE, TOKEN_TTL_MS, signAdminToken, verifyPassword } from "@/lib/admin-auth";
+import { ADMIN_COOKIE, SHARED_USERNAMES, TOKEN_TTL_MS, signAdminToken, verifyPassword } from "@/lib/admin-auth";
 import { createServiceClient } from "@/lib/supabase";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 
@@ -32,7 +32,8 @@ export async function POST(req: NextRequest) {
   }
 
   // No username: the shared owner password. Otherwise a personal account.
-  const name = typeof username === "string" ? username.trim().toLowerCase() : "";
+  const typed = typeof username === "string" ? username.trim().toLowerCase() : "";
+  const name = SHARED_USERNAMES.includes(typed) ? "" : typed;
   const sb = createServiceClient();
   let user: { id: string; password_hash: string; session_version: number } | null = null;
   if (name) {

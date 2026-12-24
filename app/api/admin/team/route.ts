@@ -1,6 +1,6 @@
 import { randomBytes } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { SHARED_OWNER_NAME, hashPassword, requireAdmin } from "@/lib/admin-auth";
+import { SHARED_USERNAMES, hashPassword, requireAdmin } from "@/lib/admin-auth";
 import { MIGRATION_MESSAGE, isMissingSchema, logAdmin } from "@/lib/admin/db";
 import { createServiceClient } from "@/lib/supabase";
 
@@ -29,9 +29,9 @@ export async function POST(req: NextRequest) {
   if (admin instanceof NextResponse) return admin;
   const body = await req.json().catch(() => null);
   const username = typeof body?.username === "string" ? body.username.trim().toLowerCase() : "";
-  if (!/^[a-z0-9_-]{3,32}$/.test(username) || username === SHARED_OWNER_NAME) {
+  if (!/^[a-z0-9_-]{3,32}$/.test(username) || SHARED_USERNAMES.includes(username)) {
     return NextResponse.json(
-      { error: `Use 3 to 32 letters, numbers, - or _. "${SHARED_OWNER_NAME}" is reserved.` },
+      { error: "Use 3 to 32 letters, numbers, - or _. \"owner\" and \"vanth-admin\" are reserved." },
       { status: 400 },
     );
   }

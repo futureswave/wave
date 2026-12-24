@@ -96,6 +96,8 @@ export type AdminSession = { id: string | null; name: string; role: AdminRole };
 const SHARED = "owner";
 /** Not available as a personal username, so the activity log is never ambiguous. */
 export const SHARED_OWNER_NAME = "owner";
+/** Usernames that mean the shared password. Browsers saved it under "vanth-admin". */
+export const SHARED_USERNAMES = ["", SHARED_OWNER_NAME, "vanth-admin"];
 
 function sign(payload: string): string {
   return createHmac("sha256", getSecret()).update(payload).digest("base64url");
