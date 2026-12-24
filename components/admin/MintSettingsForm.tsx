@@ -47,7 +47,7 @@ export function MintSettingsForm({ initial }: { initial: MintSettings }) {
   const field = "block text-sm text-white/80";
   const hint = "mt-1 block text-xs text-white/60";
   return (
-    <form onSubmit={save} className={`${panelClass} max-w-xl space-y-5`}>
+    <form onSubmit={save} className={`${panelClass} relative max-w-xl space-y-5`}>
       <label className={field}>
         Mint opens
         <input type="datetime-local" value={date} onChange={(e) => setDate(e.target.value)} className={`${inputClass} mt-1 w-full [color-scheme:dark]`} />
@@ -63,9 +63,11 @@ export function MintSettingsForm({ initial }: { initial: MintSettings }) {
       </label>
       <label className={field}>
         Mint link
-        <input type="url" value={url} maxLength={300} onChange={(e) => setUrl(e.target.value)} placeholder="https://" className={`${inputClass} mt-1 w-full`} />
+        <input type="url" name="mint-link" autoComplete="off" value={url} maxLength={300} onChange={(e) => setUrl(e.target.value)} placeholder="https://" className={`${inputClass} mt-1 w-full`} />
         <span className={hint}>Shown on Official Links as soon as it is saved. The homepage “Mint now” button uses it once the countdown ends.</span>
       </label>
+      {/* Password managers put the saved username in the field before the password; without this one it lands in the mint link. */}
+      <input type="text" name="username" autoComplete="username" tabIndex={-1} aria-hidden className="sr-only" />
       <label className={`${field} border-t border-white/10 pt-5`}>
         Your password
         <input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputClass} mt-1 w-full`} />
