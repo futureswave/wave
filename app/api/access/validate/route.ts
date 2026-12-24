@@ -4,7 +4,7 @@ import { rateLimit, getClientIp } from "@/lib/rate-limit";
 
 export async function GET(req: NextRequest) {
   const ip = getClientIp(req.headers);
-  if (!rateLimit(ip, { namespace: "access-validate", max: 10, windowMs: 10 * 60 * 1000 })) {
+  if (!(await rateLimit(ip, { namespace: "access-validate", max: 10, windowMs: 10 * 60 * 1000 }))) {
     return NextResponse.json({ valid: false, message: "Too many requests." }, { status: 429 });
   }
 

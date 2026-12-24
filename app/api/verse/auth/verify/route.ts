@@ -11,7 +11,7 @@ const ONBOARDING_QUEST = "connect-passport";
 // Step 2 of wallet sign-in: check the signature over the stored challenge,
 // then open (or create) the wallet's Verse profile.
 export async function POST(req: NextRequest) {
-  if (!rateLimit(getClientIp(req.headers), { namespace: "verse-verify", max: 20, windowMs: 10 * 60 * 1000 })) {
+  if (!(await rateLimit(getClientIp(req.headers), { namespace: "verse-verify", max: 20, windowMs: 10 * 60 * 1000 }))) {
     return NextResponse.json({ error: "Too many attempts. Try again in a few minutes." }, { status: 429 });
   }
 

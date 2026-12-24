@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase";
-import { getClientIp, rateLimit } from "@/lib/rate-limit";
+import { getClientIp, memoryRateLimit } from "@/lib/rate-limit";
 import { getVerseSession } from "@/lib/verse/session";
 import { fetchLeaderboard, getActiveSeason, searchLeaderboard } from "@/lib/verse/data";
 
@@ -11,7 +11,7 @@ const MAX_ROWS = 250; // PRD §7: top 100/250, paginated
 
 // GET /api/verse/leaderboard?scope=season|all&page=0&q=
 export async function GET(req: NextRequest) {
-  if (!rateLimit(getClientIp(req.headers), { namespace: "verse-board", max: 60, windowMs: 60 * 1000 })) {
+  if (!memoryRateLimit(getClientIp(req.headers), { namespace: "verse-board", max: 60, windowMs: 60 * 1000 })) {
     return NextResponse.json({ error: "Slow down." }, { status: 429 });
   }
 

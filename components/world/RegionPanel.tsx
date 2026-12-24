@@ -121,35 +121,42 @@ function PanelBody({
         {/* Mobile grab handle */}
         <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-white/15 md:hidden" aria-hidden />
 
+        <button
+          ref={closeRef}
+          onClick={onClose}
+          className="absolute right-3 top-3 z-10 flex md:right-5 md:top-6 h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black/55 text-white/90 transition-colors hover:bg-black/80 hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/60"
+          aria-label="Close region and return to the map"
+        >
+          <X className="h-5 w-5" />
+        </button>
+
+        <div
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]"
+          data-lenis-prevent
+          tabIndex={0}
+          aria-label={`${region.name} story`}
+        >
         <header className="relative shrink-0 overflow-hidden px-6 pb-6 pt-5 md:px-8 md:pt-10 scanlines">
           {region.cover && (
-            <div className="absolute inset-0" aria-hidden>
+            <div className="absolute inset-x-0 top-0 h-52 md:h-72" aria-hidden>
               <Image
                 src={region.cover}
                 alt=""
                 fill
-                sizes="(max-width: 768px) 100vw, 440px"
-                className="object-cover opacity-45"
+                sizes="(max-width: 768px) 100vw, 520px"
+                className="object-cover"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/40 via-[#0a0a0a]/70 to-[#0a0a0a]" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/45 via-transparent via-40% to-[#0a0a0a]" />
             </div>
           )}
           <div className="relative flex items-start justify-between gap-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/65">
-              Region {num} <span className="text-white/65">/ {String(total).padStart(2, "0")}</span>
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
+              Region {num} <span className="text-white/80">/ {String(total).padStart(2, "0")}</span>
             </p>
-            <button
-              ref={closeRef}
-              onClick={onClose}
-              className="-mr-3 -mt-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/60"
-              aria-label="Close region and return to the map"
-            >
-              <X className="h-5 w-5" />
-            </button>
           </div>
 
-          <div className="relative mt-4 flex items-center gap-5">
+          <div className={`relative flex items-center gap-5 ${region.cover ? "mt-20 md:mt-36" : "mt-4"}`}>
             <div className="relative h-16 w-16 shrink-0">
               <div
                 className="absolute -inset-2 rounded-full opacity-60 blur-xl"
@@ -187,12 +194,7 @@ function PanelBody({
           )}
         </header>
 
-        <div
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 md:px-8 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]"
-          data-lenis-prevent
-          tabIndex={0}
-          aria-label={`${region.name} story`}
-        >
+        <div className="px-6 pb-6 md:px-8">
           <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-white/65">// Archive record</p>
           <div className="space-y-4 text-[15px] leading-relaxed text-white/70">
             {region.story.map((paragraph, i) => (
@@ -215,6 +217,7 @@ function PanelBody({
               </div>
             </div>
           )}
+        </div>
         </div>
 
         {region.nftLink && (

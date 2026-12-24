@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     const ip = getClientIp(req.headers);
     const ipHash = hashIp(ip);
 
-    if (!rateLimit(ipHash, { namespace: "whitelist-submit", max: 3, windowMs: 10 * 60 * 1000 })) {
+    if (!(await rateLimit(ipHash, { namespace: "whitelist-submit", max: 3, windowMs: 10 * 60 * 1000 }))) {
       return NextResponse.json({ error: "Too many requests. Please wait and try again." }, { status: 429 });
     }
 

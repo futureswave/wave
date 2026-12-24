@@ -11,7 +11,7 @@ const text = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v
 export async function PUT(req: NextRequest) {
   const admin = await requireAdmin("OWNER");
   if (admin instanceof NextResponse) return admin;
-  if (!rateLimit(getClientIp(req.headers), { namespace: "admin-settings", max: 10, windowMs: 10 * 60 * 1000 })) {
+  if (!(await rateLimit(getClientIp(req.headers), { namespace: "admin-settings", max: 10, windowMs: 10 * 60 * 1000 }))) {
     return NextResponse.json({ error: "Too many attempts. Please wait and try again." }, { status: 429 });
   }
 

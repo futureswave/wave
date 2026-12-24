@@ -16,7 +16,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
   if (!session) return NextResponse.json({ error: "Connect your wallet first." }, { status: 401 });
 
   const { slug } = await params;
-  if (!rateLimit(`${session.userId}:${slug}`, { namespace: "verse-complete", max: 6, windowMs: 10 * 60 * 1000 })) {
+  if (!(await rateLimit(`${session.userId}:${slug}`, { namespace: "verse-complete", max: 6, windowMs: 10 * 60 * 1000 }))) {
     return NextResponse.json({ error: "Too many attempts. Try again in a few minutes." }, { status: 429 });
   }
 

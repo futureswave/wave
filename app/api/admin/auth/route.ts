@@ -10,7 +10,7 @@ const invalid = () => NextResponse.json({ error: "Invalid sign-in." }, { status:
 
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req.headers);
-  if (!rateLimit(ip, { namespace: "admin-login", max: 5, windowMs: 10 * 60 * 1000 })) {
+  if (!(await rateLimit(ip, { namespace: "admin-login", max: 5, windowMs: 10 * 60 * 1000 }))) {
     return NextResponse.json({ error: "Too many attempts. Please wait and try again." }, { status: 429 });
   }
 

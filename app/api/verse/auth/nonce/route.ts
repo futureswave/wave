@@ -9,7 +9,7 @@ const NONCE_TTL_MS = 5 * 60 * 1000;
 
 // Step 1 of wallet sign-in: issue a single-use challenge for the wallet to sign.
 export async function POST(req: NextRequest) {
-  if (!rateLimit(getClientIp(req.headers), { namespace: "verse-nonce", max: 20, windowMs: 10 * 60 * 1000 })) {
+  if (!(await rateLimit(getClientIp(req.headers), { namespace: "verse-nonce", max: 20, windowMs: 10 * 60 * 1000 }))) {
     return NextResponse.json({ error: "Too many attempts. Try again in a few minutes." }, { status: 429 });
   }
 
